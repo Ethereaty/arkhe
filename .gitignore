@@ -1,0 +1,61 @@
+# Local configuration
+phylo_config.json
+project_state.json
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local analysis folders
+00_raw/
+01_cleaned/
+02_mafft/
+03_clipkit/
+04_saturation_notes/
+05_codon_processing/
+06_concat/
+07_iqtree/
+08_mrbayes/
+09_final_tree/
+logs/
+tests/
+
+# Sequence, alignment, NEXUS, and tree data
+*.fa
+*.fas
+*.fasta
+*.aln
+*.phy
+*.nex
+*.nexus
+*.tree
+*.trees
+*.tre
+*.treefile
+*.contree
+*.con.tre
+
+# IQ-TREE and MrBayes outputs
+*.iqtree
+*.ckp.gz
+*.model.gz
+*.best_model.nex
+*.mcmc
+*.run*.p
+*.run*.t
+*.pstat
+*.tstat
+
+# Logs, tables, and generated summaries
+*.log
+*.tsv
+*.csv
+*.json
+!phylo_config.example.json
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
