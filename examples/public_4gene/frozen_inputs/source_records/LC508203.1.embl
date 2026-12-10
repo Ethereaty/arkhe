@@ -1,0 +1,72 @@
+ID   LC508203; SV 1; linear; genomic DNA; STD; INV; 712 BP.
+XX
+AC   LC508203;
+XX
+DT   13-JUN-2020 (Rel. 144, Created)
+DT   13-JUN-2020 (Rel. 144, Last updated, Version 1)
+XX
+DE   Amemiyaia pacifica YO20170823_01 mitochondrial COX1 gene for cytochrome c
+DE   oxidase subunit 1, partial cds.
+XX
+KW   .
+XX
+OS   Amemiyaia pacifica
+OC   Eukaryota; Metazoa; Spiralia; Lophotrochozoa; Platyhelminthes;
+OC   Rhabditophora; Polycladida; Acotylea; Cryptoceloidea; Cryptocelidae;
+OC   Amemiyaia.
+OG   Mitochondrion
+XX
+RN   [1]
+RP   1-712
+RA   Oya Y., Kajihara H.;
+RT   ;
+RL   Submitted (04-NOV-2019) to the INSDC.
+RL   Contact:Yuki Oya Hokkaido University, Graduate School of Science; N10W8,
+RL   Sapporo, Hokkaido 060-0810, Japan
+XX
+RN   [2]
+RC   DOI:10.2108/zs190136
+RA   Oya Y., Kajihara H.;
+RT   "Molecular Phylogenetic Analysis of Acotylea (Platyhelminthes:
+RT   Polycladida)";
+RL   Zool. Sci. 37:271-279(2020).
+XX
+DR   MD5; 69d5ad6c528bce6843d42df5bf41b2ce.
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..712
+FT                   /organism="Amemiyaia pacifica"
+FT                   /organelle="mitochondrion"
+FT                   /isolate="YO20170823_01"
+FT                   /mol_type="genomic DNA"
+FT                   /country="Japan:Wakayama"
+FT                   /collected_by="Yuki Oya"
+FT                   /collection_date="2017-08-23"
+FT                   /db_xref="taxon:1784811"
+FT   CDS             <1..>712
+FT                   /codon_start=2
+FT                   /transl_table=9
+FT                   /gene="COX1"
+FT                   /product="cytochrome c oxidase subunit 1"
+FT                   /protein_id="BBO93999.1"
+FT                   /translation="TLYLIFGIWSGLIGTAFSFLIRSELAQPGSILNDPQLYNSIITAH
+FT                   GLIMIFFFVMPVLIGGFGNWLIPLYLTSPDMAFPRLNNMSFWLLPPSFFLLLGSFIVDN
+FT                   GVGTGWTIYPPLSGNIAQSGPSVDMAIFSLHLAGASSILGSINFITTMVNAKIQISWGQ
+FT                   LPLFLWAVMITAYMLVLSLPVLAGGLTMLLTDRNFNTSFFDPGGGGDPILFQHIFWFFG
+FT                   HPEVYILILPGFGMI"
+XX
+SQ   Sequence 712 BP; 171 A; 106 C; 148 G; 287 T; 0 other;
+     taccttgtat ttgatttttg ggatatggtc aggtttaata ggaaccgcat ttagattttt        60
+     gatacgttct gaattggctc aacctggtag gatcttaaat gatcctcagc tgtataatag       120
+     tattataaca gctcatggct tgattatgat tttctttttc gttatgcctg tgttgatagg       180
+     gggctttggt aattggttaa ttcctttata tttaactagt cctgatatgg catttccccg       240
+     tttaaaaaaa atgaggtttt ggcttttacc tccttctttc tttcttttat taggttcatt       300
+     catagttgat aaaggagttg gaacaggttg aactatatat cctccgttgt ctggtaatat       360
+     agctcagagg ggcccaaggg ttgatatggc tattttttcc ttgcatttgg cgggtgcaag       420
+     gtctatttta ggatcaataa attttattac tactatggta aatgctaaga tacagatatc       480
+     ttggggtcag ttacctttat ttttgtgagc cgttatgata acggcttata tgctagtatt       540
+     atctttacct gtattggcag gtggtttaac catgttatta actgatcgaa attttaaaac       600
+     ttcgttcttt gatccaggtg ggggtggaga ccctatatta tttcagcata tattctgatt       660
+     ttttggccac cctgaggtat atattcttat attgcctggt tttggtatga ta               712
+//

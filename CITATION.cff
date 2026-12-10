@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use ARKHE in your research, please cite the software and the exact version used."
+title: "ARKHE"
+type: software
+authors:
+  - family-names: "Zhong"
+    given-names: "Qi"
+version: "0.7.0.dev1"
+license: MIT
+abstract: "A project-oriented, reproducible terminal workflow for multi-gene phylogenetic inference."
+keywords:
+  - phylogenetics
+  - bioinformatics
+  - reproducibility
+  - COI
+  - ribosomal DNA

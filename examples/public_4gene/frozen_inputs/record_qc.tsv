@@ -1,0 +1,21 @@
+accession	taxon_id	expected_gene	record_organism	raw_feature_length	analysis_sequence_length	analysis_start_1based_inclusive	analysis_end_1based_inclusive
+LC508203.1	Amemiyaia_pacifica	COI	Amemiyaia pacifica	712	711	2	712
+LC508185.1	Amemiyaia_pacifica	16S	Amemiyaia pacifica	473	473	1	473
+LC508166.1	Amemiyaia_pacifica	18S	Amemiyaia pacifica	1736	1736	1	1736
+LC508143.1	Amemiyaia_pacifica	28S	Amemiyaia pacifica	1014	1014	1	1014
+LC508206.1	Discocelis_sp_YO_2019	COI	Discocelis sp. YO-2019	712	711	2	712
+LC508189.1	Discocelis_sp_YO_2019	16S	Discocelis sp. YO-2019	449	449	1	449
+LC508170.1	Discocelis_sp_YO_2019	18S	Discocelis sp. YO-2019	1736	1736	1	1736
+LC508146.1	Discocelis_sp_YO_2019	28S	Discocelis sp. YO-2019	1010	1010	1	1010
+MW375911.1	Echinoplana_celerrima	COI	Echinoplana celerrima	807	804	2	805
+MW376599.1	Echinoplana_celerrima	16S	Echinoplana celerrima	467	467	1	467
+MW376754.1	Echinoplana_celerrima	18S	Echinoplana celerrima	967	967	1	967
+MW377507.1	Echinoplana_celerrima	28S	Echinoplana celerrima	1106	1106	1	1106
+MW375897.1	Ceratoplana_sp_n_JR_2020	COI	Ceratoplana sp. n. JR-2020	849	846	3	848
+MW376585.1	Ceratoplana_sp_n_JR_2020	16S	Ceratoplana sp. n. JR-2020	456	456	1	456
+MW376740.1	Ceratoplana_sp_n_JR_2020	18S	Ceratoplana sp. n. JR-2020	928	928	1	928
+MW377493.1	Ceratoplana_sp_n_JR_2020	28S	Ceratoplana sp. n. JR-2020	1111	1111	1	1111
+MW375908.1	Cestoplana_rubrocincta	COI	Cestoplana rubrocincta	784	783	2	784
+MW376596.1	Cestoplana_rubrocincta	16S	Cestoplana rubrocincta	459	459	1	459
+MW376751.1	Cestoplana_rubrocincta	18S	Cestoplana rubrocincta	966	966	1	966
+MW377504.1	Cestoplana_rubrocincta	28S	Cestoplana rubrocincta	1108	1108	1	1108

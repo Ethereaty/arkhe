@@ -1,0 +1,66 @@
+ID   LC508143; SV 1; linear; genomic DNA; STD; INV; 1014 BP.
+XX
+AC   LC508143;
+XX
+DT   13-JUN-2020 (Rel. 144, Created)
+DT   13-JUN-2020 (Rel. 144, Last updated, Version 1)
+XX
+DE   Amemiyaia pacifica YO20170823_01 gene for 28S ribosomal RNA, partial
+DE   sequence.
+XX
+KW   .
+XX
+OS   Amemiyaia pacifica
+OC   Eukaryota; Metazoa; Spiralia; Lophotrochozoa; Platyhelminthes;
+OC   Rhabditophora; Polycladida; Acotylea; Cryptoceloidea; Cryptocelidae;
+OC   Amemiyaia.
+XX
+RN   [1]
+RP   1-1014
+RA   Oya Y., Kajihara H.;
+RT   ;
+RL   Submitted (04-NOV-2019) to the INSDC.
+RL   Contact:Yuki Oya Hokkaido University, Graduate School of Science; N10W8,
+RL   Sapporo, Hokkaido 060-0810, Japan
+XX
+RN   [2]
+RC   DOI:10.2108/zs190136
+RA   Oya Y., Kajihara H.;
+RT   "Molecular Phylogenetic Analysis of Acotylea (Platyhelminthes:
+RT   Polycladida)";
+RL   Zool. Sci. 37:271-279(2020).
+XX
+DR   MD5; 6e3ec2b6105f6dc17398b998c5f89edd.
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..1014
+FT                   /organism="Amemiyaia pacifica"
+FT                   /isolate="YO20170823_01"
+FT                   /mol_type="genomic DNA"
+FT                   /country="Japan:Wakayama"
+FT                   /collected_by="Yuki Oya"
+FT                   /collection_date="2017-08-23"
+FT                   /db_xref="taxon:1784811"
+FT   rRNA            <1..>1014
+FT                   /product="28S ribosomal RNA"
+XX
+SQ   Sequence 1014 BP; 225 A; 227 C; 320 G; 241 T; 1 other;
+     acaaggattc ctctagtaac ggcgagcgaa cgaggaaaag cccagcaccg aatcctgtac        60
+     cgttctggta tctaggaaat gtggtgttta ggccgtgctt tgcgctggta tgactctcct       120
+     caagtccact tgattgtggc ttcaggccca gagagggtgt aaggcccgtg gaggcgagtc       180
+     gtccggtgcc cggcacgtcc ttagagtcgg gttgtttggg aatgcagccc aaagcgggtg       240
+     gtaaactcca tccaaggcta aatactagca cgagtccgat agcgaagaag taccgcgagg       300
+     gaaagttgaa aagaactttg aagagagagt tcaagagtac gtgaaaccgc tgagaggcaa       360
+     actggtggag ctgaaatggt cttgaggaat tcagcccttc ctactagtga tggctacggt       420
+     tgtgagatct cacgactccg ctgtggctaa tctacgtgaa ggataggtgc actttcctct       480
+     tgatcggacc acgaccggcg acttgtcttg tctggcatag tgtggaaggt agcgttggct       540
+     tckgcgaacg tgttatagcc acctgttcgg agcgagcgag gcgttggatg catttttcag       600
+     gcgcttgccc tttcgggctc gtacgttgct ctctttcaga tgtgtttctg gcttcactgc       660
+     cttggcaggg gtgttggaga cgcgtcggtt aggggtggcc tctgcgattg gcgtcgacag       720
+     tctgtggttt tgaagtaggc agtccacctg acccgtcttg aaacacggac caaggagtct       780
+     aacatgtgcg cgagtcattg ggttgtacga aacctaaagg cgcagtgaaa gtgaagatcc       840
+     attcagatgg attgaggtgg gatcctgggt caagtgctca ggcgcactac cggcccgttc       900
+     gacatgtttt catgcgggcg gagcaagagc gtacacgttg ggacccgaaa gatggtgaac       960
+     tatgcttgcg caggtcgaag ccagaggaaa ctctggtgga ggaccgtagc gatt            1014
+//

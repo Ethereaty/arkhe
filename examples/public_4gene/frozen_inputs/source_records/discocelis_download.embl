@@ -1,0 +1,275 @@
+ID   LC508206; SV 1; linear; genomic DNA; STD; INV; 712 BP.
+XX
+AC   LC508206;
+XX
+DT   13-JUN-2020 (Rel. 144, Created)
+DT   13-JUN-2020 (Rel. 144, Last updated, Version 1)
+XX
+DE   Discocelis sp. YO-2019 ICHUM:6009 mitochondrial COX1 gene for cytochrome c
+DE   oxidase subunit 1, partial cds.
+XX
+KW   .
+XX
+OS   Discocelis sp. YO-2019
+OC   Eukaryota; Metazoa; Spiralia; Lophotrochozoa; Platyhelminthes;
+OC   Rhabditophora; Polycladida; Acotylea; Cryptoceloidea; Discocelidae;
+OC   Discocelis.
+OG   Mitochondrion
+XX
+RN   [1]
+RP   1-712
+RA   Oya Y., Kajihara H.;
+RT   ;
+RL   Submitted (04-NOV-2019) to the INSDC.
+RL   Contact:Yuki Oya Hokkaido University, Graduate School of Science; N10W8,
+RL   Sapporo, Hokkaido 060-0810, Japan
+XX
+RN   [2]
+RC   DOI:10.2108/zs190136
+RA   Oya Y., Kajihara H.;
+RT   "Molecular Phylogenetic Analysis of Acotylea (Platyhelminthes:
+RT   Polycladida)";
+RL   Zool. Sci. 37:271-279(2020).
+XX
+DR   MD5; 665f1a5f231e1f3d8750c8663cfffbff.
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..712
+FT                   /organism="Discocelis sp. YO-2019"
+FT                   /organelle="mitochondrion"
+FT                   /mol_type="genomic DNA"
+FT                   /country="Japan:Kumamoto"
+FT                   /specimen_voucher="ICHUM:6009"
+FT                   /collected_by="Yuki Oya"
+FT                   /collection_date="2018-06-14"
+FT                   /db_xref="taxon:2666499"
+FT   CDS             <1..>712
+FT                   /codon_start=2
+FT                   /transl_table=9
+FT                   /gene="COX1"
+FT                   /product="cytochrome c oxidase subunit 1"
+FT                   /protein_id="BBO94002.1"
+FT                   /translation="TLYLIFGIWSGFIGTAFSFLIRSELAQPGSILNDPQLYNSIITAH
+FT                   GLIMIFFFVMPVLIGGFGNWLIPLYLTSPDMAFPRLNNMSFWLLPPAFFLLLGSFVVES
+FT                   GVGTGWTIYPPLSGNIAQSGPSVDMAIFSLHLAGVSSILGSINFITTMVNAKIQVSWGQ
+FT                   MPLFLWAVMVTAYMLVLSLPVLAGGLTMLLTDRNFNTTFFDPGGGGDPILFQHIFWFFG
+FT                   HPEVYILILPGFGMI"
+XX
+SQ   Sequence 712 BP; 200 A; 115 C; 150 G; 247 T; 0 other;
+     tacactatat ttgatctttg gaatctgatc tggatttata gggaccgcat ttaggttctt        60
+     aatacggtct gagttggccc aaccaggaag tattcttaaa gatcctcaat tatataaaag       120
+     aataatcaca gctcatggct taataatgat ttttttcttt gtgatgccag tattgatagg       180
+     aggattcggg aattgactaa taccattata cttaactagt ccagatatgg cttttccccg       240
+     actaaaaaaa atgagatttt gactgttacc cccagcattt tttctgctat taggatcctt       300
+     tgtggtggaa agaggagtag gtacagggtg aactatttat ccccctttat ctgggaatat       360
+     tgctcagagc gggccgaggg tagatatggc aatattttct ttgcatttag caggggttag       420
+     ttccatatta ggttcaatta aatttattac tacgatggtg aaagcaaaga ttcaagtatc       480
+     ttggggccaa atgccgctat ttttatgagc agttatggta acagcatata tgttagtatt       540
+     atctctcccc gtattagctg ggggtctaac tatgttgtta acagaccgta aatttaaaac       600
+     tacgttcttt gatcccgggg gagggggtga tcctatatta ttccaacata tattttggtt       660
+     ttttggacat ccagaagtgt atatattaat tcttccagga tttggaatga ta               712
+//
+ID   LC508189; SV 1; linear; genomic DNA; STD; INV; 449 BP.
+XX
+AC   LC508189;
+XX
+DT   13-JUN-2020 (Rel. 144, Created)
+DT   13-JUN-2020 (Rel. 144, Last updated, Version 1)
+XX
+DE   Discocelis sp. YO-2019 ICHUM:6009 mitochondrial gene for 16S ribosomal RNA,
+DE   partial sequence.
+XX
+KW   .
+XX
+OS   Discocelis sp. YO-2019
+OC   Eukaryota; Metazoa; Spiralia; Lophotrochozoa; Platyhelminthes;
+OC   Rhabditophora; Polycladida; Acotylea; Cryptoceloidea; Discocelidae;
+OC   Discocelis.
+OG   Mitochondrion
+XX
+RN   [1]
+RP   1-449
+RA   Oya Y., Kajihara H.;
+RT   ;
+RL   Submitted (04-NOV-2019) to the INSDC.
+RL   Contact:Yuki Oya Hokkaido University, Graduate School of Science; N10W8,
+RL   Sapporo, Hokkaido 060-0810, Japan
+XX
+RN   [2]
+RC   DOI:10.2108/zs190136
+RA   Oya Y., Kajihara H.;
+RT   "Molecular Phylogenetic Analysis of Acotylea (Platyhelminthes:
+RT   Polycladida)";
+RL   Zool. Sci. 37:271-279(2020).
+XX
+DR   MD5; fbe81e3c12ba35545d77fde62d1d0e62.
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..449
+FT                   /organism="Discocelis sp. YO-2019"
+FT                   /organelle="mitochondrion"
+FT                   /mol_type="genomic DNA"
+FT                   /country="Japan:Kumamoto"
+FT                   /specimen_voucher="ICHUM:6009"
+FT                   /collected_by="Yuki Oya"
+FT                   /collection_date="2018-06-14"
+FT                   /db_xref="taxon:2666499"
+FT   rRNA            <1..>449
+FT                   /product="16S ribosomal RNA"
+XX
+SQ   Sequence 449 BP; 148 A; 61 C; 95 G; 145 T; 0 other;
+     ttccttaaga aaatatttaa ggtactgcct gctcgatgat ataaataaag tataaattgc        60
+     tgcggtatct taactgcact aaggtagcat aattaattgt cttttaaatg gtgacttgtt       120
+     tgaatggcgt aatgagagaa agattttctt tgagttaata tgaaattata tactggggtc       180
+     aaaataccca gaaatagtag aaagacgaga agaccctgtt gagttttaca gttagtctgt       240
+     ttaaatggga aatttaatcc ctaattggga tttaattgat cttggaaaat ttatttttcg       300
+     gatataggat aaaattacca cagggataac aggacaatgc caactaagag tccaaattaa       360
+     agttggcgat tgttacctcg atgttgaatc ggaaatgtcc tactggtgca acggttaggt       420
+     aggagggtct gttcgacctt taaacttcc                                         449
+//
+ID   LC508170; SV 1; linear; genomic DNA; STD; INV; 1736 BP.
+XX
+AC   LC508170;
+XX
+DT   13-JUN-2020 (Rel. 144, Created)
+DT   13-JUN-2020 (Rel. 144, Last updated, Version 1)
+XX
+DE   Discocelis sp. YO-2019 ICHUM:6009 gene for 18S ribosomal RNA, partial
+DE   sequence.
+XX
+KW   .
+XX
+OS   Discocelis sp. YO-2019
+OC   Eukaryota; Metazoa; Spiralia; Lophotrochozoa; Platyhelminthes;
+OC   Rhabditophora; Polycladida; Acotylea; Cryptoceloidea; Discocelidae;
+OC   Discocelis.
+XX
+RN   [1]
+RP   1-1736
+RA   Oya Y., Kajihara H.;
+RT   ;
+RL   Submitted (04-NOV-2019) to the INSDC.
+RL   Contact:Yuki Oya Hokkaido University, Graduate School of Science; N10W8,
+RL   Sapporo, Hokkaido 060-0810, Japan
+XX
+RN   [2]
+RC   DOI:10.2108/zs190136
+RA   Oya Y., Kajihara H.;
+RT   "Molecular Phylogenetic Analysis of Acotylea (Platyhelminthes:
+RT   Polycladida)";
+RL   Zool. Sci. 37:271-279(2020).
+XX
+DR   MD5; 0ffa291cd64a9c3bd13caf852f05f040.
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..1736
+FT                   /organism="Discocelis sp. YO-2019"
+FT                   /mol_type="genomic DNA"
+FT                   /country="Japan:Kumamoto"
+FT                   /specimen_voucher="ICHUM:6009"
+FT                   /collected_by="Yuki Oya"
+FT                   /collection_date="2018-06-14"
+FT                   /db_xref="taxon:2666499"
+FT   rRNA            <1..>1736
+FT                   /product="18S ribosomal RNA"
+XX
+SQ   Sequence 1736 BP; 463 A; 379 C; 458 G; 436 T; 0 other;
+     ttgtctcaaa gactaagcca tgcatgtctc agtacacatc atcttacgat gaaaccgcga        60
+     atggctcatt aaatcagcta tggttccttg gatcgtgtca attacatgga taactgtggg       120
+     aattctagag ctaatacatg caccaaagcc atgaccgcaa gggaatggcg catttattag       180
+     atcaaaacca accgggcctc ggcctgcgtt gttgatgact ctggataaac ttgagctgat       240
+     cgcatggcca tgagccggcg acgtatcttt caaatgtctg ccctatcaac ttacgttggt       300
+     aggttacctg cctaccatgg tgataacggg taacggggaa tcagggttcg attccggaga       360
+     gggagcatga gaaacggcta ccagaactac ggtttgcagc aggcgcgcaa attacccact       420
+     cccggcacgg ggaggtagtg acgaaaaata acaatacggg tcttttaata ggccccgtaa       480
+     ttggaatgag tacaccttaa aaccattaac gagtaccaat tggagggcaa gtctggtgcc       540
+     agcagccgcg gtaattccag ctccaatagc gtatattaaa gttgttgcag ttaaaaagct       600
+     cgtagttgga tctgaggatt agagccacag gttggccgca tggctacact tgtggctcag       660
+     cctgcatagt cggtgattgc tttggtgctc ttaattgagt gccttaactg cccggccacg       720
+     tttactttga aaaaattgga gtgctcaaat caggcccact gcctgaacag atgtgcatgg       780
+     aataatggaa aaggacttcg gttctatttt gttggttttc ggaacatgaa gtaatgatta       840
+     agagggacag acgggggcat tcgtattgcg gtgggagagg tgaaattctt ggatcatcgc       900
+     aagacgccct acagcgaaag catttgccaa gaatgtttcc attaatcaag aacgaaagtc       960
+     agaggttcga agacgatcag ataccgtcct agttctgacc ataaacgatg ccaactggca      1020
+     atccgttgcg attgcaagtt cgatccaacg ggcagcctcc gggaaaccaa agtctttggg      1080
+     ttccggggga agtatggttg caaagctgaa acttaaagga attgacggaa aggcaccaca      1140
+     aggagtggag cctgcggctt aatttgactc aacacgggaa aactcacccg gcccggacac      1200
+     tgtgaggatt gacagattga aagctctttc ttgattcggt gggtggtggt gcatggccgt      1260
+     tcttagttgg tggagcgatt tgtctggtta attccgataa cgaacgagac tctagcctac      1320
+     taaatagtac actcatcctt gttgtgtgag tgccgacttc ttagggggac aagtggcatt      1380
+     caagccatac gaaattgagc aataacaggt ctgtgatgcc cttagatgtc cggggccgca      1440
+     cgcgcgctac actgaatagc gtaacgagtt gttctcctga tccgcaaggg tcgggcaacc      1500
+     tgttgaaacc tattcgtgac agggatcggg gcttgtaact tttccccgtg aacgaggaat      1560
+     tcctagtaag cgcaagtcat aaacttgcgt tgattacgtc cctgcctttt gtacacaccg      1620
+     cccgtcgcta ctaccgattg aatggtttag caaggtcttc ggattggcgc ctgatagttt      1680
+     cgactgtctt ggtgtccgag aagatgatca aacttgatca tttagaggaa gtaaaa          1736
+//
+ID   LC508146; SV 1; linear; genomic DNA; STD; INV; 1010 BP.
+XX
+AC   LC508146;
+XX
+DT   13-JUN-2020 (Rel. 144, Created)
+DT   13-JUN-2020 (Rel. 144, Last updated, Version 1)
+XX
+DE   Discocelis sp. YO-2019 ICHUM:6009 gene for 28S ribosomal RNA, partial
+DE   sequence.
+XX
+KW   .
+XX
+OS   Discocelis sp. YO-2019
+OC   Eukaryota; Metazoa; Spiralia; Lophotrochozoa; Platyhelminthes;
+OC   Rhabditophora; Polycladida; Acotylea; Cryptoceloidea; Discocelidae;
+OC   Discocelis.
+XX
+RN   [1]
+RP   1-1010
+RA   Oya Y., Kajihara H.;
+RT   ;
+RL   Submitted (04-NOV-2019) to the INSDC.
+RL   Contact:Yuki Oya Hokkaido University, Graduate School of Science; N10W8,
+RL   Sapporo, Hokkaido 060-0810, Japan
+XX
+RN   [2]
+RC   DOI:10.2108/zs190136
+RA   Oya Y., Kajihara H.;
+RT   "Molecular Phylogenetic Analysis of Acotylea (Platyhelminthes:
+RT   Polycladida)";
+RL   Zool. Sci. 37:271-279(2020).
+XX
+DR   MD5; 311d416a4159ace928f320cbef141382.
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..1010
+FT                   /organism="Discocelis sp. YO-2019"
+FT                   /mol_type="genomic DNA"
+FT                   /country="Japan:Kumamoto"
+FT                   /specimen_voucher="ICHUM:6009"
+FT                   /collected_by="Yuki Oya"
+FT                   /collection_date="2018-06-14"
+FT                   /db_xref="taxon:2666499"
+FT   rRNA            <1..>1010
+FT                   /product="28S ribosomal RNA"
+XX
+SQ   Sequence 1010 BP; 223 A; 231 C; 317 G; 239 T; 0 other;
+     acaaggattc ctctagtaac ggcgagcgaa cgaggaagag cccagcaccg aattctgcac        60
+     ctttctggtg ctagaaaatg tggtgtttag gccgtgcttt gcgctggtat gattctcctc       120
+     aagtccactt gattgtggct tcaggcccag agagggtgta aggcccgtgg aggcgagtcg       180
+     tccggtgccc ggcatgtcct tagagtcggg ttgtttggga atgcagccca aagcgggtgg       240
+     taaactccat ccaaggctaa atactagcac gagtccgata gcgaagaagt accgcgaggg       300
+     aaagttgaaa agaactttga agagagagtt caagagtacg tgaaaccgct gagaggcaaa       360
+     ctggtggagc tgaaatggtc ttgaggaatt cagcccgtcc tggcggcgat ggcttcagtt       420
+     gtgagatctc acgactccgc tgtaagctaa tctgctgtta ggataggtgc actttcttct       480
+     tgaccggacc acgaccggcg acttgtcttg gctgacatag gcggaaggta gcgttcgctt       540
+     ctgtgaacgt gttatagcca cctgttcgga ttgagcgagg cgttggaagc tttcttagac       600
+     gcttgccctc tgggctcgta cgttgtctct ttccgatgtg tcaccggctt cactgccttg       660
+     gcaggggtgt cggggacgcg tcggttagcg gcggcctctg cgattggcgt cgacagtctg       720
+     tggttttgaa gtaggcagtc cacctgaccc gtcttgaaac acggaccaag gagtctaaca       780
+     tgtgcgcgag tcattgggtt ctacgaaacc taaaggcgca gtgaaagtga agattcattc       840
+     agatgaattg aggtgggatc ctgggttacg tgctcaggcg cactaccggc ccgttcgaca       900
+     tgttttcatg cgggcggagc aagagcgtac acgttgggac ccgaaagatg gtgaactatg       960
+     cttgcgcagg tcgaagccag aggaaactct ggtggaggac cgtagcgatt                 1010
+//

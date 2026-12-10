@@ -1,0 +1,26 @@
+{
+  "baseline_commit": "4721fdf234c398556156107e26fc83b8f2cdfcc2",
+  "fixture_version": 1,
+  "inputs": {
+    "inputs/16S.fasta": "995ea517c287c7169a8e96376d8dbbb9b4e58fda76a4cc0622f54884527c3754",
+    "inputs/18S.fasta": "506a0efb933169f1302f4a105dfb79479a4c8d550595a480c4bcd225ac23fdca",
+    "inputs/28S.fasta": "4d06b9ebc8e698acae7c12a2a0f757381396c661d83f9d511963df24a510f7d1",
+    "inputs/COI.fasta": "bf70697ada5b71b8657102261e889819aa71b19510ab0fa6c8a6f75e0d9e9def"
+  },
+  "outputs": {
+    "06_concat/combined_multigene.fasta": "15c33a68355437f54f2d92d7db63f368d8b7b8fb265fe79df93d69d82dd1b210",
+    "06_concat/combined_multigene_info.txt": "f058175d2884529923971265417df9930f57e42bb075d74e9b40c228ef03d99d",
+    "06_concat/combined_multigene_partitions.nex": "1fdcab24850c0518b84d297bdbabae92a41cb6c9a05e6247e182b74d8b8becd4",
+    "06_concat/combined_multigene_partitions.txt": "9471189fb77563b9d22d1c5198ea02cddc1f18c0296f5c7bbb216db8479e6d63",
+    "06_concat/missing_data.tsv": "ff3cbb34055d9c50014b80c36f60fc5f50ee1b3d63649f820ac3db4d856cf4c5",
+    "07_iqtree/iqtree_command.txt": "eafbb1b090f8742fb70dc67e8e0be60b070e2b63937db7c60b3ff033a5ed8b4f",
+    "08_mrbayes/combined_multigene_for_BI.nex": "8205a0b1d9ad29f6b354b879cd58e3a2cacb09470e8b4b1ab4be03b7abab4c67",
+    "08_mrbayes/combined_multigene_for_BI_checked.nex": "65ae76c16326c4e21e68024492427f7c90fc2d56c229d003c25e4da40be7eb7c",
+    "08_mrbayes/combined_multigene_mrbayes_block.nex": "c00512f3559d562ccb9cfbc9140573809384794db2ac8c381e7e81add112e0b8",
+    "08_mrbayes/mrbayes_input_summary.txt": "2e78a3f6d727d8633ef9cd533f7414cd2306242fcdb160cb34dd4402f99cd373",
+    "08_mrbayes/taxon_name_mapping.tsv": "09f928e290e6ce289ccf85dee5ffb6ec4e3434e4c382d59fd6c53744f507111c",
+    "taxon_overlap/taxon_overlap.tsv": "8a0819ba5a2cec8f45b2e1f2cfb187cc7c9417d4a1cd891d14eba4830cd05993",
+    "taxon_overlap/taxon_overlap_summary.txt": "2396bfeacb532d3b54eae1ba2da2305952fe72872b5408eb497604cce4f9b0bf"
+  },
+  "purpose": "pre-workflow-ux-refactor four-gene baseline"
+}

@@ -1,0 +1,8 @@
+{
+  "raw_fasta_dir": "input",
+  "output_dir": ".",
+  "mafft_command": "mafft",
+  "trim_command": "clipkit",
+  "iqtree_command": "iqtree2",
+  "mrbayes_command": "mb"
+}

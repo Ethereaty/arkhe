@@ -1,0 +1,69 @@
+ID   MW377493; SV 1; linear; genomic DNA; STD; INV; 1111 BP.
+XX
+AC   MW377493;
+XX
+DT   10-MAR-2021 (Rel. 144, Created)
+DT   10-MAR-2021 (Rel. 144, Last updated, Version 1)
+XX
+DE   Ceratoplana sp. n. JR-2020 voucher NMV F248135 large subunit ribosomal RNA
+DE   gene, partial sequence.
+XX
+KW   .
+XX
+OS   Ceratoplana sp. n. JR-2020
+OC   Eukaryota; Metazoa; Spiralia; Lophotrochozoa; Platyhelminthes;
+OC   Rhabditophora; Polycladida; Acotylea; Leptoplanoidea; Stylochoplanidae;
+OC   Ceratoplana.
+XX
+RN   [1]
+RP   1-1111
+RA   Rodriguez J., Hutchings P., Williamson J.E.;
+RT   "Biodiversity of intertidal marine flatworms (Polycladida, Platyhelminthes)
+RT   in southeastern Australia";
+RL   Unpublished.
+XX
+RN   [2]
+RP   1-1111
+RA   Rodriguez J., Hutchings P., Williamson J.E.;
+RT   ;
+RL   Submitted (16-DEC-2020) to the INSDC.
+RL   Marine Invertebrates, Australian Museum, 1 William St, Darlinghurst NSW
+RL   2010, Sydney, NSW 2010, Australia
+XX
+DR   MD5; 97ccbaecd45d14bdceaacfd7060a50b1.
+XX
+CC   ##Assembly-Data-START##
+CC   Sequencing Technology :: Sanger dideoxy sequencing
+CC   ##Assembly-Data-END##
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..1111
+FT                   /organism="Ceratoplana sp. n. JR-2020"
+FT                   /mol_type="genomic DNA"
+FT                   /specimen_voucher="NMV F248135"
+FT                   /db_xref="taxon:2797220"
+FT   rRNA            <1..>1111
+FT                   /product="large subunit ribosomal RNA"
+XX
+SQ   Sequence 1111 BP; 262 A; 250 C; 332 G; 267 T; 0 other;
+     tctcctcaag tccacttgat tgtggcttca ggcccagaga gggtgtaagg cccgtggagg        60
+     cgagttgtcc ggtgcccggc acgtccttag agtcgggttg tttgggaatg cagcccaaag       120
+     cgggtggtaa actccatcca aggctaaata ctagcacgag tccgatagcg aagaagtacc       180
+     gcgagggaaa gttgaaaaga actttgaaga gagagttcaa gagtacgtga aaccgctgag       240
+     aggcaaactg gtggagctca aatggtcttg cggaattcag cccttcctac tagagatggt       300
+     gtcagttgtg agatctcacg actccgctgg cgctcttctt cgtgaaggat aggtgcactt       360
+     tcttcttgac cggaccacga ccagcgacct gtcttgtctg acgtaggtgg aaggtagcgt       420
+     tcacttcggt gaacgtgtta tagccgtcta ttcggagtga gcagggcgtt ggatactaaa       480
+     ggcgcttgcc cttcgggctc gtacgttgtc tcttttcgat gtgtcgctgg cttcactgcc       540
+     tttggcaggg gtgttggaga cgcgttggtt agcggcggcc tctgcgattg gcgtcgaaag       600
+     tctgtggtta tgaagtaggc agtccacctg acccgtcttg aaacacggac caaggagtct       660
+     aacatgtgcg cgagtcattg ggttctacga aacctaaagg cgcagtgaaa gtgaagatcc       720
+     attttgatgg attgaggtgg gatcctgagt cacgtgctcg ggcgcactac cggcccgttc       780
+     gacatatttt tatgcgggcg gagcaagagc gtacacgttg ggacccgaaa gatggtgaac       840
+     tatgcttgcg caggtcgaag ccagaggaaa ctctggtgga ggaccgtagc gattctgacg       900
+     tgcaaatcga tcgtcaaacg tgagtatagg ggcgaaagac taatcgaacc atctagtagc       960
+     tggttccctc cgaagtttcc ctcaggatag ctggcactcg ggaaacgaaa cagttttatc      1020
+     cggtaaagcg aatgattaga ggtattggga cgaaactgct ctcaacctat tctcaaactt      1080
+     taaatgggta agatgcccga ctcgctcaat t                                     1111
+//

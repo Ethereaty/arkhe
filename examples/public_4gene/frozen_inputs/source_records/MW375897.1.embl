@@ -1,0 +1,79 @@
+ID   MW375897; SV 1; linear; genomic DNA; STD; INV; 849 BP.
+XX
+AC   MW375897;
+XX
+DT   10-MAR-2021 (Rel. 144, Created)
+DT   10-MAR-2021 (Rel. 144, Last updated, Version 1)
+XX
+DE   Ceratoplana sp. n. JR-2020 voucher NMV F248135 cytochrome c oxidase subunit
+DE   I (COX1) gene, partial cds; mitochondrial.
+XX
+KW   .
+XX
+OS   Ceratoplana sp. n. JR-2020
+OC   Eukaryota; Metazoa; Spiralia; Lophotrochozoa; Platyhelminthes;
+OC   Rhabditophora; Polycladida; Acotylea; Leptoplanoidea; Stylochoplanidae;
+OC   Ceratoplana.
+OG   Mitochondrion
+XX
+RN   [1]
+RP   1-849
+RA   Rodriguez J., Hutchings P., Williamson J.E.;
+RT   "Biodiversity of intertidal marine flatworms (Polycladida, Platyhelminthes)
+RT   in southeastern Australia";
+RL   Unpublished.
+XX
+RN   [2]
+RP   1-849
+RA   Rodriguez J., Hutchings P., Williamson J.E.;
+RT   ;
+RL   Submitted (16-DEC-2020) to the INSDC.
+RL   Marine Invertebrates, Australian Museum, 1 William St, Darlinghurst NSW
+RL   2010, Sydney, NSW 2010, Australia
+XX
+DR   MD5; dba3afa169da67471f5d8a9138bcbdf9.
+XX
+CC   ##Assembly-Data-START##
+CC   Sequencing Technology :: Sanger dideoxy sequencing
+CC   ##Assembly-Data-END##
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..849
+FT                   /organism="Ceratoplana sp. n. JR-2020"
+FT                   /organelle="mitochondrion"
+FT                   /mol_type="genomic DNA"
+FT                   /specimen_voucher="NMV F248135"
+FT                   /db_xref="taxon:2797220"
+FT   gene            <1..>849
+FT                   /gene="COX1"
+FT   CDS             <1..>849
+FT                   /codon_start=3
+FT                   /transl_table=9
+FT                   /gene="COX1"
+FT                   /product="cytochrome c oxidase subunit I"
+FT                   /protein_id="QPZ75192.1"
+FT                   /translation="PLYLTSPDMAFPRLNNMSFWLLPPALFLLLGSFVVENGVGTGWTI
+FT                   YPPLSSNIAHSGPSVDMAIFSLHLAGASSILGSINFITTMINAKIQISWGQMPLFLWAV
+FT                   MVTAYMLVLSLPVLAGGLTMLLTDRNFNTTFFDPGGGGDPVLFQHIFWFFGHPEVYILI
+FT                   LPGFGMVSQIVAAYSGKDSAFGHMGMVYAILGIGFLGFIVWAHHMYTVGLDIDTRAYFT
+FT                   GATMIIAVPTGIKIFSWLATFYGRPLGESDNIVGAMWSTGFIFLFTLGGLTGVVLASAS
+FT                   L"
+XX
+SQ   Sequence 849 BP; 235 A; 161 C; 187 G; 266 T; 0 other;
+     tacctttata tttaaccagc cctgatatgg ccttcccacg gcttaataac atgagttttt        60
+     gactcttacc ccccgccctt tttttactac tagggtcctt cgttgtagag aatggagtag       120
+     gtacaggatg gactatttat cccccactat catctaaaat cgcccacaga ggtccgagag       180
+     tagacatggc tatattttct ttacatttag ccggggctag gtcgatatta gggtccatta       240
+     atttcatcac aacaatgatt aaagcaaaga tccaaatttc ttgaggtcaa atgccattgt       300
+     ttttgtgagc tgtaatggta acggcttata tgttagtact atccttgcca gttctggcag       360
+     gaggtctgac aatgctttta accgatcgaa aatttaaaac tactttcttc gaccctggtg       420
+     ggggagggga cccagtttta ttccaacaca tattttgatt cttcggacat cccgaagtat       480
+     atatattaat tctaccaggg tttggtatgg tatcacaaat agtggcagct tacagtggta       540
+     aggacagtgc atttggtcat atgggtatgg tatacgcaat attaggaata ggctttttag       600
+     ggtttatagt atgagcgcat cacatgtaca cagttggact agatatagat acacgggcct       660
+     atttcacagg agccacaatg ataatagcag taccaacagg aataaagatc tttagatgat       720
+     tagcaacatt ttatggtcgc cctttagggg aaagtgacaa tatagttggg gctatgtgat       780
+     cgacagggtt catattccta ttcactctag gtggtctaac aggtgtagta ttggccagag       840
+     ctagtttag                                                               849
+//

@@ -1,0 +1,25 @@
+Combined multigene alignment info
+
+number of taxa: 3
+number of partitions: 4
+total length: 48
+mode: allow-missing
+missing partition entries filled with N: 1
+
+Genes:
+- COI
+  input file: <REPO_ROOT>/tests/fixtures/workflow_baseline_4gene/inputs/COI.fasta
+  gene length: 12
+  partition range: 1-12
+- 16S
+  input file: <REPO_ROOT>/tests/fixtures/workflow_baseline_4gene/inputs/16S.fasta
+  gene length: 12
+  partition range: 13-24
+- 18S
+  input file: <REPO_ROOT>/tests/fixtures/workflow_baseline_4gene/inputs/18S.fasta
+  gene length: 12
+  partition range: 25-36
+- 28S
+  input file: <REPO_ROOT>/tests/fixtures/workflow_baseline_4gene/inputs/28S.fasta
+  gene length: 12
+  partition range: 37-48

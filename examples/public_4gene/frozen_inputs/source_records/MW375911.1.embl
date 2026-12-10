@@ -1,0 +1,77 @@
+ID   MW375911; SV 1; linear; genomic DNA; STD; INV; 807 BP.
+XX
+AC   MW375911;
+XX
+DT   10-MAR-2021 (Rel. 144, Created)
+DT   10-MAR-2021 (Rel. 144, Last updated, Version 1)
+XX
+DE   Echinoplana celerrima voucher AM W.50263 cytochrome c oxidase subunit I
+DE   (COX1) gene, partial cds; mitochondrial.
+XX
+KW   .
+XX
+OS   Echinoplana celerrima
+OC   Eukaryota; Metazoa; Spiralia; Lophotrochozoa; Platyhelminthes;
+OC   Rhabditophora; Polycladida; Acotylea; Leptoplanoidea; Gnesiocerotidae;
+OC   Echinoplana.
+OG   Mitochondrion
+XX
+RN   [1]
+RP   1-807
+RA   Rodriguez J., Hutchings P., Williamson J.E.;
+RT   "Biodiversity of intertidal marine flatworms (Polycladida, Platyhelminthes)
+RT   in southeastern Australia";
+RL   Unpublished.
+XX
+RN   [2]
+RP   1-807
+RA   Rodriguez J., Hutchings P., Williamson J.E.;
+RT   ;
+RL   Submitted (16-DEC-2020) to the INSDC.
+RL   Marine Invertebrates, Australian Museum, 1 William St, Darlinghurst NSW
+RL   2010, Sydney, NSW 2010, Australia
+XX
+DR   MD5; 1a7346ea60126935e3f71045db776a9a.
+XX
+CC   ##Assembly-Data-START##
+CC   Sequencing Technology :: Sanger dideoxy sequencing
+CC   ##Assembly-Data-END##
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..807
+FT                   /organism="Echinoplana celerrima"
+FT                   /organelle="mitochondrion"
+FT                   /mol_type="genomic DNA"
+FT                   /specimen_voucher="AM W.50263"
+FT                   /db_xref="taxon:983673"
+FT   gene            <1..>807
+FT                   /gene="COX1"
+FT   CDS             <1..>807
+FT                   /codon_start=2
+FT                   /transl_table=9
+FT                   /gene="COX1"
+FT                   /product="cytochrome c oxidase subunit I"
+FT                   /protein_id="QPZ75206.1"
+FT                   /translation="LYLTSPDMAFPRLNNMSFWLLPPAFFLLLSSFVVESGVGTGWTIY
+FT                   PPLSSNIAQSGPSVDLAIFSLHLAGVSSILGSINFITTMVNAKLQVSWGQMPLFLWAVM
+FT                   VTAYMLVLSLPVLAGGLTMLLTDRNFNTTFFDPGGGGDPILFQHIFWFFGHPEVYILIL
+FT                   PGFGMISQIVTFYSGKDSAFGHMGMVYAILGIGFLGFIVWAHHMYTVGLDIDTRAYFTG
+FT                   ATMIIAVPTGIKIFSWLATFYGRPLSQDMELVGPLWGTGFIFLFTLG"
+XX
+SQ   Sequence 807 BP; 207 A; 135 C; 181 G; 284 T; 0 other;
+     tttatatttg acaagtccag atatggcttt tccccggtta aaaaaaatga ggttttggct        60
+     attacccccc gcattttttc tactattaag ttcttttgta gtagaaagag gtgtaggtac       120
+     aggatgaaca atttaccccc cgttgtcatc aaatatagct caaaggggtc ctagggtcga       180
+     tctagcaatt ttctcccttc atttggcggg agttaggtca attttaggtt ctattaattt       240
+     cataacaact atggtgaatg ccaagttaca agtaagatgg ggccaaatgc ccttattttt       300
+     atgggcagta atggtaacag cttacatgtt agtcttgtcc cttccagtac ttgctggggg       360
+     tctgactatg ttattaacag atcgtaaatt taaaactact ttttttgatc ctgggggagg       420
+     tggagatcct atattgtttc aacacatttt ctggttcttc gggcacccag aggtatatat       480
+     attaattctt ccaggatttg gtatgatatc ccaaatcgtg accttttata ggggtaagga       540
+     tagggccttt ggtcatatgg gtatggtgta cgctatatta ggtattggat ttttaggttt       600
+     tattgtgtga gctcaccata tgtatacagt tggtttagat atagatacgc gagcgtattt       660
+     tacaggagca actatgatta tagctgttcc aactgggata aagatattta gttgactagc       720
+     tactttctat gggcggcctt taagccaaga tatggagcta gttggcccct tatggggaac       780
+     aggatttatt tttctgttca ctctagg                                           807
+//

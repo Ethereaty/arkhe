@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arkhe-phylo"
+version = "0.7.0.dev1"
+description = "Project-oriented reproducible integrative taxonomy analysis framework"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["biopython>=1.85,<2"]
+authors = [{name = "Qi Zhong"}]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = [
+  "phylogenetics",
+  "integrative taxonomy",
+  "bioinformatics",
+  "reproducibility",
+  "COI",
+  "DNA barcoding",
+  "species delimitation",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Science/Research",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+
+[project.scripts]
+arkhe = "arkhe.main:main"
+
+[tool.setuptools.packages.find]
+include = ["arkhe*"]

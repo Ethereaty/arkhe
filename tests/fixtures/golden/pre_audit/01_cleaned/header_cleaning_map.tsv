@@ -1,0 +1,10 @@
+gene	old_header	clean_header
+18S	Taxon A	Taxon_A
+18S	Taxon-B	Taxon_B
+18S	Outgroup taxon	Outgroup_taxon
+28S	Taxon A	Taxon_A
+28S	Taxon-B	Taxon_B
+28S	Outgroup taxon	Outgroup_taxon
+COI	Taxon A	Taxon_A
+COI	Taxon-B	Taxon_B
+COI	Outgroup taxon	Outgroup_taxon

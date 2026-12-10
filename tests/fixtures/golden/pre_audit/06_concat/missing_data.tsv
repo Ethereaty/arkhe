@@ -1,0 +1,10 @@
+taxon	gene	status	filled_length	filled_with_N
+Taxon_A	18S	present	0	no
+Taxon_A	28S	present	0	no
+Taxon_A	COI	present	0	no
+Taxon_B	18S	present	0	no
+Taxon_B	28S	present	0	no
+Taxon_B	COI	present	0	no
+Outgroup_taxon	18S	present	0	no
+Outgroup_taxon	28S	present	0	no
+Outgroup_taxon	COI	present	0	no

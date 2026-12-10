@@ -1,0 +1,3 @@
+node_id	split	ml_clade	ml_support	bi_posterior	matched
+ML_node_1	Outgroup_taxon|Taxon_A,Taxon_B	Taxon_A,Taxon_B	90	0.99	yes
+ML_node_2	Outgroup_taxon|Taxon_A,Taxon_B	Outgroup_taxon	80	0.99	yes

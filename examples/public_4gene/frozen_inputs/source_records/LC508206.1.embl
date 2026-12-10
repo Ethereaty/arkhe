@@ -1,0 +1,72 @@
+ID   LC508206; SV 1; linear; genomic DNA; STD; INV; 712 BP.
+XX
+AC   LC508206;
+XX
+DT   13-JUN-2020 (Rel. 144, Created)
+DT   13-JUN-2020 (Rel. 144, Last updated, Version 1)
+XX
+DE   Discocelis sp. YO-2019 ICHUM:6009 mitochondrial COX1 gene for cytochrome c
+DE   oxidase subunit 1, partial cds.
+XX
+KW   .
+XX
+OS   Discocelis sp. YO-2019
+OC   Eukaryota; Metazoa; Spiralia; Lophotrochozoa; Platyhelminthes;
+OC   Rhabditophora; Polycladida; Acotylea; Cryptoceloidea; Discocelidae;
+OC   Discocelis.
+OG   Mitochondrion
+XX
+RN   [1]
+RP   1-712
+RA   Oya Y., Kajihara H.;
+RT   ;
+RL   Submitted (04-NOV-2019) to the INSDC.
+RL   Contact:Yuki Oya Hokkaido University, Graduate School of Science; N10W8,
+RL   Sapporo, Hokkaido 060-0810, Japan
+XX
+RN   [2]
+RC   DOI:10.2108/zs190136
+RA   Oya Y., Kajihara H.;
+RT   "Molecular Phylogenetic Analysis of Acotylea (Platyhelminthes:
+RT   Polycladida)";
+RL   Zool. Sci. 37:271-279(2020).
+XX
+DR   MD5; 665f1a5f231e1f3d8750c8663cfffbff.
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..712
+FT                   /organism="Discocelis sp. YO-2019"
+FT                   /organelle="mitochondrion"
+FT                   /mol_type="genomic DNA"
+FT                   /country="Japan:Kumamoto"
+FT                   /specimen_voucher="ICHUM:6009"
+FT                   /collected_by="Yuki Oya"
+FT                   /collection_date="2018-06-14"
+FT                   /db_xref="taxon:2666499"
+FT   CDS             <1..>712
+FT                   /codon_start=2
+FT                   /transl_table=9
+FT                   /gene="COX1"
+FT                   /product="cytochrome c oxidase subunit 1"
+FT                   /protein_id="BBO94002.1"
+FT                   /translation="TLYLIFGIWSGFIGTAFSFLIRSELAQPGSILNDPQLYNSIITAH
+FT                   GLIMIFFFVMPVLIGGFGNWLIPLYLTSPDMAFPRLNNMSFWLLPPAFFLLLGSFVVES
+FT                   GVGTGWTIYPPLSGNIAQSGPSVDMAIFSLHLAGVSSILGSINFITTMVNAKIQVSWGQ
+FT                   MPLFLWAVMVTAYMLVLSLPVLAGGLTMLLTDRNFNTTFFDPGGGGDPILFQHIFWFFG
+FT                   HPEVYILILPGFGMI"
+XX
+SQ   Sequence 712 BP; 200 A; 115 C; 150 G; 247 T; 0 other;
+     tacactatat ttgatctttg gaatctgatc tggatttata gggaccgcat ttaggttctt        60
+     aatacggtct gagttggccc aaccaggaag tattcttaaa gatcctcaat tatataaaag       120
+     aataatcaca gctcatggct taataatgat ttttttcttt gtgatgccag tattgatagg       180
+     aggattcggg aattgactaa taccattata cttaactagt ccagatatgg cttttccccg       240
+     actaaaaaaa atgagatttt gactgttacc cccagcattt tttctgctat taggatcctt       300
+     tgtggtggaa agaggagtag gtacagggtg aactatttat ccccctttat ctgggaatat       360
+     tgctcagagc gggccgaggg tagatatggc aatattttct ttgcatttag caggggttag       420
+     ttccatatta ggttcaatta aatttattac tacgatggtg aaagcaaaga ttcaagtatc       480
+     ttggggccaa atgccgctat ttttatgagc agttatggta acagcatata tgttagtatt       540
+     atctctcccc gtattagctg ggggtctaac tatgttgtta acagaccgta aatttaaaac       600
+     tacgttcttt gatcccgggg gagggggtga tcctatatta ttccaacata tattttggtt       660
+     ttttggacat ccagaagtgt atatattaat tcttccagga tttggaatga ta               712
+//

@@ -1,0 +1,1958 @@
+{
+  "schema_version": 1,
+  "dataset_id": "arkhe_public_4gene_5taxa_frozen_20260905",
+  "purpose": "Public-only technical integration validation, not a species delimitation study or a publication-grade phylogeny.",
+  "taxonomic_conclusion": false,
+  "public_accession_only": true,
+  "specimen_mapping": "Every taxon's four accessions have an identical annotated specimen_voucher or isolate. No cross-specimen stitching or taxonomy updates were performed.",
+  "outgroup_taxon_id": "Cestoplana_rubrocincta",
+  "taxon_count": 5,
+  "record_count": 20,
+  "gene_counts": {
+    "COI": 5,
+    "16S": 5,
+    "18S": 5,
+    "28S": 5
+  },
+  "input_policy": "Extract annotated CDS/rRNA feature. For COI only, honor codon_start and remove incomplete terminal codon bases; require exact match of complete-codon translation to the annotated amino-acid prefix under table 9. An additional annotated terminal amino acid is allowed only if every completion of the original partial codon implies it. Retain complete original features and IUPAC ambiguity characters separately. No common-length clipping, padding, or internal edits.",
+  "software": {
+    "biopython": "1.85",
+    "builder_sha256": "863acbb2ce8a6ff5f0767ef18a69a793683c38d59ce621a9715d780655b59050"
+  },
+  "files": {
+    "accessions.tsv": "80a0169a05a6510fd86766a1708219d897f08675683ead5158f73d83d469fbda",
+    "inputs/16S.fasta": "2fb336f619cd9d02f298314e1ae699a93caf62b3697efcf6170fad31e3c4829e",
+    "inputs/18S.fasta": "94c75a61207a3cca98d396e5fcbcac15656145293287074e8ab3a57f4d13a577",
+    "inputs/28S.fasta": "e7d2d8e1a82d0649ce663162b1cccf507037bb0213a2e174df3204c174e9dcab",
+    "inputs/COI.fasta": "183ae1fb9df97c65628ac73c97b47e928dba754efde13836d6a124495fa2eb40",
+    "raw_features/16S.fasta": "2fb336f619cd9d02f298314e1ae699a93caf62b3697efcf6170fad31e3c4829e",
+    "raw_features/18S.fasta": "94c75a61207a3cca98d396e5fcbcac15656145293287074e8ab3a57f4d13a577",
+    "raw_features/28S.fasta": "e7d2d8e1a82d0649ce663162b1cccf507037bb0213a2e174df3204c174e9dcab",
+    "raw_features/COI.fasta": "c586f59da0983548c3a4935cc62ee225bf8aff71644116217a64744abf139a65",
+    "raw_features/COI.translation.fasta": "4b9f0ae6e56b7f950f3d9706e8f01038b065610b5690a95368fe73289a3819dc"
+  },
+  "records": [
+    {
+      "accession": "LC508203.1",
+      "expected_gene": "COI",
+      "role": "ingroup",
+      "taxon_id": "Amemiyaia_pacifica",
+      "display_name": "Amemiyaia pacifica",
+      "notes": "Public NCBI example",
+      "provider": "European Nucleotide Archive (INSDC mirror)",
+      "record_url": "https://www.ebi.ac.uk/ena/browser/view/LC508203.1",
+      "download_url": "https://www.ebi.ac.uk/ena/browser/api/embl/LC508203.1",
+      "retrieval_origin": "historical_cache",
+      "retrieved_on": null,
+      "historical_cache_date_label": "2026-07-28",
+      "retrieval_note": "Reused an exact public ENA record from the 2026-07-28 audit cache; original retrieval timestamp was not recorded.",
+      "original_container_name": "batch_003.embl",
+      "original_container_sha256": "0762274e690f4ff39cf407933d84559814d8c49bc166ddbda2c5cc010e060439",
+      "source_record_file": "source_records/LC508203.1.embl",
+      "source_record_sha256": "e318acd5813373db4eda7985d5dd6a612c7b36bac1e13ae9f11ef8004a553a46",
+      "record_organism": "Amemiyaia pacifica",
+      "gene_assignment_evidence": "explicit gene/product qualifier",
+      "record_taxonomy": [
+        "Eukaryota",
+        "Metazoa",
+        "Spiralia",
+        "Lophotrochozoa",
+        "Platyhelminthes",
+        "Rhabditophora",
+        "Polycladida",
+        "Acotylea",
+        "Cryptoceloidea",
+        "Cryptocelidae",
+        "Amemiyaia"
+      ],
+      "record_references": [
+        {
+          "title": ";",
+          "authors": "Oya Y., Kajihara H.",
+          "journal": "Submitted (04-NOV-2019) to the INSDC. Contact:Yuki Oya Hokkaido University, Graduate School of Science; N10W8, Sapporo, Hokkaido 060-0810, Japan",
+          "pubmed_id": "",
+          "doi": ""
+        },
+        {
+          "title": "Molecular Phylogenetic Analysis of Acotylea (Platyhelminthes: Polycladida)",
+          "authors": "Oya Y., Kajihara H.",
+          "journal": "Zool. Sci. 37:271-279(2020).",
+          "pubmed_id": "",
+          "doi": ""
+        }
+      ],
+      "source_qualifiers": {
+        "organism": [
+          "Amemiyaia pacifica"
+        ],
+        "organelle": [
+          "mitochondrion"
+        ],
+        "isolate": [
+          "YO20170823_01"
+        ],
+        "mol_type": [
+          "genomic DNA"
+        ],
+        "country": [
+          "Japan:Wakayama"
+        ],
+        "collected_by": [
+          "Yuki Oya"
+        ],
+        "collection_date": [
+          "2017-08-23"
+        ],
+        "db_xref": [
+          "taxon:1784811"
+        ]
+      },
+      "record_sequence_length": 712,
+      "record_sequence_sha256": "610b900e5ca103adfe08a196a5546e052ff9ec1bea3045e4c2ad96e2e3c01921",
+      "annotated_feature_type": "CDS",
+      "annotated_feature_location": "[<0:>712](+)",
+      "annotated_feature_qualifiers": {
+        "codon_start": [
+          "2"
+        ],
+        "transl_table": [
+          "9"
+        ],
+        "gene": [
+          "COX1"
+        ],
+        "product": [
+          "cytochrome c oxidase subunit 1"
+        ],
+        "protein_id": [
+          "BBO93999.1"
+        ],
+        "translation": [
+          "TLYLIFGIWSGLIGTAFSFLIRSELAQPGSILNDPQLYNSIITAHGLIMIFFFVMPVLIGGFGNWLIPLYLTSPDMAFPRLNNMSFWLLPPSFFLLLGSFIVDNGVGTGWTIYPPLSGNIAQSGPSVDMAIFSLHLAGASSILGSINFITTMVNAKIQISWGQLPLFLWAVMITAYMLVLSLPVLAGGLTMLLTDRNFNTSFFDPGGGGDPILFQHIFWFFGHPEVYILILPGFGMI"
+        ]
+      },
+      "feature_start_1based_inclusive": 1,
+      "feature_end_1based_inclusive": 712,
+      "feature_strand": 1,
+      "raw_feature_length": 712,
+      "ambiguous_base_counts_retained": {},
+      "raw_feature_sequence_sha256": "610b900e5ca103adfe08a196a5546e052ff9ec1bea3045e4c2ad96e2e3c01921",
+      "analysis_start_1based_inclusive": 2,
+      "analysis_end_1based_inclusive": 712,
+      "analysis_sequence_length": 711,
+      "analysis_sequence_sha256": "f2b7d3ad24064f8a8810414df7d2f2931f1681184ed9cdd09ca2d1907d3acf82",
+      "coding_validation": {
+        "annotation_codon_start": 2,
+        "annotation_translation_table": 9,
+        "analysis_reading_frame": 1,
+        "analysis_genetic_code": 9,
+        "left_partial_codon_bases_removed": 1,
+        "right_partial_codon_bases_removed": 0,
+        "translated_amino_acids": 237,
+        "internal_stop_count": 0,
+        "annotation_translation_exact_match": true,
+        "complete_codon_translation_matches_annotation_prefix": true,
+        "annotation_terminal_partial_codon_amino_acid_omitted": null,
+        "translation_sha256": "d8698a93ead59dc67e951a6633fc2822fa353f76133afa8a03fcf30c3971551a"
+      }
+    },
+    {
+      "accession": "LC508185.1",
+      "expected_gene": "16S",
+      "role": "ingroup",
+      "taxon_id": "Amemiyaia_pacifica",
+      "display_name": "Amemiyaia pacifica",
+      "notes": "Public NCBI example",
+      "provider": "European Nucleotide Archive (INSDC mirror)",
+      "record_url": "https://www.ebi.ac.uk/ena/browser/view/LC508185.1",
+      "download_url": "https://www.ebi.ac.uk/ena/browser/api/embl/LC508185.1",
+      "retrieval_origin": "historical_cache",
+      "retrieved_on": null,
+      "historical_cache_date_label": "2026-07-28",
+      "retrieval_note": "Reused an exact public ENA record from the 2026-07-28 audit cache; original retrieval timestamp was not recorded.",
+      "original_container_name": "batch_002.embl",
+      "original_container_sha256": "0c24817c91e44f316e921ccfd0e5b90c20a3f0f57d5d74dd4d78abebc96d2e46",
+      "source_record_file": "source_records/LC508185.1.embl",
+      "source_record_sha256": "da57e38a0858f24a6ff748b8effff34cca9070f2a99eb07b46d30c5582ab6363",
+      "record_organism": "Amemiyaia pacifica",
+      "gene_assignment_evidence": "explicit gene/product qualifier",
+      "record_taxonomy": [
+        "Eukaryota",
+        "Metazoa",
+        "Spiralia",
+        "Lophotrochozoa",
+        "Platyhelminthes",
+        "Rhabditophora",
+        "Polycladida",
+        "Acotylea",
+        "Cryptoceloidea",
+        "Cryptocelidae",
+        "Amemiyaia"
+      ],
+      "record_references": [
+        {
+          "title": ";",
+          "authors": "Oya Y., Kajihara H.",
+          "journal": "Submitted (04-NOV-2019) to the INSDC. Contact:Yuki Oya Hokkaido University, Graduate School of Science; N10W8, Sapporo, Hokkaido 060-0810, Japan",
+          "pubmed_id": "",
+          "doi": ""
+        },
+        {
+          "title": "Molecular Phylogenetic Analysis of Acotylea (Platyhelminthes: Polycladida)",
+          "authors": "Oya Y., Kajihara H.",
+          "journal": "Zool. Sci. 37:271-279(2020).",
+          "pubmed_id": "",
+          "doi": ""
+        }
+      ],
+      "source_qualifiers": {
+        "organism": [
+          "Amemiyaia pacifica"
+        ],
+        "organelle": [
+          "mitochondrion"
+        ],
+        "isolate": [
+          "YO20170823_01"
+        ],
+        "mol_type": [
+          "genomic DNA"
+        ],
+        "country": [
+          "Japan:Wakayama"
+        ],
+        "collected_by": [
+          "Yuki Oya"
+        ],
+        "collection_date": [
+          "2017-08-23"
+        ],
+        "db_xref": [
+          "taxon:1784811"
+        ]
+      },
+      "record_sequence_length": 473,
+      "record_sequence_sha256": "357b9b81a697b4730befae616c5369a5b227ae7bc3ba38280d983d26d3da7a77",
+      "annotated_feature_type": "rRNA",
+      "annotated_feature_location": "[<0:>473](+)",
+      "annotated_feature_qualifiers": {
+        "product": [
+          "16S ribosomal RNA"
+        ]
+      },
+      "feature_start_1based_inclusive": 1,
+      "feature_end_1based_inclusive": 473,
+      "feature_strand": 1,
+      "raw_feature_length": 473,
+      "ambiguous_base_counts_retained": {},
+      "raw_feature_sequence_sha256": "357b9b81a697b4730befae616c5369a5b227ae7bc3ba38280d983d26d3da7a77",
+      "analysis_start_1based_inclusive": 1,
+      "analysis_end_1based_inclusive": 473,
+      "analysis_sequence_length": 473,
+      "analysis_sequence_sha256": "357b9b81a697b4730befae616c5369a5b227ae7bc3ba38280d983d26d3da7a77",
+      "coding_validation": null
+    },
+    {
+      "accession": "LC508166.1",
+      "expected_gene": "18S",
+      "role": "ingroup",
+      "taxon_id": "Amemiyaia_pacifica",
+      "display_name": "Amemiyaia pacifica",
+      "notes": "Public NCBI example",
+      "provider": "European Nucleotide Archive (INSDC mirror)",
+      "record_url": "https://www.ebi.ac.uk/ena/browser/view/LC508166.1",
+      "download_url": "https://www.ebi.ac.uk/ena/browser/api/embl/LC508166.1",
+      "retrieval_origin": "historical_cache",
+      "retrieved_on": null,
+      "historical_cache_date_label": "2026-07-28",
+      "retrieval_note": "Reused an exact public ENA record from the 2026-07-28 audit cache; original retrieval timestamp was not recorded.",
+      "original_container_name": "batch_002.embl",
+      "original_container_sha256": "0c24817c91e44f316e921ccfd0e5b90c20a3f0f57d5d74dd4d78abebc96d2e46",
+      "source_record_file": "source_records/LC508166.1.embl",
+      "source_record_sha256": "cb60514cd129917c1a6ebdc5fb46f8c601fa83d279fdfd88da06521f0d6675d5",
+      "record_organism": "Amemiyaia pacifica",
+      "gene_assignment_evidence": "explicit gene/product qualifier",
+      "record_taxonomy": [
+        "Eukaryota",
+        "Metazoa",
+        "Spiralia",
+        "Lophotrochozoa",
+        "Platyhelminthes",
+        "Rhabditophora",
+        "Polycladida",
+        "Acotylea",
+        "Cryptoceloidea",
+        "Cryptocelidae",
+        "Amemiyaia"
+      ],
+      "record_references": [
+        {
+          "title": ";",
+          "authors": "Oya Y., Kajihara H.",
+          "journal": "Submitted (04-NOV-2019) to the INSDC. Contact:Yuki Oya Hokkaido University, Graduate School of Science; N10W8, Sapporo, Hokkaido 060-0810, Japan",
+          "pubmed_id": "",
+          "doi": ""
+        },
+        {
+          "title": "Molecular Phylogenetic Analysis of Acotylea (Platyhelminthes: Polycladida)",
+          "authors": "Oya Y., Kajihara H.",
+          "journal": "Zool. Sci. 37:271-279(2020).",
+          "pubmed_id": "",
+          "doi": ""
+        }
+      ],
+      "source_qualifiers": {
+        "organism": [
+          "Amemiyaia pacifica"
+        ],
+        "isolate": [
+          "YO20170823_01"
+        ],
+        "mol_type": [
+          "genomic DNA"
+        ],
+        "country": [
+          "Japan:Wakayama"
+        ],
+        "collected_by": [
+          "Yuki Oya"
+        ],
+        "collection_date": [
+          "2017-08-23"
+        ],
+        "db_xref": [
+          "taxon:1784811"
+        ]
+      },
+      "record_sequence_length": 1736,
+      "record_sequence_sha256": "8586fcd275ba4291483aaa83f484fa865ac43df920b0d77bfee9517813418734",
+      "annotated_feature_type": "rRNA",
+      "annotated_feature_location": "[<0:>1736](+)",
+      "annotated_feature_qualifiers": {
+        "product": [
+          "18S ribosomal RNA"
+        ]
+      },
+      "feature_start_1based_inclusive": 1,
+      "feature_end_1based_inclusive": 1736,
+      "feature_strand": 1,
+      "raw_feature_length": 1736,
+      "ambiguous_base_counts_retained": {},
+      "raw_feature_sequence_sha256": "8586fcd275ba4291483aaa83f484fa865ac43df920b0d77bfee9517813418734",
+      "analysis_start_1based_inclusive": 1,
+      "analysis_end_1based_inclusive": 1736,
+      "analysis_sequence_length": 1736,
+      "analysis_sequence_sha256": "8586fcd275ba4291483aaa83f484fa865ac43df920b0d77bfee9517813418734",
+      "coding_validation": null
+    },
+    {
+      "accession": "LC508143.1",
+      "expected_gene": "28S",
+      "role": "ingroup",
+      "taxon_id": "Amemiyaia_pacifica",
+      "display_name": "Amemiyaia pacifica",
+      "notes": "Public NCBI example",
+      "provider": "European Nucleotide Archive (INSDC mirror)",
+      "record_url": "https://www.ebi.ac.uk/ena/browser/view/LC508143.1",
+      "download_url": "https://www.ebi.ac.uk/ena/browser/api/embl/LC508143.1",
+      "retrieval_origin": "historical_cache",
+      "retrieved_on": null,
+      "historical_cache_date_label": "2026-07-28",
+      "retrieval_note": "Reused an exact public ENA record from the 2026-07-28 audit cache; original retrieval timestamp was not recorded.",
+      "original_container_name": "batch_001.embl",
+      "original_container_sha256": "23aac98038d012d91b90543b787bc2f312755421092c16b35099c7f2d487a644",
+      "source_record_file": "source_records/LC508143.1.embl",
+      "source_record_sha256": "acbfa73b59c9bb27f41c21344ef7376378d52796aa5697699c13a9e95d374e0c",
+      "record_organism": "Amemiyaia pacifica",
+      "gene_assignment_evidence": "explicit gene/product qualifier",
+      "record_taxonomy": [
+        "Eukaryota",
+        "Metazoa",
+        "Spiralia",
+        "Lophotrochozoa",
+        "Platyhelminthes",
+        "Rhabditophora",
+        "Polycladida",
+        "Acotylea",
+        "Cryptoceloidea",
+        "Cryptocelidae",
+        "Amemiyaia"
+      ],
+      "record_references": [
+        {
+          "title": ";",
+          "authors": "Oya Y., Kajihara H.",
+          "journal": "Submitted (04-NOV-2019) to the INSDC. Contact:Yuki Oya Hokkaido University, Graduate School of Science; N10W8, Sapporo, Hokkaido 060-0810, Japan",
+          "pubmed_id": "",
+          "doi": ""
+        },
+        {
+          "title": "Molecular Phylogenetic Analysis of Acotylea (Platyhelminthes: Polycladida)",
+          "authors": "Oya Y., Kajihara H.",
+          "journal": "Zool. Sci. 37:271-279(2020).",
+          "pubmed_id": "",
+          "doi": ""
+        }
+      ],
+      "source_qualifiers": {
+        "organism": [
+          "Amemiyaia pacifica"
+        ],
+        "isolate": [
+          "YO20170823_01"
+        ],
+        "mol_type": [
+          "genomic DNA"
+        ],
+        "country": [
+          "Japan:Wakayama"
+        ],
+        "collected_by": [
+          "Yuki Oya"
+        ],
+        "collection_date": [
+          "2017-08-23"
+        ],
+        "db_xref": [
+          "taxon:1784811"
+        ]
+      },
+      "record_sequence_length": 1014,
+      "record_sequence_sha256": "ece8bfe5a148aea0d93719b9039245faaf847ef79166b5d56b603d1458df10fa",
+      "annotated_feature_type": "rRNA",
+      "annotated_feature_location": "[<0:>1014](+)",
+      "annotated_feature_qualifiers": {
+        "product": [
+          "28S ribosomal RNA"
+        ]
+      },
+      "feature_start_1based_inclusive": 1,
+      "feature_end_1based_inclusive": 1014,
+      "feature_strand": 1,
+      "raw_feature_length": 1014,
+      "ambiguous_base_counts_retained": {
+        "K": 1
+      },
+      "raw_feature_sequence_sha256": "ece8bfe5a148aea0d93719b9039245faaf847ef79166b5d56b603d1458df10fa",
+      "analysis_start_1based_inclusive": 1,
+      "analysis_end_1based_inclusive": 1014,
+      "analysis_sequence_length": 1014,
+      "analysis_sequence_sha256": "ece8bfe5a148aea0d93719b9039245faaf847ef79166b5d56b603d1458df10fa",
+      "coding_validation": null
+    },
+    {
+      "accession": "LC508206.1",
+      "expected_gene": "COI",
+      "role": "ingroup",
+      "taxon_id": "Discocelis_sp_YO_2019",
+      "display_name": "Discocelis sp. YO-2019",
+      "notes": "Public NCBI example",
+      "provider": "European Nucleotide Archive (INSDC mirror)",
+      "record_url": "https://www.ebi.ac.uk/ena/browser/view/LC508206.1",
+      "download_url": "https://www.ebi.ac.uk/ena/browser/api/embl/LC508206.1",
+      "retrieval_origin": "live_retrieval",
+      "retrieved_on": "2026-09-05",
+      "historical_cache_date_label": null,
+      "retrieval_note": "Retrieved directly from ENA for this demo.",
+      "original_container_name": "discocelis_download.embl",
+      "original_container_sha256": "d2f572169c5821dccd79c74ef1d41efbbddaa6673e534fe287657044fb2bfa3d",
+      "source_record_file": "source_records/LC508206.1.embl",
+      "source_record_sha256": "a0b79e5f3477086aab6184580c4e6c52b196dcb12ce81aec06aa3c5cda4009e1",
+      "record_organism": "Discocelis sp. YO-2019",
+      "gene_assignment_evidence": "explicit gene/product qualifier",
+      "record_taxonomy": [
+        "Eukaryota",
+        "Metazoa",
+        "Spiralia",
+        "Lophotrochozoa",
+        "Platyhelminthes",
+        "Rhabditophora",
+        "Polycladida",
+        "Acotylea",
+        "Cryptoceloidea",
+        "Discocelidae",
+        "Discocelis"
+      ],
+      "record_references": [
+        {
+          "title": ";",
+          "authors": "Oya Y., Kajihara H.",
+          "journal": "Submitted (04-NOV-2019) to the INSDC. Contact:Yuki Oya Hokkaido University, Graduate School of Science; N10W8, Sapporo, Hokkaido 060-0810, Japan",
+          "pubmed_id": "",
+          "doi": ""
+        },
+        {
+          "title": "Molecular Phylogenetic Analysis of Acotylea (Platyhelminthes: Polycladida)",
+          "authors": "Oya Y., Kajihara H.",
+          "journal": "Zool. Sci. 37:271-279(2020).",
+          "pubmed_id": "",
+          "doi": ""
+        }
+      ],
+      "source_qualifiers": {
+        "organism": [
+          "Discocelis sp. YO-2019"
+        ],
+        "organelle": [
+          "mitochondrion"
+        ],
+        "mol_type": [
+          "genomic DNA"
+        ],
+        "country": [
+          "Japan:Kumamoto"
+        ],
+        "specimen_voucher": [
+          "ICHUM:6009"
+        ],
+        "collected_by": [
+          "Yuki Oya"
+        ],
+        "collection_date": [
+          "2018-06-14"
+        ],
+        "db_xref": [
+          "taxon:2666499"
+        ]
+      },
+      "record_sequence_length": 712,
+      "record_sequence_sha256": "40a8633327a4cdacec00dc52ec1b938b9f60fdef7b80329dbb250dcae5230dee",
+      "annotated_feature_type": "CDS",
+      "annotated_feature_location": "[<0:>712](+)",
+      "annotated_feature_qualifiers": {
+        "codon_start": [
+          "2"
+        ],
+        "transl_table": [
+          "9"
+        ],
+        "gene": [
+          "COX1"
+        ],
+        "product": [
+          "cytochrome c oxidase subunit 1"
+        ],
+        "protein_id": [
+          "BBO94002.1"
+        ],
+        "translation": [
+          "TLYLIFGIWSGFIGTAFSFLIRSELAQPGSILNDPQLYNSIITAHGLIMIFFFVMPVLIGGFGNWLIPLYLTSPDMAFPRLNNMSFWLLPPAFFLLLGSFVVESGVGTGWTIYPPLSGNIAQSGPSVDMAIFSLHLAGVSSILGSINFITTMVNAKIQVSWGQMPLFLWAVMVTAYMLVLSLPVLAGGLTMLLTDRNFNTTFFDPGGGGDPILFQHIFWFFGHPEVYILILPGFGMI"
+        ]
+      },
+      "feature_start_1based_inclusive": 1,
+      "feature_end_1based_inclusive": 712,
+      "feature_strand": 1,
+      "raw_feature_length": 712,
+      "ambiguous_base_counts_retained": {},
+      "raw_feature_sequence_sha256": "40a8633327a4cdacec00dc52ec1b938b9f60fdef7b80329dbb250dcae5230dee",
+      "analysis_start_1based_inclusive": 2,
+      "analysis_end_1based_inclusive": 712,
+      "analysis_sequence_length": 711,
+      "analysis_sequence_sha256": "b3be196ec2b983e0e8fab38c91793dcb97803347062d8c532007bb5fe3bc2fdf",
+      "coding_validation": {
+        "annotation_codon_start": 2,
+        "annotation_translation_table": 9,
+        "analysis_reading_frame": 1,
+        "analysis_genetic_code": 9,
+        "left_partial_codon_bases_removed": 1,
+        "right_partial_codon_bases_removed": 0,
+        "translated_amino_acids": 237,
+        "internal_stop_count": 0,
+        "annotation_translation_exact_match": true,
+        "complete_codon_translation_matches_annotation_prefix": true,
+        "annotation_terminal_partial_codon_amino_acid_omitted": null,
+        "translation_sha256": "b46002a602558d29467127c8560da84270e54643a885b5615a3ecb6d8e557fdb"
+      }
+    },
+    {
+      "accession": "LC508189.1",
+      "expected_gene": "16S",
+      "role": "ingroup",
+      "taxon_id": "Discocelis_sp_YO_2019",
+      "display_name": "Discocelis sp. YO-2019",
+      "notes": "Public NCBI example",
+      "provider": "European Nucleotide Archive (INSDC mirror)",
+      "record_url": "https://www.ebi.ac.uk/ena/browser/view/LC508189.1",
+      "download_url": "https://www.ebi.ac.uk/ena/browser/api/embl/LC508189.1",
+      "retrieval_origin": "live_retrieval",
+      "retrieved_on": "2026-09-05",
+      "historical_cache_date_label": null,
+      "retrieval_note": "Retrieved directly from ENA for this demo.",
+      "original_container_name": "discocelis_download.embl",
+      "original_container_sha256": "d2f572169c5821dccd79c74ef1d41efbbddaa6673e534fe287657044fb2bfa3d",
+      "source_record_file": "source_records/LC508189.1.embl",
+      "source_record_sha256": "608800d08a1b04c5a199fda3ce1b7cb55f291db1e2e3ede527d6d794528e608c",
+      "record_organism": "Discocelis sp. YO-2019",
+      "gene_assignment_evidence": "explicit gene/product qualifier",
+      "record_taxonomy": [
+        "Eukaryota",
+        "Metazoa",
+        "Spiralia",
+        "Lophotrochozoa",
+        "Platyhelminthes",
+        "Rhabditophora",
+        "Polycladida",
+        "Acotylea",
+        "Cryptoceloidea",
+        "Discocelidae",
+        "Discocelis"
+      ],
+      "record_references": [
+        {
+          "title": ";",
+          "authors": "Oya Y., Kajihara H.",
+          "journal": "Submitted (04-NOV-2019) to the INSDC. Contact:Yuki Oya Hokkaido University, Graduate School of Science; N10W8, Sapporo, Hokkaido 060-0810, Japan",
+          "pubmed_id": "",
+          "doi": ""
+        },
+        {
+          "title": "Molecular Phylogenetic Analysis of Acotylea (Platyhelminthes: Polycladida)",
+          "authors": "Oya Y., Kajihara H.",
+          "journal": "Zool. Sci. 37:271-279(2020).",
+          "pubmed_id": "",
+          "doi": ""
+        }
+      ],
+      "source_qualifiers": {
+        "organism": [
+          "Discocelis sp. YO-2019"
+        ],
+        "organelle": [
+          "mitochondrion"
+        ],
+        "mol_type": [
+          "genomic DNA"
+        ],
+        "country": [
+          "Japan:Kumamoto"
+        ],
+        "specimen_voucher": [
+          "ICHUM:6009"
+        ],
+        "collected_by": [
+          "Yuki Oya"
+        ],
+        "collection_date": [
+          "2018-06-14"
+        ],
+        "db_xref": [
+          "taxon:2666499"
+        ]
+      },
+      "record_sequence_length": 449,
+      "record_sequence_sha256": "6488fbefc8afd3918f18ce4d01854ca6bbfc287468d6e89e3dcd3dc0ecd43038",
+      "annotated_feature_type": "rRNA",
+      "annotated_feature_location": "[<0:>449](+)",
+      "annotated_feature_qualifiers": {
+        "product": [
+          "16S ribosomal RNA"
+        ]
+      },
+      "feature_start_1based_inclusive": 1,
+      "feature_end_1based_inclusive": 449,
+      "feature_strand": 1,
+      "raw_feature_length": 449,
+      "ambiguous_base_counts_retained": {},
+      "raw_feature_sequence_sha256": "6488fbefc8afd3918f18ce4d01854ca6bbfc287468d6e89e3dcd3dc0ecd43038",
+      "analysis_start_1based_inclusive": 1,
+      "analysis_end_1based_inclusive": 449,
+      "analysis_sequence_length": 449,
+      "analysis_sequence_sha256": "6488fbefc8afd3918f18ce4d01854ca6bbfc287468d6e89e3dcd3dc0ecd43038",
+      "coding_validation": null
+    },
+    {
+      "accession": "LC508170.1",
+      "expected_gene": "18S",
+      "role": "ingroup",
+      "taxon_id": "Discocelis_sp_YO_2019",
+      "display_name": "Discocelis sp. YO-2019",
+      "notes": "Public NCBI example",
+      "provider": "European Nucleotide Archive (INSDC mirror)",
+      "record_url": "https://www.ebi.ac.uk/ena/browser/view/LC508170.1",
+      "download_url": "https://www.ebi.ac.uk/ena/browser/api/embl/LC508170.1",
+      "retrieval_origin": "live_retrieval",
+      "retrieved_on": "2026-09-05",
+      "historical_cache_date_label": null,
+      "retrieval_note": "Retrieved directly from ENA for this demo.",
+      "original_container_name": "discocelis_download.embl",
+      "original_container_sha256": "d2f572169c5821dccd79c74ef1d41efbbddaa6673e534fe287657044fb2bfa3d",
+      "source_record_file": "source_records/LC508170.1.embl",
+      "source_record_sha256": "aa98e35eae34f2f5d278733709c8292e71d0104551f52250fe34270d66bc2d47",
+      "record_organism": "Discocelis sp. YO-2019",
+      "gene_assignment_evidence": "explicit gene/product qualifier",
+      "record_taxonomy": [
+        "Eukaryota",
+        "Metazoa",
+        "Spiralia",
+        "Lophotrochozoa",
+        "Platyhelminthes",
+        "Rhabditophora",
+        "Polycladida",
+        "Acotylea",
+        "Cryptoceloidea",
+        "Discocelidae",
+        "Discocelis"
+      ],
+      "record_references": [
+        {
+          "title": ";",
+          "authors": "Oya Y., Kajihara H.",
+          "journal": "Submitted (04-NOV-2019) to the INSDC. Contact:Yuki Oya Hokkaido University, Graduate School of Science; N10W8, Sapporo, Hokkaido 060-0810, Japan",
+          "pubmed_id": "",
+          "doi": ""
+        },
+        {
+          "title": "Molecular Phylogenetic Analysis of Acotylea (Platyhelminthes: Polycladida)",
+          "authors": "Oya Y., Kajihara H.",
+          "journal": "Zool. Sci. 37:271-279(2020).",
+          "pubmed_id": "",
+          "doi": ""
+        }
+      ],
+      "source_qualifiers": {
+        "organism": [
+          "Discocelis sp. YO-2019"
+        ],
+        "mol_type": [
+          "genomic DNA"
+        ],
+        "country": [
+          "Japan:Kumamoto"
+        ],
+        "specimen_voucher": [
+          "ICHUM:6009"
+        ],
+        "collected_by": [
+          "Yuki Oya"
+        ],
+        "collection_date": [
+          "2018-06-14"
+        ],
+        "db_xref": [
+          "taxon:2666499"
+        ]
+      },
+      "record_sequence_length": 1736,
+      "record_sequence_sha256": "da7ae6b02553cb039ede789a2de9ce028173b67a8664a386498d1c2fce3a87f2",
+      "annotated_feature_type": "rRNA",
+      "annotated_feature_location": "[<0:>1736](+)",
+      "annotated_feature_qualifiers": {
+        "product": [
+          "18S ribosomal RNA"
+        ]
+      },
+      "feature_start_1based_inclusive": 1,
+      "feature_end_1based_inclusive": 1736,
+      "feature_strand": 1,
+      "raw_feature_length": 1736,
+      "ambiguous_base_counts_retained": {},
+      "raw_feature_sequence_sha256": "da7ae6b02553cb039ede789a2de9ce028173b67a8664a386498d1c2fce3a87f2",
+      "analysis_start_1based_inclusive": 1,
+      "analysis_end_1based_inclusive": 1736,
+      "analysis_sequence_length": 1736,
+      "analysis_sequence_sha256": "da7ae6b02553cb039ede789a2de9ce028173b67a8664a386498d1c2fce3a87f2",
+      "coding_validation": null
+    },
+    {
+      "accession": "LC508146.1",
+      "expected_gene": "28S",
+      "role": "ingroup",
+      "taxon_id": "Discocelis_sp_YO_2019",
+      "display_name": "Discocelis sp. YO-2019",
+      "notes": "Public NCBI example",
+      "provider": "European Nucleotide Archive (INSDC mirror)",
+      "record_url": "https://www.ebi.ac.uk/ena/browser/view/LC508146.1",
+      "download_url": "https://www.ebi.ac.uk/ena/browser/api/embl/LC508146.1",
+      "retrieval_origin": "live_retrieval",
+      "retrieved_on": "2026-09-05",
+      "historical_cache_date_label": null,
+      "retrieval_note": "Retrieved directly from ENA for this demo.",
+      "original_container_name": "discocelis_download.embl",
+      "original_container_sha256": "d2f572169c5821dccd79c74ef1d41efbbddaa6673e534fe287657044fb2bfa3d",
+      "source_record_file": "source_records/LC508146.1.embl",
+      "source_record_sha256": "60e34f260526490d28e0547cab1555783167f2d54dd1052b363b4741acd3dd7f",
+      "record_organism": "Discocelis sp. YO-2019",
+      "gene_assignment_evidence": "explicit gene/product qualifier",
+      "record_taxonomy": [
+        "Eukaryota",
+        "Metazoa",
+        "Spiralia",
+        "Lophotrochozoa",
+        "Platyhelminthes",
+        "Rhabditophora",
+        "Polycladida",
+        "Acotylea",
+        "Cryptoceloidea",
+        "Discocelidae",
+        "Discocelis"
+      ],
+      "record_references": [
+        {
+          "title": ";",
+          "authors": "Oya Y., Kajihara H.",
+          "journal": "Submitted (04-NOV-2019) to the INSDC. Contact:Yuki Oya Hokkaido University, Graduate School of Science; N10W8, Sapporo, Hokkaido 060-0810, Japan",
+          "pubmed_id": "",
+          "doi": ""
+        },
+        {
+          "title": "Molecular Phylogenetic Analysis of Acotylea (Platyhelminthes: Polycladida)",
+          "authors": "Oya Y., Kajihara H.",
+          "journal": "Zool. Sci. 37:271-279(2020).",
+          "pubmed_id": "",
+          "doi": ""
+        }
+      ],
+      "source_qualifiers": {
+        "organism": [
+          "Discocelis sp. YO-2019"
+        ],
+        "mol_type": [
+          "genomic DNA"
+        ],
+        "country": [
+          "Japan:Kumamoto"
+        ],
+        "specimen_voucher": [
+          "ICHUM:6009"
+        ],
+        "collected_by": [
+          "Yuki Oya"
+        ],
+        "collection_date": [
+          "2018-06-14"
+        ],
+        "db_xref": [
+          "taxon:2666499"
+        ]
+      },
+      "record_sequence_length": 1010,
+      "record_sequence_sha256": "bc871c6f79999bc3796940325e970bd1d25ae7d359c7f7cb3d64be1238852196",
+      "annotated_feature_type": "rRNA",
+      "annotated_feature_location": "[<0:>1010](+)",
+      "annotated_feature_qualifiers": {
+        "product": [
+          "28S ribosomal RNA"
+        ]
+      },
+      "feature_start_1based_inclusive": 1,
+      "feature_end_1based_inclusive": 1010,
+      "feature_strand": 1,
+      "raw_feature_length": 1010,
+      "ambiguous_base_counts_retained": {},
+      "raw_feature_sequence_sha256": "bc871c6f79999bc3796940325e970bd1d25ae7d359c7f7cb3d64be1238852196",
+      "analysis_start_1based_inclusive": 1,
+      "analysis_end_1based_inclusive": 1010,
+      "analysis_sequence_length": 1010,
+      "analysis_sequence_sha256": "bc871c6f79999bc3796940325e970bd1d25ae7d359c7f7cb3d64be1238852196",
+      "coding_validation": null
+    },
+    {
+      "accession": "MW375911.1",
+      "expected_gene": "COI",
+      "role": "ingroup",
+      "taxon_id": "Echinoplana_celerrima",
+      "display_name": "Echinoplana celerrima",
+      "notes": "Public NCBI example",
+      "provider": "European Nucleotide Archive (INSDC mirror)",
+      "record_url": "https://www.ebi.ac.uk/ena/browser/view/MW375911.1",
+      "download_url": "https://www.ebi.ac.uk/ena/browser/api/embl/MW375911.1",
+      "retrieval_origin": "historical_cache",
+      "retrieved_on": null,
+      "historical_cache_date_label": "2026-07-28",
+      "retrieval_note": "Reused an exact public ENA record from the 2026-07-28 audit cache; original retrieval timestamp was not recorded.",
+      "original_container_name": "batch_004.embl",
+      "original_container_sha256": "ea184203d35bdbd6cc0a88c406169eeedc8f01bb6cc30863d49740f153037ce0",
+      "source_record_file": "source_records/MW375911.1.embl",
+      "source_record_sha256": "e35fdfe96aaed801b73ff45e1cec842968fe6dcb51599f15c703e92666e8018c",
+      "record_organism": "Echinoplana celerrima",
+      "gene_assignment_evidence": "explicit gene/product qualifier",
+      "record_taxonomy": [
+        "Eukaryota",
+        "Metazoa",
+        "Spiralia",
+        "Lophotrochozoa",
+        "Platyhelminthes",
+        "Rhabditophora",
+        "Polycladida",
+        "Acotylea",
+        "Leptoplanoidea",
+        "Gnesiocerotidae",
+        "Echinoplana"
+      ],
+      "record_references": [
+        {
+          "title": "Biodiversity of intertidal marine flatworms (Polycladida, Platyhelminthes) in southeastern Australia",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Unpublished.",
+          "pubmed_id": "",
+          "doi": ""
+        },
+        {
+          "title": ";",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Submitted (16-DEC-2020) to the INSDC. Marine Invertebrates, Australian Museum, 1 William St, Darlinghurst NSW 2010, Sydney, NSW 2010, Australia",
+          "pubmed_id": "",
+          "doi": ""
+        }
+      ],
+      "source_qualifiers": {
+        "organism": [
+          "Echinoplana celerrima"
+        ],
+        "organelle": [
+          "mitochondrion"
+        ],
+        "mol_type": [
+          "genomic DNA"
+        ],
+        "specimen_voucher": [
+          "AM W.50263"
+        ],
+        "db_xref": [
+          "taxon:983673"
+        ]
+      },
+      "record_sequence_length": 807,
+      "record_sequence_sha256": "f1619e0c056636b72d907299eab1b950d22f7e391ccd89e80ea1f7ef5eca3d35",
+      "annotated_feature_type": "CDS",
+      "annotated_feature_location": "[<0:>807](+)",
+      "annotated_feature_qualifiers": {
+        "codon_start": [
+          "2"
+        ],
+        "transl_table": [
+          "9"
+        ],
+        "gene": [
+          "COX1"
+        ],
+        "product": [
+          "cytochrome c oxidase subunit I"
+        ],
+        "protein_id": [
+          "QPZ75206.1"
+        ],
+        "translation": [
+          "LYLTSPDMAFPRLNNMSFWLLPPAFFLLLSSFVVESGVGTGWTIYPPLSSNIAQSGPSVDLAIFSLHLAGVSSILGSINFITTMVNAKLQVSWGQMPLFLWAVMVTAYMLVLSLPVLAGGLTMLLTDRNFNTTFFDPGGGGDPILFQHIFWFFGHPEVYILILPGFGMISQIVTFYSGKDSAFGHMGMVYAILGIGFLGFIVWAHHMYTVGLDIDTRAYFTGATMIIAVPTGIKIFSWLATFYGRPLSQDMELVGPLWGTGFIFLFTLG"
+        ]
+      },
+      "feature_start_1based_inclusive": 1,
+      "feature_end_1based_inclusive": 807,
+      "feature_strand": 1,
+      "raw_feature_length": 807,
+      "ambiguous_base_counts_retained": {},
+      "raw_feature_sequence_sha256": "f1619e0c056636b72d907299eab1b950d22f7e391ccd89e80ea1f7ef5eca3d35",
+      "analysis_start_1based_inclusive": 2,
+      "analysis_end_1based_inclusive": 805,
+      "analysis_sequence_length": 804,
+      "analysis_sequence_sha256": "73e885a0d7b25635dd4ff6f04e87f4575da5fca8b17cbaafb145eee54edd8a9c",
+      "coding_validation": {
+        "annotation_codon_start": 2,
+        "annotation_translation_table": 9,
+        "analysis_reading_frame": 1,
+        "analysis_genetic_code": 9,
+        "left_partial_codon_bases_removed": 1,
+        "right_partial_codon_bases_removed": 2,
+        "translated_amino_acids": 268,
+        "internal_stop_count": 0,
+        "annotation_translation_exact_match": false,
+        "complete_codon_translation_matches_annotation_prefix": true,
+        "annotation_terminal_partial_codon_amino_acid_omitted": "G",
+        "translation_sha256": "e07506ffebfb52f6e52cbeea97dcf6294b476c262839a86ee53208a3a9797e9c"
+      }
+    },
+    {
+      "accession": "MW376599.1",
+      "expected_gene": "16S",
+      "role": "ingroup",
+      "taxon_id": "Echinoplana_celerrima",
+      "display_name": "Echinoplana celerrima",
+      "notes": "Public NCBI example",
+      "provider": "European Nucleotide Archive (INSDC mirror)",
+      "record_url": "https://www.ebi.ac.uk/ena/browser/view/MW376599.1",
+      "download_url": "https://www.ebi.ac.uk/ena/browser/api/embl/MW376599.1",
+      "retrieval_origin": "historical_cache",
+      "retrieved_on": null,
+      "historical_cache_date_label": "2026-07-28",
+      "retrieval_note": "Reused an exact public ENA record from the 2026-07-28 audit cache; original retrieval timestamp was not recorded.",
+      "original_container_name": "batch_004.embl",
+      "original_container_sha256": "ea184203d35bdbd6cc0a88c406169eeedc8f01bb6cc30863d49740f153037ce0",
+      "source_record_file": "source_records/MW376599.1.embl",
+      "source_record_sha256": "b76d01d59718b57360e91d88daa23db92fa72d5942968cfe445c9a387001b45e",
+      "record_organism": "Echinoplana celerrima",
+      "gene_assignment_evidence": "accession-specific mapping from original public demo table; verified annotated ribosomal subunit, Polycladida taxonomy and mitochondrial organelle presence/absence",
+      "record_taxonomy": [
+        "Eukaryota",
+        "Metazoa",
+        "Spiralia",
+        "Lophotrochozoa",
+        "Platyhelminthes",
+        "Rhabditophora",
+        "Polycladida",
+        "Acotylea",
+        "Leptoplanoidea",
+        "Gnesiocerotidae",
+        "Echinoplana"
+      ],
+      "record_references": [
+        {
+          "title": "Biodiversity of intertidal marine flatworms (Polycladida, Platyhelminthes) in southeastern Australia",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Unpublished.",
+          "pubmed_id": "",
+          "doi": ""
+        },
+        {
+          "title": ";",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Submitted (16-DEC-2020) to the INSDC. Marine Invertebrates, Australian Museum, 1 William St, Darlinghurst NSW 2010, Sydney, NSW 2010, Australia",
+          "pubmed_id": "",
+          "doi": ""
+        }
+      ],
+      "source_qualifiers": {
+        "organism": [
+          "Echinoplana celerrima"
+        ],
+        "organelle": [
+          "mitochondrion"
+        ],
+        "mol_type": [
+          "genomic DNA"
+        ],
+        "specimen_voucher": [
+          "AM W.50263"
+        ],
+        "db_xref": [
+          "taxon:983673"
+        ]
+      },
+      "record_sequence_length": 467,
+      "record_sequence_sha256": "94d1531fcc652acbd9a861eb5ff3b198d8c0ad89f5cdf2de705fcf458954d324",
+      "annotated_feature_type": "rRNA",
+      "annotated_feature_location": "[<0:>467](+)",
+      "annotated_feature_qualifiers": {
+        "product": [
+          "large subunit ribosomal RNA"
+        ]
+      },
+      "feature_start_1based_inclusive": 1,
+      "feature_end_1based_inclusive": 467,
+      "feature_strand": 1,
+      "raw_feature_length": 467,
+      "ambiguous_base_counts_retained": {},
+      "raw_feature_sequence_sha256": "94d1531fcc652acbd9a861eb5ff3b198d8c0ad89f5cdf2de705fcf458954d324",
+      "analysis_start_1based_inclusive": 1,
+      "analysis_end_1based_inclusive": 467,
+      "analysis_sequence_length": 467,
+      "analysis_sequence_sha256": "94d1531fcc652acbd9a861eb5ff3b198d8c0ad89f5cdf2de705fcf458954d324",
+      "coding_validation": null
+    },
+    {
+      "accession": "MW376754.1",
+      "expected_gene": "18S",
+      "role": "ingroup",
+      "taxon_id": "Echinoplana_celerrima",
+      "display_name": "Echinoplana celerrima",
+      "notes": "Public NCBI example",
+      "provider": "European Nucleotide Archive (INSDC mirror)",
+      "record_url": "https://www.ebi.ac.uk/ena/browser/view/MW376754.1",
+      "download_url": "https://www.ebi.ac.uk/ena/browser/api/embl/MW376754.1",
+      "retrieval_origin": "historical_cache",
+      "retrieved_on": null,
+      "historical_cache_date_label": "2026-07-28",
+      "retrieval_note": "Reused an exact public ENA record from the 2026-07-28 audit cache; original retrieval timestamp was not recorded.",
+      "original_container_name": "batch_005.embl",
+      "original_container_sha256": "ed65cd66d4bb72f40d679db77d891a6760c754b157cf4a665ddcf596d396b853",
+      "source_record_file": "source_records/MW376754.1.embl",
+      "source_record_sha256": "8742093004d9ae2a9d8be380e4b52a83d3ec008b7d380460ad44168aa4ef90ed",
+      "record_organism": "Echinoplana celerrima",
+      "gene_assignment_evidence": "accession-specific mapping from original public demo table; verified annotated ribosomal subunit, Polycladida taxonomy and mitochondrial organelle presence/absence",
+      "record_taxonomy": [
+        "Eukaryota",
+        "Metazoa",
+        "Spiralia",
+        "Lophotrochozoa",
+        "Platyhelminthes",
+        "Rhabditophora",
+        "Polycladida",
+        "Acotylea",
+        "Leptoplanoidea",
+        "Gnesiocerotidae",
+        "Echinoplana"
+      ],
+      "record_references": [
+        {
+          "title": "Biodiversity of intertidal marine flatworms (Polycladida, Platyhelminthes) in southeastern Australia",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Unpublished.",
+          "pubmed_id": "",
+          "doi": ""
+        },
+        {
+          "title": ";",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Submitted (16-DEC-2020) to the INSDC. Marine Invertebrates, Australian Museum, 1 William St, Darlinghurst NSW 2010, Sydney, NSW 2010, Australia",
+          "pubmed_id": "",
+          "doi": ""
+        }
+      ],
+      "source_qualifiers": {
+        "organism": [
+          "Echinoplana celerrima"
+        ],
+        "mol_type": [
+          "genomic DNA"
+        ],
+        "specimen_voucher": [
+          "AM W.50263"
+        ],
+        "db_xref": [
+          "taxon:983673"
+        ]
+      },
+      "record_sequence_length": 967,
+      "record_sequence_sha256": "8e540a17f35de2be0da32e374d3c4dd2818e78cfdb3a9a3659a8cc8fdaba26c3",
+      "annotated_feature_type": "rRNA",
+      "annotated_feature_location": "[<0:>967](+)",
+      "annotated_feature_qualifiers": {
+        "product": [
+          "small subunit ribosomal RNA"
+        ]
+      },
+      "feature_start_1based_inclusive": 1,
+      "feature_end_1based_inclusive": 967,
+      "feature_strand": 1,
+      "raw_feature_length": 967,
+      "ambiguous_base_counts_retained": {},
+      "raw_feature_sequence_sha256": "8e540a17f35de2be0da32e374d3c4dd2818e78cfdb3a9a3659a8cc8fdaba26c3",
+      "analysis_start_1based_inclusive": 1,
+      "analysis_end_1based_inclusive": 967,
+      "analysis_sequence_length": 967,
+      "analysis_sequence_sha256": "8e540a17f35de2be0da32e374d3c4dd2818e78cfdb3a9a3659a8cc8fdaba26c3",
+      "coding_validation": null
+    },
+    {
+      "accession": "MW377507.1",
+      "expected_gene": "28S",
+      "role": "ingroup",
+      "taxon_id": "Echinoplana_celerrima",
+      "display_name": "Echinoplana celerrima",
+      "notes": "Public NCBI example",
+      "provider": "European Nucleotide Archive (INSDC mirror)",
+      "record_url": "https://www.ebi.ac.uk/ena/browser/view/MW377507.1",
+      "download_url": "https://www.ebi.ac.uk/ena/browser/api/embl/MW377507.1",
+      "retrieval_origin": "historical_cache",
+      "retrieved_on": null,
+      "historical_cache_date_label": "2026-07-28",
+      "retrieval_note": "Reused an exact public ENA record from the 2026-07-28 audit cache; original retrieval timestamp was not recorded.",
+      "original_container_name": "batch_005.embl",
+      "original_container_sha256": "ed65cd66d4bb72f40d679db77d891a6760c754b157cf4a665ddcf596d396b853",
+      "source_record_file": "source_records/MW377507.1.embl",
+      "source_record_sha256": "6177a9f49a145e3283331a2867099407a495913dcd86412e5af2dec44b49df56",
+      "record_organism": "Echinoplana celerrima",
+      "gene_assignment_evidence": "accession-specific mapping from original public demo table; verified annotated ribosomal subunit, Polycladida taxonomy and mitochondrial organelle presence/absence",
+      "record_taxonomy": [
+        "Eukaryota",
+        "Metazoa",
+        "Spiralia",
+        "Lophotrochozoa",
+        "Platyhelminthes",
+        "Rhabditophora",
+        "Polycladida",
+        "Acotylea",
+        "Leptoplanoidea",
+        "Gnesiocerotidae",
+        "Echinoplana"
+      ],
+      "record_references": [
+        {
+          "title": "Biodiversity of intertidal marine flatworms (Polycladida, Platyhelminthes) in southeastern Australia",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Unpublished.",
+          "pubmed_id": "",
+          "doi": ""
+        },
+        {
+          "title": ";",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Submitted (16-DEC-2020) to the INSDC. Marine Invertebrates, Australian Museum, 1 William St, Darlinghurst NSW 2010, Sydney, NSW 2010, Australia",
+          "pubmed_id": "",
+          "doi": ""
+        }
+      ],
+      "source_qualifiers": {
+        "organism": [
+          "Echinoplana celerrima"
+        ],
+        "mol_type": [
+          "genomic DNA"
+        ],
+        "specimen_voucher": [
+          "AM W.50263"
+        ],
+        "db_xref": [
+          "taxon:983673"
+        ]
+      },
+      "record_sequence_length": 1106,
+      "record_sequence_sha256": "f2a6fecae779ffe97ee16272bf9743284c63c7a5e833fddfbb818b3b7bbcfce1",
+      "annotated_feature_type": "rRNA",
+      "annotated_feature_location": "[<0:>1106](+)",
+      "annotated_feature_qualifiers": {
+        "product": [
+          "large subunit ribosomal RNA"
+        ]
+      },
+      "feature_start_1based_inclusive": 1,
+      "feature_end_1based_inclusive": 1106,
+      "feature_strand": 1,
+      "raw_feature_length": 1106,
+      "ambiguous_base_counts_retained": {
+        "K": 1
+      },
+      "raw_feature_sequence_sha256": "f2a6fecae779ffe97ee16272bf9743284c63c7a5e833fddfbb818b3b7bbcfce1",
+      "analysis_start_1based_inclusive": 1,
+      "analysis_end_1based_inclusive": 1106,
+      "analysis_sequence_length": 1106,
+      "analysis_sequence_sha256": "f2a6fecae779ffe97ee16272bf9743284c63c7a5e833fddfbb818b3b7bbcfce1",
+      "coding_validation": null
+    },
+    {
+      "accession": "MW375897.1",
+      "expected_gene": "COI",
+      "role": "ingroup",
+      "taxon_id": "Ceratoplana_sp_n_JR_2020",
+      "display_name": "Ceratoplana sp. n. JR-2020",
+      "notes": "Public NCBI example",
+      "provider": "European Nucleotide Archive (INSDC mirror)",
+      "record_url": "https://www.ebi.ac.uk/ena/browser/view/MW375897.1",
+      "download_url": "https://www.ebi.ac.uk/ena/browser/api/embl/MW375897.1",
+      "retrieval_origin": "historical_cache",
+      "retrieved_on": null,
+      "historical_cache_date_label": "2026-07-28",
+      "retrieval_note": "Reused an exact public ENA record from the 2026-07-28 audit cache; original retrieval timestamp was not recorded.",
+      "original_container_name": "batch_004.embl",
+      "original_container_sha256": "ea184203d35bdbd6cc0a88c406169eeedc8f01bb6cc30863d49740f153037ce0",
+      "source_record_file": "source_records/MW375897.1.embl",
+      "source_record_sha256": "257380fd3a6af3876d86ed459c5998be5a49106146e1f557e4862d0576c14b7d",
+      "record_organism": "Ceratoplana sp. n. JR-2020",
+      "gene_assignment_evidence": "explicit gene/product qualifier",
+      "record_taxonomy": [
+        "Eukaryota",
+        "Metazoa",
+        "Spiralia",
+        "Lophotrochozoa",
+        "Platyhelminthes",
+        "Rhabditophora",
+        "Polycladida",
+        "Acotylea",
+        "Leptoplanoidea",
+        "Stylochoplanidae",
+        "Ceratoplana"
+      ],
+      "record_references": [
+        {
+          "title": "Biodiversity of intertidal marine flatworms (Polycladida, Platyhelminthes) in southeastern Australia",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Unpublished.",
+          "pubmed_id": "",
+          "doi": ""
+        },
+        {
+          "title": ";",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Submitted (16-DEC-2020) to the INSDC. Marine Invertebrates, Australian Museum, 1 William St, Darlinghurst NSW 2010, Sydney, NSW 2010, Australia",
+          "pubmed_id": "",
+          "doi": ""
+        }
+      ],
+      "source_qualifiers": {
+        "organism": [
+          "Ceratoplana sp. n. JR-2020"
+        ],
+        "organelle": [
+          "mitochondrion"
+        ],
+        "mol_type": [
+          "genomic DNA"
+        ],
+        "specimen_voucher": [
+          "NMV F248135"
+        ],
+        "db_xref": [
+          "taxon:2797220"
+        ]
+      },
+      "record_sequence_length": 849,
+      "record_sequence_sha256": "6686c32a057b8de6567186f296dd01628261ec668d67a68d4f1843e3d29503df",
+      "annotated_feature_type": "CDS",
+      "annotated_feature_location": "[<0:>849](+)",
+      "annotated_feature_qualifiers": {
+        "codon_start": [
+          "3"
+        ],
+        "transl_table": [
+          "9"
+        ],
+        "gene": [
+          "COX1"
+        ],
+        "product": [
+          "cytochrome c oxidase subunit I"
+        ],
+        "protein_id": [
+          "QPZ75192.1"
+        ],
+        "translation": [
+          "PLYLTSPDMAFPRLNNMSFWLLPPALFLLLGSFVVENGVGTGWTIYPPLSSNIAHSGPSVDMAIFSLHLAGASSILGSINFITTMINAKIQISWGQMPLFLWAVMVTAYMLVLSLPVLAGGLTMLLTDRNFNTTFFDPGGGGDPVLFQHIFWFFGHPEVYILILPGFGMVSQIVAAYSGKDSAFGHMGMVYAILGIGFLGFIVWAHHMYTVGLDIDTRAYFTGATMIIAVPTGIKIFSWLATFYGRPLGESDNIVGAMWSTGFIFLFTLGGLTGVVLASASL"
+        ]
+      },
+      "feature_start_1based_inclusive": 1,
+      "feature_end_1based_inclusive": 849,
+      "feature_strand": 1,
+      "raw_feature_length": 849,
+      "ambiguous_base_counts_retained": {},
+      "raw_feature_sequence_sha256": "6686c32a057b8de6567186f296dd01628261ec668d67a68d4f1843e3d29503df",
+      "analysis_start_1based_inclusive": 3,
+      "analysis_end_1based_inclusive": 848,
+      "analysis_sequence_length": 846,
+      "analysis_sequence_sha256": "8f749652c8b6772a027b7c392b9ae56a39195babe5f11f6e0738200446ed2412",
+      "coding_validation": {
+        "annotation_codon_start": 3,
+        "annotation_translation_table": 9,
+        "analysis_reading_frame": 1,
+        "analysis_genetic_code": 9,
+        "left_partial_codon_bases_removed": 2,
+        "right_partial_codon_bases_removed": 1,
+        "translated_amino_acids": 282,
+        "internal_stop_count": 0,
+        "annotation_translation_exact_match": true,
+        "complete_codon_translation_matches_annotation_prefix": true,
+        "annotation_terminal_partial_codon_amino_acid_omitted": null,
+        "translation_sha256": "60096fe5346e56c6a18afdb650d80c1a9eff3eca3d5808ee2550d8b7efa5a757"
+      }
+    },
+    {
+      "accession": "MW376585.1",
+      "expected_gene": "16S",
+      "role": "ingroup",
+      "taxon_id": "Ceratoplana_sp_n_JR_2020",
+      "display_name": "Ceratoplana sp. n. JR-2020",
+      "notes": "Public NCBI example",
+      "provider": "European Nucleotide Archive (INSDC mirror)",
+      "record_url": "https://www.ebi.ac.uk/ena/browser/view/MW376585.1",
+      "download_url": "https://www.ebi.ac.uk/ena/browser/api/embl/MW376585.1",
+      "retrieval_origin": "historical_cache",
+      "retrieved_on": null,
+      "historical_cache_date_label": "2026-07-28",
+      "retrieval_note": "Reused an exact public ENA record from the 2026-07-28 audit cache; original retrieval timestamp was not recorded.",
+      "original_container_name": "batch_004.embl",
+      "original_container_sha256": "ea184203d35bdbd6cc0a88c406169eeedc8f01bb6cc30863d49740f153037ce0",
+      "source_record_file": "source_records/MW376585.1.embl",
+      "source_record_sha256": "dcb9e5766141c328b9318aa86dfb211896b9478ed252da5f38a7161ab32cb774",
+      "record_organism": "Ceratoplana sp. n. JR-2020",
+      "gene_assignment_evidence": "accession-specific mapping from original public demo table; verified annotated ribosomal subunit, Polycladida taxonomy and mitochondrial organelle presence/absence",
+      "record_taxonomy": [
+        "Eukaryota",
+        "Metazoa",
+        "Spiralia",
+        "Lophotrochozoa",
+        "Platyhelminthes",
+        "Rhabditophora",
+        "Polycladida",
+        "Acotylea",
+        "Leptoplanoidea",
+        "Stylochoplanidae",
+        "Ceratoplana"
+      ],
+      "record_references": [
+        {
+          "title": "Biodiversity of intertidal marine flatworms (Polycladida, Platyhelminthes) in southeastern Australia",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Unpublished.",
+          "pubmed_id": "",
+          "doi": ""
+        },
+        {
+          "title": ";",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Submitted (16-DEC-2020) to the INSDC. Marine Invertebrates, Australian Museum, 1 William St, Darlinghurst NSW 2010, Sydney, NSW 2010, Australia",
+          "pubmed_id": "",
+          "doi": ""
+        }
+      ],
+      "source_qualifiers": {
+        "organism": [
+          "Ceratoplana sp. n. JR-2020"
+        ],
+        "organelle": [
+          "mitochondrion"
+        ],
+        "mol_type": [
+          "genomic DNA"
+        ],
+        "specimen_voucher": [
+          "NMV F248135"
+        ],
+        "db_xref": [
+          "taxon:2797220"
+        ]
+      },
+      "record_sequence_length": 456,
+      "record_sequence_sha256": "db44c6b319a4e307e6054c2f80cc5e8aff468396c270a376257e4ead409ac030",
+      "annotated_feature_type": "rRNA",
+      "annotated_feature_location": "[<0:>456](+)",
+      "annotated_feature_qualifiers": {
+        "product": [
+          "large subunit ribosomal RNA"
+        ]
+      },
+      "feature_start_1based_inclusive": 1,
+      "feature_end_1based_inclusive": 456,
+      "feature_strand": 1,
+      "raw_feature_length": 456,
+      "ambiguous_base_counts_retained": {},
+      "raw_feature_sequence_sha256": "db44c6b319a4e307e6054c2f80cc5e8aff468396c270a376257e4ead409ac030",
+      "analysis_start_1based_inclusive": 1,
+      "analysis_end_1based_inclusive": 456,
+      "analysis_sequence_length": 456,
+      "analysis_sequence_sha256": "db44c6b319a4e307e6054c2f80cc5e8aff468396c270a376257e4ead409ac030",
+      "coding_validation": null
+    },
+    {
+      "accession": "MW376740.1",
+      "expected_gene": "18S",
+      "role": "ingroup",
+      "taxon_id": "Ceratoplana_sp_n_JR_2020",
+      "display_name": "Ceratoplana sp. n. JR-2020",
+      "notes": "Public NCBI example",
+      "provider": "European Nucleotide Archive (INSDC mirror)",
+      "record_url": "https://www.ebi.ac.uk/ena/browser/view/MW376740.1",
+      "download_url": "https://www.ebi.ac.uk/ena/browser/api/embl/MW376740.1",
+      "retrieval_origin": "historical_cache",
+      "retrieved_on": null,
+      "historical_cache_date_label": "2026-07-28",
+      "retrieval_note": "Reused an exact public ENA record from the 2026-07-28 audit cache; original retrieval timestamp was not recorded.",
+      "original_container_name": "batch_005.embl",
+      "original_container_sha256": "ed65cd66d4bb72f40d679db77d891a6760c754b157cf4a665ddcf596d396b853",
+      "source_record_file": "source_records/MW376740.1.embl",
+      "source_record_sha256": "829f566895b1d3a6d1ebf5707ad9398222f36076ae624a06a995d8035d1e0ca3",
+      "record_organism": "Ceratoplana sp. n. JR-2020",
+      "gene_assignment_evidence": "accession-specific mapping from original public demo table; verified annotated ribosomal subunit, Polycladida taxonomy and mitochondrial organelle presence/absence",
+      "record_taxonomy": [
+        "Eukaryota",
+        "Metazoa",
+        "Spiralia",
+        "Lophotrochozoa",
+        "Platyhelminthes",
+        "Rhabditophora",
+        "Polycladida",
+        "Acotylea",
+        "Leptoplanoidea",
+        "Stylochoplanidae",
+        "Ceratoplana"
+      ],
+      "record_references": [
+        {
+          "title": "Biodiversity of intertidal marine flatworms (Polycladida, Platyhelminthes) in southeastern Australia",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Unpublished.",
+          "pubmed_id": "",
+          "doi": ""
+        },
+        {
+          "title": ";",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Submitted (16-DEC-2020) to the INSDC. Marine Invertebrates, Australian Museum, 1 William St, Darlinghurst NSW 2010, Sydney, NSW 2010, Australia",
+          "pubmed_id": "",
+          "doi": ""
+        }
+      ],
+      "source_qualifiers": {
+        "organism": [
+          "Ceratoplana sp. n. JR-2020"
+        ],
+        "mol_type": [
+          "genomic DNA"
+        ],
+        "specimen_voucher": [
+          "NMV F248135"
+        ],
+        "db_xref": [
+          "taxon:2797220"
+        ]
+      },
+      "record_sequence_length": 928,
+      "record_sequence_sha256": "fe407268e78b30466eb2de5c3e7124acc130679c85faca7dafd226a8ebcc4d8b",
+      "annotated_feature_type": "rRNA",
+      "annotated_feature_location": "[<0:>928](+)",
+      "annotated_feature_qualifiers": {
+        "product": [
+          "small subunit ribosomal RNA"
+        ]
+      },
+      "feature_start_1based_inclusive": 1,
+      "feature_end_1based_inclusive": 928,
+      "feature_strand": 1,
+      "raw_feature_length": 928,
+      "ambiguous_base_counts_retained": {},
+      "raw_feature_sequence_sha256": "fe407268e78b30466eb2de5c3e7124acc130679c85faca7dafd226a8ebcc4d8b",
+      "analysis_start_1based_inclusive": 1,
+      "analysis_end_1based_inclusive": 928,
+      "analysis_sequence_length": 928,
+      "analysis_sequence_sha256": "fe407268e78b30466eb2de5c3e7124acc130679c85faca7dafd226a8ebcc4d8b",
+      "coding_validation": null
+    },
+    {
+      "accession": "MW377493.1",
+      "expected_gene": "28S",
+      "role": "ingroup",
+      "taxon_id": "Ceratoplana_sp_n_JR_2020",
+      "display_name": "Ceratoplana sp. n. JR-2020",
+      "notes": "Public NCBI example",
+      "provider": "European Nucleotide Archive (INSDC mirror)",
+      "record_url": "https://www.ebi.ac.uk/ena/browser/view/MW377493.1",
+      "download_url": "https://www.ebi.ac.uk/ena/browser/api/embl/MW377493.1",
+      "retrieval_origin": "historical_cache",
+      "retrieved_on": null,
+      "historical_cache_date_label": "2026-07-28",
+      "retrieval_note": "Reused an exact public ENA record from the 2026-07-28 audit cache; original retrieval timestamp was not recorded.",
+      "original_container_name": "batch_005.embl",
+      "original_container_sha256": "ed65cd66d4bb72f40d679db77d891a6760c754b157cf4a665ddcf596d396b853",
+      "source_record_file": "source_records/MW377493.1.embl",
+      "source_record_sha256": "1b42eb7ea1e2bdc63ffdd7db68e1c2b59c21184e8892245e476d5bc458d51ff9",
+      "record_organism": "Ceratoplana sp. n. JR-2020",
+      "gene_assignment_evidence": "accession-specific mapping from original public demo table; verified annotated ribosomal subunit, Polycladida taxonomy and mitochondrial organelle presence/absence",
+      "record_taxonomy": [
+        "Eukaryota",
+        "Metazoa",
+        "Spiralia",
+        "Lophotrochozoa",
+        "Platyhelminthes",
+        "Rhabditophora",
+        "Polycladida",
+        "Acotylea",
+        "Leptoplanoidea",
+        "Stylochoplanidae",
+        "Ceratoplana"
+      ],
+      "record_references": [
+        {
+          "title": "Biodiversity of intertidal marine flatworms (Polycladida, Platyhelminthes) in southeastern Australia",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Unpublished.",
+          "pubmed_id": "",
+          "doi": ""
+        },
+        {
+          "title": ";",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Submitted (16-DEC-2020) to the INSDC. Marine Invertebrates, Australian Museum, 1 William St, Darlinghurst NSW 2010, Sydney, NSW 2010, Australia",
+          "pubmed_id": "",
+          "doi": ""
+        }
+      ],
+      "source_qualifiers": {
+        "organism": [
+          "Ceratoplana sp. n. JR-2020"
+        ],
+        "mol_type": [
+          "genomic DNA"
+        ],
+        "specimen_voucher": [
+          "NMV F248135"
+        ],
+        "db_xref": [
+          "taxon:2797220"
+        ]
+      },
+      "record_sequence_length": 1111,
+      "record_sequence_sha256": "12c73ca0731c88701dc51686262ecb812f64a6fbfcbfff631ed85be7796e8088",
+      "annotated_feature_type": "rRNA",
+      "annotated_feature_location": "[<0:>1111](+)",
+      "annotated_feature_qualifiers": {
+        "product": [
+          "large subunit ribosomal RNA"
+        ]
+      },
+      "feature_start_1based_inclusive": 1,
+      "feature_end_1based_inclusive": 1111,
+      "feature_strand": 1,
+      "raw_feature_length": 1111,
+      "ambiguous_base_counts_retained": {},
+      "raw_feature_sequence_sha256": "12c73ca0731c88701dc51686262ecb812f64a6fbfcbfff631ed85be7796e8088",
+      "analysis_start_1based_inclusive": 1,
+      "analysis_end_1based_inclusive": 1111,
+      "analysis_sequence_length": 1111,
+      "analysis_sequence_sha256": "12c73ca0731c88701dc51686262ecb812f64a6fbfcbfff631ed85be7796e8088",
+      "coding_validation": null
+    },
+    {
+      "accession": "MW375908.1",
+      "expected_gene": "COI",
+      "role": "outgroup",
+      "taxon_id": "Cestoplana_rubrocincta",
+      "display_name": "Cestoplana rubrocincta",
+      "notes": "Public NCBI example",
+      "provider": "European Nucleotide Archive (INSDC mirror)",
+      "record_url": "https://www.ebi.ac.uk/ena/browser/view/MW375908.1",
+      "download_url": "https://www.ebi.ac.uk/ena/browser/api/embl/MW375908.1",
+      "retrieval_origin": "historical_cache",
+      "retrieved_on": null,
+      "historical_cache_date_label": "2026-07-28",
+      "retrieval_note": "Reused an exact public ENA record from the 2026-07-28 audit cache; original retrieval timestamp was not recorded.",
+      "original_container_name": "batch_004.embl",
+      "original_container_sha256": "ea184203d35bdbd6cc0a88c406169eeedc8f01bb6cc30863d49740f153037ce0",
+      "source_record_file": "source_records/MW375908.1.embl",
+      "source_record_sha256": "5fc63cfd6b7d11ac5e484ff2d7311b5a677616e22c0ea7a79e0b2c30a20ef694",
+      "record_organism": "Cestoplana rubrocincta",
+      "gene_assignment_evidence": "explicit gene/product qualifier",
+      "record_taxonomy": [
+        "Eukaryota",
+        "Metazoa",
+        "Spiralia",
+        "Lophotrochozoa",
+        "Platyhelminthes",
+        "Rhabditophora",
+        "Polycladida",
+        "Cotylea",
+        "Cestoplanidae",
+        "Cestoplana"
+      ],
+      "record_references": [
+        {
+          "title": "Biodiversity of intertidal marine flatworms (Polycladida, Platyhelminthes) in southeastern Australia",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Unpublished.",
+          "pubmed_id": "",
+          "doi": ""
+        },
+        {
+          "title": ";",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Submitted (16-DEC-2020) to the INSDC. Marine Invertebrates, Australian Museum, 1 William St, Darlinghurst NSW 2010, Sydney, NSW 2010, Australia",
+          "pubmed_id": "",
+          "doi": ""
+        }
+      ],
+      "source_qualifiers": {
+        "organism": [
+          "Cestoplana rubrocincta"
+        ],
+        "organelle": [
+          "mitochondrion"
+        ],
+        "mol_type": [
+          "genomic DNA"
+        ],
+        "specimen_voucher": [
+          "AM W.51328"
+        ],
+        "db_xref": [
+          "taxon:983671"
+        ]
+      },
+      "record_sequence_length": 784,
+      "record_sequence_sha256": "0aff8182eb48faff3a464fc062ded4cf7a1d4aee19fc4519a5f614dfa007b9a7",
+      "annotated_feature_type": "CDS",
+      "annotated_feature_location": "[<0:>784](+)",
+      "annotated_feature_qualifiers": {
+        "codon_start": [
+          "2"
+        ],
+        "transl_table": [
+          "9"
+        ],
+        "gene": [
+          "COX1"
+        ],
+        "product": [
+          "cytochrome c oxidase subunit I"
+        ],
+        "protein_id": [
+          "QPZ75203.1"
+        ],
+        "translation": [
+          "WLIPLYLTCPDMAFPRLNNMSFWLLLPAFFLLLGSFIIEQGVGAGWTIYPPLSSNIAQSGPSVDMAIFSLHLAGASSILGSINFITTIVNSKASVNWGQIPLFIWALMITAYMLVLSLPVLAGGLTMLLTDRNFNTTFFDPAGGGDPILFQHIFWFFGHPEVYILIIPGFGMISQIVTFYSGKDSAFGHMGMVYAILGIGLLGFIVWAHHMYTVGLDIDTRAYFTGATMIIAVPTGIKIFSWLATLYGRPLQEQFDSVATL"
+        ]
+      },
+      "feature_start_1based_inclusive": 1,
+      "feature_end_1based_inclusive": 784,
+      "feature_strand": 1,
+      "raw_feature_length": 784,
+      "ambiguous_base_counts_retained": {},
+      "raw_feature_sequence_sha256": "0aff8182eb48faff3a464fc062ded4cf7a1d4aee19fc4519a5f614dfa007b9a7",
+      "analysis_start_1based_inclusive": 2,
+      "analysis_end_1based_inclusive": 784,
+      "analysis_sequence_length": 783,
+      "analysis_sequence_sha256": "06d6aefd5105a0fd6a4bf0867ad2a78b09944b32bd7aa7c5b9bd6ca53d227230",
+      "coding_validation": {
+        "annotation_codon_start": 2,
+        "annotation_translation_table": 9,
+        "analysis_reading_frame": 1,
+        "analysis_genetic_code": 9,
+        "left_partial_codon_bases_removed": 1,
+        "right_partial_codon_bases_removed": 0,
+        "translated_amino_acids": 261,
+        "internal_stop_count": 0,
+        "annotation_translation_exact_match": true,
+        "complete_codon_translation_matches_annotation_prefix": true,
+        "annotation_terminal_partial_codon_amino_acid_omitted": null,
+        "translation_sha256": "813dd4938d48ab863060c6820cd25664c045c57c334b08ab6df3999e7de9834b"
+      }
+    },
+    {
+      "accession": "MW376596.1",
+      "expected_gene": "16S",
+      "role": "outgroup",
+      "taxon_id": "Cestoplana_rubrocincta",
+      "display_name": "Cestoplana rubrocincta",
+      "notes": "Public NCBI example",
+      "provider": "European Nucleotide Archive (INSDC mirror)",
+      "record_url": "https://www.ebi.ac.uk/ena/browser/view/MW376596.1",
+      "download_url": "https://www.ebi.ac.uk/ena/browser/api/embl/MW376596.1",
+      "retrieval_origin": "historical_cache",
+      "retrieved_on": null,
+      "historical_cache_date_label": "2026-07-28",
+      "retrieval_note": "Reused an exact public ENA record from the 2026-07-28 audit cache; original retrieval timestamp was not recorded.",
+      "original_container_name": "batch_004.embl",
+      "original_container_sha256": "ea184203d35bdbd6cc0a88c406169eeedc8f01bb6cc30863d49740f153037ce0",
+      "source_record_file": "source_records/MW376596.1.embl",
+      "source_record_sha256": "d4e28bdeb785bc906dd243330df7bdb99f53126d47d64db72f18344b76d15c16",
+      "record_organism": "Cestoplana rubrocincta",
+      "gene_assignment_evidence": "accession-specific mapping from original public demo table; verified annotated ribosomal subunit, Polycladida taxonomy and mitochondrial organelle presence/absence",
+      "record_taxonomy": [
+        "Eukaryota",
+        "Metazoa",
+        "Spiralia",
+        "Lophotrochozoa",
+        "Platyhelminthes",
+        "Rhabditophora",
+        "Polycladida",
+        "Cotylea",
+        "Cestoplanidae",
+        "Cestoplana"
+      ],
+      "record_references": [
+        {
+          "title": "Biodiversity of intertidal marine flatworms (Polycladida, Platyhelminthes) in southeastern Australia",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Unpublished.",
+          "pubmed_id": "",
+          "doi": ""
+        },
+        {
+          "title": ";",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Submitted (16-DEC-2020) to the INSDC. Marine Invertebrates, Australian Museum, 1 William St, Darlinghurst NSW 2010, Sydney, NSW 2010, Australia",
+          "pubmed_id": "",
+          "doi": ""
+        }
+      ],
+      "source_qualifiers": {
+        "organism": [
+          "Cestoplana rubrocincta"
+        ],
+        "organelle": [
+          "mitochondrion"
+        ],
+        "mol_type": [
+          "genomic DNA"
+        ],
+        "specimen_voucher": [
+          "AM W.51328"
+        ],
+        "db_xref": [
+          "taxon:983671"
+        ]
+      },
+      "record_sequence_length": 459,
+      "record_sequence_sha256": "4ffb5a5a0f4c27574af5976063285da0cd558d6677448ac41f071fe444b212d0",
+      "annotated_feature_type": "rRNA",
+      "annotated_feature_location": "[<0:>459](+)",
+      "annotated_feature_qualifiers": {
+        "product": [
+          "large subunit ribosomal RNA"
+        ]
+      },
+      "feature_start_1based_inclusive": 1,
+      "feature_end_1based_inclusive": 459,
+      "feature_strand": 1,
+      "raw_feature_length": 459,
+      "ambiguous_base_counts_retained": {},
+      "raw_feature_sequence_sha256": "4ffb5a5a0f4c27574af5976063285da0cd558d6677448ac41f071fe444b212d0",
+      "analysis_start_1based_inclusive": 1,
+      "analysis_end_1based_inclusive": 459,
+      "analysis_sequence_length": 459,
+      "analysis_sequence_sha256": "4ffb5a5a0f4c27574af5976063285da0cd558d6677448ac41f071fe444b212d0",
+      "coding_validation": null
+    },
+    {
+      "accession": "MW376751.1",
+      "expected_gene": "18S",
+      "role": "outgroup",
+      "taxon_id": "Cestoplana_rubrocincta",
+      "display_name": "Cestoplana rubrocincta",
+      "notes": "Public NCBI example",
+      "provider": "European Nucleotide Archive (INSDC mirror)",
+      "record_url": "https://www.ebi.ac.uk/ena/browser/view/MW376751.1",
+      "download_url": "https://www.ebi.ac.uk/ena/browser/api/embl/MW376751.1",
+      "retrieval_origin": "historical_cache",
+      "retrieved_on": null,
+      "historical_cache_date_label": "2026-07-28",
+      "retrieval_note": "Reused an exact public ENA record from the 2026-07-28 audit cache; original retrieval timestamp was not recorded.",
+      "original_container_name": "batch_005.embl",
+      "original_container_sha256": "ed65cd66d4bb72f40d679db77d891a6760c754b157cf4a665ddcf596d396b853",
+      "source_record_file": "source_records/MW376751.1.embl",
+      "source_record_sha256": "3abde3aa8a109d1be4e932a37e7fc0fb2ee0d1fb9c22068ca6a56dd75ce093f4",
+      "record_organism": "Cestoplana rubrocincta",
+      "gene_assignment_evidence": "accession-specific mapping from original public demo table; verified annotated ribosomal subunit, Polycladida taxonomy and mitochondrial organelle presence/absence",
+      "record_taxonomy": [
+        "Eukaryota",
+        "Metazoa",
+        "Spiralia",
+        "Lophotrochozoa",
+        "Platyhelminthes",
+        "Rhabditophora",
+        "Polycladida",
+        "Cotylea",
+        "Cestoplanidae",
+        "Cestoplana"
+      ],
+      "record_references": [
+        {
+          "title": "Biodiversity of intertidal marine flatworms (Polycladida, Platyhelminthes) in southeastern Australia",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Unpublished.",
+          "pubmed_id": "",
+          "doi": ""
+        },
+        {
+          "title": ";",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Submitted (16-DEC-2020) to the INSDC. Marine Invertebrates, Australian Museum, 1 William St, Darlinghurst NSW 2010, Sydney, NSW 2010, Australia",
+          "pubmed_id": "",
+          "doi": ""
+        }
+      ],
+      "source_qualifiers": {
+        "organism": [
+          "Cestoplana rubrocincta"
+        ],
+        "mol_type": [
+          "genomic DNA"
+        ],
+        "specimen_voucher": [
+          "AM W.51328"
+        ],
+        "db_xref": [
+          "taxon:983671"
+        ]
+      },
+      "record_sequence_length": 966,
+      "record_sequence_sha256": "fd69489025e291dfb8bda64b078d1a02059b85cdd9a03fb9b6aafae987525242",
+      "annotated_feature_type": "rRNA",
+      "annotated_feature_location": "[<0:>966](+)",
+      "annotated_feature_qualifiers": {
+        "product": [
+          "small subunit ribosomal RNA"
+        ]
+      },
+      "feature_start_1based_inclusive": 1,
+      "feature_end_1based_inclusive": 966,
+      "feature_strand": 1,
+      "raw_feature_length": 966,
+      "ambiguous_base_counts_retained": {},
+      "raw_feature_sequence_sha256": "fd69489025e291dfb8bda64b078d1a02059b85cdd9a03fb9b6aafae987525242",
+      "analysis_start_1based_inclusive": 1,
+      "analysis_end_1based_inclusive": 966,
+      "analysis_sequence_length": 966,
+      "analysis_sequence_sha256": "fd69489025e291dfb8bda64b078d1a02059b85cdd9a03fb9b6aafae987525242",
+      "coding_validation": null
+    },
+    {
+      "accession": "MW377504.1",
+      "expected_gene": "28S",
+      "role": "outgroup",
+      "taxon_id": "Cestoplana_rubrocincta",
+      "display_name": "Cestoplana rubrocincta",
+      "notes": "Public NCBI example",
+      "provider": "European Nucleotide Archive (INSDC mirror)",
+      "record_url": "https://www.ebi.ac.uk/ena/browser/view/MW377504.1",
+      "download_url": "https://www.ebi.ac.uk/ena/browser/api/embl/MW377504.1",
+      "retrieval_origin": "historical_cache",
+      "retrieved_on": null,
+      "historical_cache_date_label": "2026-07-28",
+      "retrieval_note": "Reused an exact public ENA record from the 2026-07-28 audit cache; original retrieval timestamp was not recorded.",
+      "original_container_name": "batch_005.embl",
+      "original_container_sha256": "ed65cd66d4bb72f40d679db77d891a6760c754b157cf4a665ddcf596d396b853",
+      "source_record_file": "source_records/MW377504.1.embl",
+      "source_record_sha256": "f4e0af302cace26b414597348a5ab2de853de374e780c2a0364de408a459ea69",
+      "record_organism": "Cestoplana rubrocincta",
+      "gene_assignment_evidence": "accession-specific mapping from original public demo table; verified annotated ribosomal subunit, Polycladida taxonomy and mitochondrial organelle presence/absence",
+      "record_taxonomy": [
+        "Eukaryota",
+        "Metazoa",
+        "Spiralia",
+        "Lophotrochozoa",
+        "Platyhelminthes",
+        "Rhabditophora",
+        "Polycladida",
+        "Cotylea",
+        "Cestoplanidae",
+        "Cestoplana"
+      ],
+      "record_references": [
+        {
+          "title": "Biodiversity of intertidal marine flatworms (Polycladida, Platyhelminthes) in southeastern Australia",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Unpublished.",
+          "pubmed_id": "",
+          "doi": ""
+        },
+        {
+          "title": ";",
+          "authors": "Rodriguez J., Hutchings P., Williamson J.E.",
+          "journal": "Submitted (16-DEC-2020) to the INSDC. Marine Invertebrates, Australian Museum, 1 William St, Darlinghurst NSW 2010, Sydney, NSW 2010, Australia",
+          "pubmed_id": "",
+          "doi": ""
+        }
+      ],
+      "source_qualifiers": {
+        "organism": [
+          "Cestoplana rubrocincta"
+        ],
+        "mol_type": [
+          "genomic DNA"
+        ],
+        "specimen_voucher": [
+          "AM W.51328"
+        ],
+        "db_xref": [
+          "taxon:983671"
+        ]
+      },
+      "record_sequence_length": 1108,
+      "record_sequence_sha256": "8910f3d815e89c357e4a80c96950b56f9f279fcf9bb3c3bf1b7fecd8244be01b",
+      "annotated_feature_type": "rRNA",
+      "annotated_feature_location": "[<0:>1108](+)",
+      "annotated_feature_qualifiers": {
+        "product": [
+          "large subunit ribosomal RNA"
+        ]
+      },
+      "feature_start_1based_inclusive": 1,
+      "feature_end_1based_inclusive": 1108,
+      "feature_strand": 1,
+      "raw_feature_length": 1108,
+      "ambiguous_base_counts_retained": {},
+      "raw_feature_sequence_sha256": "8910f3d815e89c357e4a80c96950b56f9f279fcf9bb3c3bf1b7fecd8244be01b",
+      "analysis_start_1based_inclusive": 1,
+      "analysis_end_1based_inclusive": 1108,
+      "analysis_sequence_length": 1108,
+      "analysis_sequence_sha256": "8910f3d815e89c357e4a80c96950b56f9f279fcf9bb3c3bf1b7fecd8244be01b",
+      "coding_validation": null
+    }
+  ]
+}

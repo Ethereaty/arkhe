@@ -1,0 +1,76 @@
+ID   MW375908; SV 1; linear; genomic DNA; STD; INV; 784 BP.
+XX
+AC   MW375908;
+XX
+DT   10-MAR-2021 (Rel. 144, Created)
+DT   10-MAR-2021 (Rel. 144, Last updated, Version 1)
+XX
+DE   Cestoplana rubrocincta voucher AM W.51328 cytochrome c oxidase subunit I
+DE   (COX1) gene, partial cds; mitochondrial.
+XX
+KW   .
+XX
+OS   Cestoplana rubrocincta
+OC   Eukaryota; Metazoa; Spiralia; Lophotrochozoa; Platyhelminthes;
+OC   Rhabditophora; Polycladida; Cotylea; Cestoplanidae; Cestoplana.
+OG   Mitochondrion
+XX
+RN   [1]
+RP   1-784
+RA   Rodriguez J., Hutchings P., Williamson J.E.;
+RT   "Biodiversity of intertidal marine flatworms (Polycladida, Platyhelminthes)
+RT   in southeastern Australia";
+RL   Unpublished.
+XX
+RN   [2]
+RP   1-784
+RA   Rodriguez J., Hutchings P., Williamson J.E.;
+RT   ;
+RL   Submitted (16-DEC-2020) to the INSDC.
+RL   Marine Invertebrates, Australian Museum, 1 William St, Darlinghurst NSW
+RL   2010, Sydney, NSW 2010, Australia
+XX
+DR   MD5; 1ba17a459054998dc1149bf684c6ad54.
+XX
+CC   ##Assembly-Data-START##
+CC   Sequencing Technology :: Sanger dideoxy sequencing
+CC   ##Assembly-Data-END##
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..784
+FT                   /organism="Cestoplana rubrocincta"
+FT                   /organelle="mitochondrion"
+FT                   /mol_type="genomic DNA"
+FT                   /specimen_voucher="AM W.51328"
+FT                   /db_xref="taxon:983671"
+FT   gene            <1..>784
+FT                   /gene="COX1"
+FT   CDS             <1..>784
+FT                   /codon_start=2
+FT                   /transl_table=9
+FT                   /gene="COX1"
+FT                   /product="cytochrome c oxidase subunit I"
+FT                   /protein_id="QPZ75203.1"
+FT                   /translation="WLIPLYLTCPDMAFPRLNNMSFWLLLPAFFLLLGSFIIEQGVGAG
+FT                   WTIYPPLSSNIAQSGPSVDMAIFSLHLAGASSILGSINFITTIVNSKASVNWGQIPLFI
+FT                   WALMITAYMLVLSLPVLAGGLTMLLTDRNFNTTFFDPAGGGDPILFQHIFWFFGHPEVY
+FT                   ILIIPGFGMISQIVTFYSGKDSAFGHMGMVYAILGIGLLGFIVWAHHMYTVGLDIDTRA
+FT                   YFTGATMIIAVPTGIKIFSWLATLYGRPLQEQFDSVATL"
+XX
+SQ   Sequence 784 BP; 222 A; 100 C; 156 G; 306 T; 0 other;
+     ttgattaata cctttatatc taacttgtcc ggatatggca ttccctcgtc ttaataatat        60
+     gaggttttgg cttttgttac cggcattttt tttattatta ggttctttta taatagagca       120
+     gggagtagga gcaggttgaa ctatatatcc tcctttatct agtaatatag cacaaagagg       180
+     accaagtgta gatatggcta tattttcatt acatttagct ggggctaggt ctatattagg       240
+     ttctataaat tttattacta ctatagtaaa ttctaaggct agagttaatt gagggcaaat       300
+     acctcttttt atatgagctt taatgataac tgcttatatg ttagttttgt ctttacctgt       360
+     tttagcaggg ggtttgacaa tgcttttaac ggatcgaaaa tttaaaacta ctttttttga       420
+     tcccgctggt ggtggagatc caatattatt tcaacatatt ttctggtttt ttggtcatcc       480
+     tgaggtatat atattaataa ttcctggttt tggaatgata tctcaaatag taacttttta       540
+     taggggaaag gatagagctt ttggtcatat gggaatggtt tatgctatat tgggaatagg       600
+     gttattaggt tttatagtat gagctcatca tatgtataca gtgggtttag atatagatac       660
+     tcgtgcatat tttacaggtg ctactatgat tattgcagtt cctacaggaa taaagatatt       720
+     tagatgatta gctacattat atgggcgtcc tttacaagag caatttgata gagtagcaac       780
+     ttta                                                                    784
+//

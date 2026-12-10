@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "workflow_id": "workflow_public_4gene_release",
+  "revision": 1,
+  "project_id": "REPLACE_WITH_PROJECT_ID",
+  "analysis_target": "both_parallel",
+  "execution_order": [],
+  "saturation_enabled": false,
+  "custom_steps": [],
+  "presets": {
+    "mafft": "AUTO",
+    "iqtree": "TEST",
+    "mrbayes": "CUSTOM"
+  },
+  "custom_parameters": {
+    "coi": {
+      "reading_frame": 1,
+      "genetic_code": 9,
+      "policy": "Polycladida public release-validation dataset"
+    },
+    "mrbayes": {
+      "preset_id": "CUSTOM",
+      "label": "Public release validation",
+      "ngen": 2000,
+      "nruns": 2,
+      "nchains": 4,
+      "samplefreq": 20,
+      "diagnfreq": 200,
+      "burninfrac": 0.25,
+      "result_label": "TEST",
+      "publication_use": "technical validation only",
+      "still_check": "ASDSF, PSRF, ESS, and traces"
+    }
+  },
+  "resource_preset": "MAX_12",
+  "pause_points": [],
+  "created_at": "2026-07-26T00:00:00+08:00",
+  "workflow_name": "public_4gene_release_validation",
+  "execution_mode": "full_auto",
+  "input_source": "accession",
+  "genes": [
+    "COI",
+    "16S",
+    "18S",
+    "28S"
+  ],
+  "focal_taxa": [],
+  "biological_outgroups": [
+    "Cestoplana_rubrocincta"
+  ],
+  "rooting_reference": "Cestoplana_rubrocincta",
+  "selected_artifact_ids": [],
+  "coi_dataset": "COI123",
+  "error_policy": "stop_dependents",
+  "result_label": "TEST",
+  "notes": "Public NCBI four-gene technical release validation",
+  "created_by": "ARKHE"
+}

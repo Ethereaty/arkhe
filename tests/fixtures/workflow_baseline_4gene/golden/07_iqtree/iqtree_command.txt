@@ -1,0 +1,1 @@
+iqtree2 -s '<FIXTURE_ROOT>/06_concat/combined_multigene.fasta' -st DNA -p '<FIXTURE_ROOT>/06_concat/combined_multigene_partitions.txt' -m MFP+MERGE -B 1000 -bnni -T 2 --prefix ML_multigene

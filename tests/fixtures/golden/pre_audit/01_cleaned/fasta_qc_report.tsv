@@ -1,0 +1,10 @@
+gene	marker_type	file_status	input_path	sequence_count	all_lengths	file_equal_length	file_has_gap	old_header	clean_header	sequence_length	record_has_gap	duplicate_header	empty_header	header_has_space	header_has_non_ascii	header_has_dangerous_char	sequence_has_illegal_char	illegal_sequence_chars
+18S	rDNA	raw	<REPO_ROOT>/tests/fixtures/inputs/18S_raw.fasta	3	12,12,12	True	False	Taxon A	Taxon_A	12	False	False	False	True	False	False	False	
+18S	rDNA	raw	<REPO_ROOT>/tests/fixtures/inputs/18S_raw.fasta	3	12,12,12	True	False	Taxon-B	Taxon_B	12	False	False	False	False	False	True	False	
+18S	rDNA	raw	<REPO_ROOT>/tests/fixtures/inputs/18S_raw.fasta	3	12,12,12	True	False	Outgroup taxon	Outgroup_taxon	12	False	False	False	True	False	False	False	
+28S	rDNA	raw	<REPO_ROOT>/tests/fixtures/inputs/28S_raw.fasta	3	12,12,12	True	False	Taxon A	Taxon_A	12	False	False	False	True	False	False	False	
+28S	rDNA	raw	<REPO_ROOT>/tests/fixtures/inputs/28S_raw.fasta	3	12,12,12	True	False	Taxon-B	Taxon_B	12	False	False	False	False	False	True	False	
+28S	rDNA	raw	<REPO_ROOT>/tests/fixtures/inputs/28S_raw.fasta	3	12,12,12	True	False	Outgroup taxon	Outgroup_taxon	12	False	False	False	True	False	False	False	
+COI	protein-coding	raw	<REPO_ROOT>/tests/fixtures/inputs/COI_codon_aligned.fasta	3	12,12,12	True	False	Taxon A	Taxon_A	12	False	False	False	True	False	False	False	
+COI	protein-coding	raw	<REPO_ROOT>/tests/fixtures/inputs/COI_codon_aligned.fasta	3	12,12,12	True	False	Taxon-B	Taxon_B	12	False	False	False	False	False	True	False	
+COI	protein-coding	raw	<REPO_ROOT>/tests/fixtures/inputs/COI_codon_aligned.fasta	3	12,12,12	True	False	Outgroup taxon	Outgroup_taxon	12	False	False	False	True	False	False	False	

@@ -1,0 +1,346 @@
+{
+  "software_version": "0.7.0.dev1",
+  "validation_status": "PASS_TECHNICAL_INTEGRATION",
+  "workflow_state": "COMPLETED_WITH_WARNINGS",
+  "source_summary_sha256": "17ee40c38eb6d2c2c77e43e00370501abd86e1ea57fde38c1e6a14e0cfb933e7",
+  "run_started_at": "2026-09-05T06:48:40.202804+00:00",
+  "source_hashes": {
+    "arkhe/__init__.py": "ce5c44f048481b81cd245398ec585a58470d2dcdae496591fa8faeec2eb5f0b5",
+    "arkhe/__main__.py": "f1636f5f0b2ce9be716c635a0b6e84079088f8deab6cb3d645ff9088c4dae749",
+    "arkhe/accession_input.py": "c86f882d1c8412dcd02b37ef26e3cb9248b26d62cf659d9f03f3e61814de937c",
+    "arkhe/analysis.py": "b7f434dda43b03adb0ffdaf7ebc2eaed55d9eaf8ce0356dac3db31d4b94f7f2e",
+    "arkhe/analysis_cli.py": "b4b73c3816bb9b18a2110a34bed196d4422cfc08645c0c5ac9762baca2f12213",
+    "arkhe/analysis_parameters.py": "d6e0ff33f676a60209123032fcd395ac354ff08aefd80fe22ce1ae244922b71d",
+    "arkhe/analysis_service.py": "3bd8069f408604cfd6327bcf1ef08432413efcf9f58931f1c95e4aa5c2144e76",
+    "arkhe/application.py": "c7f5aabff4f679ac60ff3aef2a501c36ff44c4820ad01b7d54f8eadcfe2fab97",
+    "arkhe/artifact_registry.py": "c676342e77e5a9399c5d2b7299f8c5cd10054fa9e49ee40e2c4d912f87afaa93",
+    "arkhe/artifacts.py": "bc7cb2576c4d94bb0e996c8e57b0c46be18ad33f549193ec1c2b78b6349fb9e0",
+    "arkhe/asap.py": "a5fc4de05bc33706312404e83af9c85b4dae99399079e4a4147a741c1d5b9293",
+    "arkhe/bptp.py": "87f75366888b8de9d9561f262efdc78dc8965b68822cf9ac7214cd9ebd227eda",
+    "arkhe/brand.py": "e8f4b25b9cb06e3f5bccc269b39c3c23b61862519bf93425597a9d3c3c3d0733",
+    "arkhe/cli_adapter.py": "ebe7ceea950d29fe566f745acf084f4aed39173ee979b5f496b1ed272d7cb44a",
+    "arkhe/coi.py": "5c2f45bd6ce175847cb1c3aa839bb50be3b9d920e1d33361018a29f64acf5585",
+    "arkhe/coi_exploration.py": "cf3a845aaeae0066aca6bd966fa8cd9651b7de6358cb5aaf22475d817ce6ccc3",
+    "arkhe/coi_tree.py": "8227127d0019b0ec51e0ea271004b7cccd59f3290da6effeba48e49f7264ce0c",
+    "arkhe/configuration.py": "bac6aa0cb942fb09bd44676b5b34342a29494b4e08a7e648d3a0e15edafac503",
+    "arkhe/dependency_graph.py": "96ff89cec86d61381e41a8376cce03e5d84f0e127527d8af33e5c6d408791710",
+    "arkhe/environment.py": "1554f5a535a3efd6a937e9b113f6876d360477f2c88ae6f83df8adffdca9970c",
+    "arkhe/gene_identification.py": "44ae7125adc41661d87e2ca170135e4052da9f36abca14d40ca255f6ce6606e4",
+    "arkhe/genetic_distance.py": "c94847da37fb9bdab42c547d723421bb7f3d54f7420313fb7aa60bdc8402bdb9",
+    "arkhe/i18n.py": "3dc5aa28bcde5d276ff9f1adf0f9d1913321bee0fb18c5ca4c27fc2660fbe064",
+    "arkhe/input_standardization.py": "79742e4e216e53f3ceef51883850a01dbef2e0bc4de5a52e167f04d8a08cda82",
+    "arkhe/main.py": "8d62dee4a5485b752b682b567c9e452b58815020b37d723efe8cfe36f897bf3d",
+    "arkhe/marker_qc.py": "9c41337c681d582ac4bff922d714049a61f8379c24cdd9534553d3c882bb5d2a",
+    "arkhe/model_preparation.py": "f44a3213492caec787894253b799f895314f9da29a8236ea1434ee4a386cc067",
+    "arkhe/mpi_tools.py": "7ec4dd7b8e3c7ed7e58eda70b9d56a9c7bda1436e580d7ca20711bfafa10791e",
+    "arkhe/mrbayes_continue.py": "f844cc6bf34c7bf1e0a36e07b42b6962a841e097df3205684d17331e3e96ed46",
+    "arkhe/mrbayes_diagnostics.py": "761dd2c5e89b3f9fab007fe21e0e64f08f6e69aaca2342f0c8cd70b23415dc66",
+    "arkhe/ncbi_records.py": "c34d124d8a9d73982c102dddfb058014f4f6bc9140cf94e0c69f4ce9d74b7008",
+    "arkhe/parallel_runner.py": "ad939553ffe2ba0b3ff52e2b6566f4ac8e8bb6f6251e05f6c6ea6a871dc6cea4",
+    "arkhe/prepared_data.py": "3ac9cdc79c3b7f997bcd0a33179842a11e22ed100079d529ecbba40608e3ad70",
+    "arkhe/presets.py": "f9e95a9132ecf7bfe63d1cf70916c56644fb5b5f5cdf70b0d9ab3ad4e19a8270",
+    "arkhe/project.py": "c43cac971c005827cb5db1f0fcdb005c8ef5a9416a60c4cd7e70c0611b93df71",
+    "arkhe/project_scope.py": "a8b61ea9d579f013611a01b4ad06be36d12ae76c5a9bf2e734e6ed2df56d5e8d",
+    "arkhe/provenance_reports.py": "30548f16ca3b8d87c23a084ca5639f1b8021fcaa3ba45c3dece5e5c08ccf087d",
+    "arkhe/repository.py": "93c0328144f6ff326bc6cce2768336e3c98ab96bbae2822b8994b5a131bce6e0",
+    "arkhe/resource_settings.py": "ffcaccfc830e659ce93914277dee25509684a496f112a0332f634a2fe745dd06",
+    "arkhe/saturation.py": "291d0b68cd7636bcb40763cb8d5668f8b3d77c57bd158415f785092b62f2316a",
+    "arkhe/taxa.py": "fa9455a08f76a686ab81706a9dbec7af2905a702de94d1e5f72c1ff0693da212",
+    "arkhe/workflow.py": "35446202c9ecb6011127a438f4796436a3cfa241a509b233f44c09068639be2e",
+    "arkhe/workflow_builder.py": "0b8ce2bdc79c4f0522e6f1d19597f990ba44931d8f29558a91f4c053034acc8c",
+    "arkhe/workflow_executor.py": "cb536ef96965f2c97cc4f42d08310c888cc58cf1acccdd72e410cd0e6c253a02",
+    "arkhe/workflow_schema.py": "4fd361bf5d16ffed611ccf770b858ec7ecfee65c863bd896b100ba6ab4e32dbb"
+  },
+  "source_unchanged_during_run": true,
+  "runner_sha256": "ff4313958cb1dfb3577ded22d14eda8fb7719a83fd984579479389fd8a7d816f",
+  "software_versions": {
+    "ClipKIT": "clipkit 2.7.0",
+    "IQ-TREE": "IQ-TREE single-core version 3.1.2 for MacOS ARM 64-bit built May  7 2026",
+    "MAFFT": "v7.526 (2024/Apr/26)",
+    "MAFFT protein alignment": "v7.526 (2024/Apr/26)",
+    "biopython": "1.85",
+    "python": "3.9.6"
+  },
+  "input_hashes": {
+    "16S": "2fb336f619cd9d02f298314e1ae699a93caf62b3697efcf6170fad31e3c4829e",
+    "18S": "94c75a61207a3cca98d396e5fcbcac15656145293287074e8ab3a57f4d13a577",
+    "28S": "e7d2d8e1a82d0649ce663162b1cccf507037bb0213a2e174df3204c174e9dcab",
+    "COI": "183ae1fb9df97c65628ac73c97b47e928dba754efde13836d6a124495fa2eb40"
+  },
+  "data_manifest_sha256": "13323bf129a1f37f29f025dbe1065da308fcc4d57a27fd44c6f14c22e0fa774c",
+  "parameters": {
+    "iqtree": {
+      "model": "GTR+G",
+      "ufboot": 1000
+    },
+    "random_seed": 24680
+  },
+  "genetic_code": 9,
+  "matrix": {
+    "acgt_cells": 14024,
+    "alignment_lengths": [
+      3516
+    ],
+    "missingness_note": "All four markers are represented for every taxon; gaps/ambiguities within the aligned markers remain and are counted explicitly",
+    "non_acgt_cells": 3556,
+    "non_acgt_fraction": 0.20227531285551764,
+    "partition_sha256": "805fa5c5942873612a4195f86313b68084fbb8678fff402e52ddecada855fd14",
+    "partitions": "DNA, 16S = 1-319\nDNA, 18S = 320-2024\nDNA, 28S = 2025-3099\nDNA, COI = 3100-3516\n",
+    "sha256": "971a132462be1fefbd238fb3be889944e54d31aa3b6fb3984ddc0fe1b8717a98",
+    "symbol_counts": {
+      "-": 3556,
+      "A": 3726,
+      "C": 2810,
+      "G": 3738,
+      "T": 3750
+    },
+    "taxon_count": 5,
+    "total_cells": 17580
+  },
+  "marker_qc": {
+    "automatic_exclusion": false,
+    "markers": [
+      {
+        "counts": {
+          "fail": 0,
+          "pass": 5,
+          "records": 5,
+          "warn": 0
+        },
+        "issues": [],
+        "marker": "COI",
+        "record_lengths": {
+          "Amemiyaia_pacifica": 711,
+          "Ceratoplana_sp_n_JR_2020": 846,
+          "Cestoplana_rubrocincta": 783,
+          "Discocelis_sp_YO_2019": 711,
+          "Echinoplana_celerrima": 804
+        },
+        "status": "PASS"
+      },
+      {
+        "counts": {
+          "fail": 0,
+          "pass": 5,
+          "records": 5,
+          "warn": 0
+        },
+        "issues": [],
+        "marker": "16S",
+        "record_lengths": {
+          "Amemiyaia_pacifica": 473,
+          "Ceratoplana_sp_n_JR_2020": 456,
+          "Cestoplana_rubrocincta": 459,
+          "Discocelis_sp_YO_2019": 449,
+          "Echinoplana_celerrima": 467
+        },
+        "status": "PASS"
+      },
+      {
+        "counts": {
+          "fail": 0,
+          "pass": 3,
+          "records": 5,
+          "warn": 2
+        },
+        "issues": [
+          {
+            "code": "DATASET_LENGTH_OUTLIER",
+            "message": "length 1736 versus dataset median 967",
+            "severity": "WARN",
+            "taxon": "Amemiyaia_pacifica"
+          },
+          {
+            "code": "DATASET_LENGTH_OUTLIER",
+            "message": "length 1736 versus dataset median 967",
+            "severity": "WARN",
+            "taxon": "Discocelis_sp_YO_2019"
+          }
+        ],
+        "marker": "18S",
+        "record_lengths": {
+          "Amemiyaia_pacifica": 1736,
+          "Ceratoplana_sp_n_JR_2020": 928,
+          "Cestoplana_rubrocincta": 966,
+          "Discocelis_sp_YO_2019": 1736,
+          "Echinoplana_celerrima": 967
+        },
+        "status": "WARN"
+      },
+      {
+        "counts": {
+          "fail": 0,
+          "pass": 3,
+          "records": 5,
+          "warn": 2
+        },
+        "issues": [
+          {
+            "code": "AMBIGUOUS_BASES",
+            "message": "1 non-ACGT symbols are present",
+            "severity": "WARN",
+            "taxon": "Amemiyaia_pacifica"
+          },
+          {
+            "code": "AMBIGUOUS_BASES",
+            "message": "1 non-ACGT symbols are present",
+            "severity": "WARN",
+            "taxon": "Echinoplana_celerrima"
+          }
+        ],
+        "marker": "28S",
+        "record_lengths": {
+          "Amemiyaia_pacifica": 1014,
+          "Ceratoplana_sp_n_JR_2020": 1111,
+          "Cestoplana_rubrocincta": 1108,
+          "Discocelis_sp_YO_2019": 1010,
+          "Echinoplana_celerrima": 1106
+        },
+        "status": "WARN"
+      }
+    ],
+    "status": "WARN"
+  },
+  "sequence_retention": {
+    "excluded_sequences": 0,
+    "included_sequences": 20,
+    "interpretation": "No sequence was excluded; alignment/ClipKIT column filtering is a separate operation recorded in tool commands and site logs",
+    "qc_automatic_exclusion": false,
+    "qc_record_counts": {
+      "16S": 5,
+      "18S": 5,
+      "28S": 5,
+      "COI": 5
+    },
+    "source": "DatasetSnapshot included/excluded IDs plus per-marker QC record counts and automatic_exclusion flag"
+  },
+  "primary_artifacts_verified": 22,
+  "comparison": {
+    "absolute_likelihood_difference": 0.0,
+    "direct_log_likelihood": -6161.3496,
+    "direct_tree_sha256": "11e17a4a791a394d85912c1f6157b59e82a48623c188629b4024fca4024021c3",
+    "interpretation": "Agreement verifies wrapper integration with identical software and inputs; it is not independent biological validation",
+    "likelihood_tolerance": 1e-06,
+    "pipeline_log_likelihood": -6161.3496,
+    "pipeline_tree_sha256": "11e17a4a791a394d85912c1f6157b59e82a48623c188629b4024fca4024021c3",
+    "same_taxa": true,
+    "same_unrooted_topology": true,
+    "taxa": [
+      "Amemiyaia_pacifica",
+      "Ceratoplana_sp_n_JR_2020",
+      "Cestoplana_rubrocincta",
+      "Discocelis_sp_YO_2019",
+      "Echinoplana_celerrima"
+    ],
+    "taxon_count": 5,
+    "unrooted_splits": [
+      [
+        "Amemiyaia_pacifica",
+        "Discocelis_sp_YO_2019"
+      ],
+      [
+        "Ceratoplana_sp_n_JR_2020",
+        "Echinoplana_celerrima"
+      ]
+    ]
+  },
+  "rooting_support_validation": {
+    "interpretation": "Rerooting must retain each nontrivial unrooted edge support and must not transfer it to a singleton or whole-tree edge",
+    "no_added_trivial_or_root_support": true,
+    "no_conflicting_support_on_one_bipartition": true,
+    "passed": true,
+    "rooted_tree": "ML_rooted.treefile",
+    "rooted_tree_sha256": "406fc37db55c9a4523985ca37d6f0174616babc98c6ec30f35966f3a269d0867",
+    "rooted_trivial_or_root_support": [],
+    "same_nontrivial_bipartitions": true,
+    "same_support_by_bipartition": true,
+    "same_taxa": true,
+    "supports": [
+      {
+        "rooted_support": [
+          76.0
+        ],
+        "split_side": [
+          "Amemiyaia_pacifica",
+          "Discocelis_sp_YO_2019"
+        ],
+        "unrooted_support": [
+          76.0
+        ]
+      },
+      {
+        "rooted_support": [
+          54.0
+        ],
+        "split_side": [
+          "Ceratoplana_sp_n_JR_2020",
+          "Echinoplana_celerrima"
+        ],
+        "unrooted_support": [
+          54.0
+        ]
+      }
+    ],
+    "unrooted_tree": "ML_unrooted.treefile",
+    "unrooted_tree_sha256": "11e17a4a791a394d85912c1f6157b59e82a48623c188629b4024fca4024021c3",
+    "unrooted_trivial_or_root_support": []
+  },
+  "fresh_project_comparison": {
+    "absolute_likelihood_difference": 0.0,
+    "candidate_log_likelihood": -6161.3496,
+    "candidate_materialized_input_hashes": {
+      "16S": "3730d5454b360154c4156373214744fde7ac8fa7358c438ee874fca49b157e85",
+      "18S": "e2dbc8fc40a41c1cbb6e2ac3dd120567e1148d7640bcf72d0803bbd5e90a6f02",
+      "28S": "74ae844d44507a79c8ef382fa94a46ef9c3b9d603f730d795a2a3d271d629824",
+      "COI": "ea3a4370a552919c9be73b516f69a53eb0889378316cd2f46db62dd65dff044d"
+    },
+    "candidate_matrix_sha256": "971a132462be1fefbd238fb3be889944e54d31aa3b6fb3984ddc0fe1b8717a98",
+    "candidate_tree_sha256": "11e17a4a791a394d85912c1f6157b59e82a48623c188629b4024fca4024021c3",
+    "checks": {
+      "both_individual_validations_passed": true,
+      "distinct_attempts": true,
+      "distinct_project_ids": true,
+      "materialized_inputs_stable_in_both_runs": true,
+      "rooting_support_preserved_in_both": true,
+      "same_core_source_hashes": true,
+      "same_data_manifest": true,
+      "same_four_materialized_inputs": true,
+      "same_log_likelihood": true,
+      "same_matrix_sha256": true,
+      "same_parameters_and_genetic_code": true,
+      "same_partition_sha256": true,
+      "same_public_input_hashes": true,
+      "same_tool_versions": true,
+      "same_unrooted_topology": true,
+      "source_stable_in_both_runs": true
+    },
+    "interpretation": "Technical repeatability across two fresh projects on the same software/hardware; this is not independent biological validation",
+    "passed": true,
+    "reference_log_likelihood": -6161.3496,
+    "reference_materialized_input_hashes": {
+      "16S": "3730d5454b360154c4156373214744fde7ac8fa7358c438ee874fca49b157e85",
+      "18S": "e2dbc8fc40a41c1cbb6e2ac3dd120567e1148d7640bcf72d0803bbd5e90a6f02",
+      "28S": "74ae844d44507a79c8ef382fa94a46ef9c3b9d603f730d795a2a3d271d629824",
+      "COI": "ea3a4370a552919c9be73b516f69a53eb0889378316cd2f46db62dd65dff044d"
+    },
+    "reference_matrix_sha256": "971a132462be1fefbd238fb3be889944e54d31aa3b6fb3984ddc0fe1b8717a98",
+    "reference_tree_sha256": "11e17a4a791a394d85912c1f6157b59e82a48623c188629b4024fca4024021c3",
+    "schema_version": 1,
+    "treefile_bytes_identical": true
+  },
+  "output_hashes": {
+    "combined_multigene.fasta": "971a132462be1fefbd238fb3be889944e54d31aa3b6fb3984ddc0fe1b8717a98",
+    "partitions.txt": "805fa5c5942873612a4195f86313b68084fbb8678fff402e52ddecada855fd14",
+    "ML_unrooted.treefile": "11e17a4a791a394d85912c1f6157b59e82a48623c188629b4024fca4024021c3",
+    "ML_rooted.treefile": "406fc37db55c9a4523985ca37d6f0174616babc98c6ec30f35966f3a269d0867"
+  },
+  "scientific_validation": false,
+  "taxonomic_conclusion": false,
+  "limitations": [
+    "A small real-tool integration demonstration, not a biological accuracy benchmark",
+    "Direct comparison uses the same frozen ordered matrix, software, model and seed",
+    "New multilocus snapshots use versioned header ordering; historical snapshots retain the old ordering",
+    "Four QC warnings and 20.23 percent alignment gap cells are retained",
+    "No Bayesian convergence study or external human reproduction was performed"
+  ]
+}

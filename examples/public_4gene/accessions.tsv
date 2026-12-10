@@ -1,0 +1,21 @@
+accession	expected_gene	role	taxon_id	display_name	notes
+LC508203.1	COI	ingroup	Amemiyaia_pacifica	Amemiyaia pacifica	Public NCBI example
+LC508185.1	16S	ingroup	Amemiyaia_pacifica	Amemiyaia pacifica	Public NCBI example
+LC508166.1	18S	ingroup	Amemiyaia_pacifica	Amemiyaia pacifica	Public NCBI example
+LC508143.1	28S	ingroup	Amemiyaia_pacifica	Amemiyaia pacifica	Public NCBI example
+LC508206.1	COI	ingroup	Discocelis_sp_YO_2019	Discocelis sp. YO-2019	Public NCBI example
+LC508189.1	16S	ingroup	Discocelis_sp_YO_2019	Discocelis sp. YO-2019	Public NCBI example
+LC508170.1	18S	ingroup	Discocelis_sp_YO_2019	Discocelis sp. YO-2019	Public NCBI example
+LC508146.1	28S	ingroup	Discocelis_sp_YO_2019	Discocelis sp. YO-2019	Public NCBI example
+MW375911.1	COI	ingroup	Echinoplana_celerrima	Echinoplana celerrima	Public NCBI example
+MW376599.1	16S	ingroup	Echinoplana_celerrima	Echinoplana celerrima	Public NCBI example
+MW376754.1	18S	ingroup	Echinoplana_celerrima	Echinoplana celerrima	Public NCBI example
+MW377507.1	28S	ingroup	Echinoplana_celerrima	Echinoplana celerrima	Public NCBI example
+MW375897.1	COI	ingroup	Ceratoplana_sp_n_JR_2020	Ceratoplana sp. n. JR-2020	Public NCBI example
+MW376585.1	16S	ingroup	Ceratoplana_sp_n_JR_2020	Ceratoplana sp. n. JR-2020	Public NCBI example
+MW376740.1	18S	ingroup	Ceratoplana_sp_n_JR_2020	Ceratoplana sp. n. JR-2020	Public NCBI example
+MW377493.1	28S	ingroup	Ceratoplana_sp_n_JR_2020	Ceratoplana sp. n. JR-2020	Public NCBI example
+MW375908.1	COI	outgroup	Cestoplana_rubrocincta	Cestoplana rubrocincta	Public NCBI example
+MW376596.1	16S	outgroup	Cestoplana_rubrocincta	Cestoplana rubrocincta	Public NCBI example
+MW376751.1	18S	outgroup	Cestoplana_rubrocincta	Cestoplana rubrocincta	Public NCBI example
+MW377504.1	28S	outgroup	Cestoplana_rubrocincta	Cestoplana rubrocincta	Public NCBI example

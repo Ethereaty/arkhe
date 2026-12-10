@@ -1,0 +1,78 @@
+ID   LC508170; SV 1; linear; genomic DNA; STD; INV; 1736 BP.
+XX
+AC   LC508170;
+XX
+DT   13-JUN-2020 (Rel. 144, Created)
+DT   13-JUN-2020 (Rel. 144, Last updated, Version 1)
+XX
+DE   Discocelis sp. YO-2019 ICHUM:6009 gene for 18S ribosomal RNA, partial
+DE   sequence.
+XX
+KW   .
+XX
+OS   Discocelis sp. YO-2019
+OC   Eukaryota; Metazoa; Spiralia; Lophotrochozoa; Platyhelminthes;
+OC   Rhabditophora; Polycladida; Acotylea; Cryptoceloidea; Discocelidae;
+OC   Discocelis.
+XX
+RN   [1]
+RP   1-1736
+RA   Oya Y., Kajihara H.;
+RT   ;
+RL   Submitted (04-NOV-2019) to the INSDC.
+RL   Contact:Yuki Oya Hokkaido University, Graduate School of Science; N10W8,
+RL   Sapporo, Hokkaido 060-0810, Japan
+XX
+RN   [2]
+RC   DOI:10.2108/zs190136
+RA   Oya Y., Kajihara H.;
+RT   "Molecular Phylogenetic Analysis of Acotylea (Platyhelminthes:
+RT   Polycladida)";
+RL   Zool. Sci. 37:271-279(2020).
+XX
+DR   MD5; 0ffa291cd64a9c3bd13caf852f05f040.
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..1736
+FT                   /organism="Discocelis sp. YO-2019"
+FT                   /mol_type="genomic DNA"
+FT                   /country="Japan:Kumamoto"
+FT                   /specimen_voucher="ICHUM:6009"
+FT                   /collected_by="Yuki Oya"
+FT                   /collection_date="2018-06-14"
+FT                   /db_xref="taxon:2666499"
+FT   rRNA            <1..>1736
+FT                   /product="18S ribosomal RNA"
+XX
+SQ   Sequence 1736 BP; 463 A; 379 C; 458 G; 436 T; 0 other;
+     ttgtctcaaa gactaagcca tgcatgtctc agtacacatc atcttacgat gaaaccgcga        60
+     atggctcatt aaatcagcta tggttccttg gatcgtgtca attacatgga taactgtggg       120
+     aattctagag ctaatacatg caccaaagcc atgaccgcaa gggaatggcg catttattag       180
+     atcaaaacca accgggcctc ggcctgcgtt gttgatgact ctggataaac ttgagctgat       240
+     cgcatggcca tgagccggcg acgtatcttt caaatgtctg ccctatcaac ttacgttggt       300
+     aggttacctg cctaccatgg tgataacggg taacggggaa tcagggttcg attccggaga       360
+     gggagcatga gaaacggcta ccagaactac ggtttgcagc aggcgcgcaa attacccact       420
+     cccggcacgg ggaggtagtg acgaaaaata acaatacggg tcttttaata ggccccgtaa       480
+     ttggaatgag tacaccttaa aaccattaac gagtaccaat tggagggcaa gtctggtgcc       540
+     agcagccgcg gtaattccag ctccaatagc gtatattaaa gttgttgcag ttaaaaagct       600
+     cgtagttgga tctgaggatt agagccacag gttggccgca tggctacact tgtggctcag       660
+     cctgcatagt cggtgattgc tttggtgctc ttaattgagt gccttaactg cccggccacg       720
+     tttactttga aaaaattgga gtgctcaaat caggcccact gcctgaacag atgtgcatgg       780
+     aataatggaa aaggacttcg gttctatttt gttggttttc ggaacatgaa gtaatgatta       840
+     agagggacag acgggggcat tcgtattgcg gtgggagagg tgaaattctt ggatcatcgc       900
+     aagacgccct acagcgaaag catttgccaa gaatgtttcc attaatcaag aacgaaagtc       960
+     agaggttcga agacgatcag ataccgtcct agttctgacc ataaacgatg ccaactggca      1020
+     atccgttgcg attgcaagtt cgatccaacg ggcagcctcc gggaaaccaa agtctttggg      1080
+     ttccggggga agtatggttg caaagctgaa acttaaagga attgacggaa aggcaccaca      1140
+     aggagtggag cctgcggctt aatttgactc aacacgggaa aactcacccg gcccggacac      1200
+     tgtgaggatt gacagattga aagctctttc ttgattcggt gggtggtggt gcatggccgt      1260
+     tcttagttgg tggagcgatt tgtctggtta attccgataa cgaacgagac tctagcctac      1320
+     taaatagtac actcatcctt gttgtgtgag tgccgacttc ttagggggac aagtggcatt      1380
+     caagccatac gaaattgagc aataacaggt ctgtgatgcc cttagatgtc cggggccgca      1440
+     cgcgcgctac actgaatagc gtaacgagtt gttctcctga tccgcaaggg tcgggcaacc      1500
+     tgttgaaacc tattcgtgac agggatcggg gcttgtaact tttccccgtg aacgaggaat      1560
+     tcctagtaag cgcaagtcat aaacttgcgt tgattacgtc cctgcctttt gtacacaccg      1620
+     cccgtcgcta ctaccgattg aatggtttag caaggtcttc ggattggcgc ctgatagttt      1680
+     cgactgtctt ggtgtccgag aagatgatca aacttgatca tttagaggaa gtaaaa          1736
+//

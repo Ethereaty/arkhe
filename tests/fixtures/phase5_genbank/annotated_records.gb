@@ -1,0 +1,59 @@
+LOCUS       TESTMITO                  60 bp    DNA     circular INV 01-JAN-2000
+DEFINITION  Testus marinus complete mitochondrial genome.
+ACCESSION   TEST0001
+VERSION     TEST0001.2
+KEYWORDS    .
+SOURCE      mitochondrion Testus marinus
+  ORGANISM  Testus marinus
+            Eukaryota; Metazoa; Platyhelminthes; Polycladida; Testidae.
+FEATURES             Location/Qualifiers
+     source          1..60
+                     /organism="Testus marinus"
+                     /organelle="mitochondrion"
+     gene            1..15
+                     /gene="cox1"
+     CDS             1..15
+                     /gene="cox1"
+                     /product="cytochrome c oxidase subunit I"
+     gene            complement(31..45)
+                     /gene="rrnL"
+     rRNA            complement(31..45)
+                     /gene="rrnL"
+                     /product="large subunit ribosomal RNA"
+ORIGIN
+        1 atggctgctg ctgctgaaaa acccccgggg gtttttaaaa ccccggggtt ttaaaacccc
+//
+LOCUS       TESTNUC                   60 bp    DNA     linear   INV 01-JAN-2000
+DEFINITION  Testus marinus nuclear ribosomal RNA gene cluster.
+ACCESSION   TEST0002
+VERSION     TEST0002.1
+KEYWORDS    .
+SOURCE      Testus marinus
+  ORGANISM  Testus marinus
+            Eukaryota; Metazoa; Platyhelminthes; Polycladida; Testidae.
+FEATURES             Location/Qualifiers
+     source          1..60
+                     /organism="Testus marinus"
+     rRNA            1..20
+                     /gene="18S"
+                     /product="small subunit ribosomal RNA"
+     rRNA            21..40
+                     /gene="28S"
+                     /product="large subunit ribosomal RNA"
+ORIGIN
+        1 aaaaccccgg ggttttaaaa ccccggggtt ttaaaacccc ggggttttaa aaccccgggg
+//
+LOCUS       TESTUNKNOWN               30 bp    DNA     linear   INV 01-JAN-2000
+DEFINITION  Testus incertus genomic sequence.
+ACCESSION   TEST0003
+VERSION     TEST0003.1
+KEYWORDS    .
+SOURCE      Testus incertus
+  ORGANISM  Testus incertus
+            Eukaryota; Metazoa; Platyhelminthes.
+FEATURES             Location/Qualifiers
+     source          1..30
+                     /organism="Testus incertus"
+ORIGIN
+        1 aaaaccccgg ggttttaaaa ccccggggtt
+//

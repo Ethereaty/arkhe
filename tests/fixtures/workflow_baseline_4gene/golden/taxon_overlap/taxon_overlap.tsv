@@ -1,0 +1,4 @@
+taxon	COI	16S	18S	28S
+Focal_taxon	yes	yes	yes	yes
+Ingroup_taxon	yes	no	yes	yes
+Outgroup_taxon	yes	yes	yes	yes

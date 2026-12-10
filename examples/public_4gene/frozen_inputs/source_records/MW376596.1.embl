@@ -1,0 +1,59 @@
+ID   MW376596; SV 1; linear; genomic DNA; STD; INV; 459 BP.
+XX
+AC   MW376596;
+XX
+DT   10-MAR-2021 (Rel. 144, Created)
+DT   10-MAR-2021 (Rel. 144, Last updated, Version 1)
+XX
+DE   Cestoplana rubrocincta voucher AM W.51328 large subunit ribosomal RNA gene,
+DE   partial sequence; mitochondrial.
+XX
+KW   .
+XX
+OS   Cestoplana rubrocincta
+OC   Eukaryota; Metazoa; Spiralia; Lophotrochozoa; Platyhelminthes;
+OC   Rhabditophora; Polycladida; Cotylea; Cestoplanidae; Cestoplana.
+OG   Mitochondrion
+XX
+RN   [1]
+RP   1-459
+RA   Rodriguez J., Hutchings P., Williamson J.E.;
+RT   "Biodiversity of intertidal marine flatworms (Polycladida, Platyhelminthes)
+RT   in southeastern Australia";
+RL   Unpublished.
+XX
+RN   [2]
+RP   1-459
+RA   Rodriguez J., Hutchings P., Williamson J.E.;
+RT   ;
+RL   Submitted (16-DEC-2020) to the INSDC.
+RL   Marine Invertebrates, Australian Museum, 1 William St, Darlinghurst NSW
+RL   2010, Sydney, NSW 2010, Australia
+XX
+DR   MD5; f51bfc197507dee8206b815ec57f11e8.
+XX
+CC   ##Assembly-Data-START##
+CC   Sequencing Technology :: Sanger dideoxy sequencing
+CC   ##Assembly-Data-END##
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..459
+FT                   /organism="Cestoplana rubrocincta"
+FT                   /organelle="mitochondrion"
+FT                   /mol_type="genomic DNA"
+FT                   /specimen_voucher="AM W.51328"
+FT                   /db_xref="taxon:983671"
+FT   rRNA            <1..>459
+FT                   /product="large subunit ribosomal RNA"
+XX
+SQ   Sequence 459 BP; 163 A; 50 C; 85 G; 161 T; 0 other;
+     aaacatcgct ttttgaaatt ataaaaggta aaacctgctc aatgtaatta atttagtaaa        60
+     tagctgcggt attttaactg cacaaaggta gcataattaa ttgtctctta aatggggact       120
+     tgtttgaaag gtatgatgag atagggtcta tctatattat ttattagaat ttaccatatt       180
+     gggttaaaag gcctatatat agtagaaaga agagaagacc ctgatgagtt tgacgattaa       240
+     ttatcgtttt gatgggacat taaaatttat tttaaatatt tatttgatcc tatagtaagg       300
+     aataatgtct aaattaccac agggataaca ggacaaagct tattgtgagc acgaatctaa       360
+     ataagagatt gttacttcga tgttgaatca aaatttactt ccatggtgaa aaagtttata       420
+     aagtgagtct gttcgacttt taaaatttta cgtgatttg                              459
+//

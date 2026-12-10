@@ -1,0 +1,59 @@
+ID   LC508185; SV 1; linear; genomic DNA; STD; INV; 473 BP.
+XX
+AC   LC508185;
+XX
+DT   13-JUN-2020 (Rel. 144, Created)
+DT   13-JUN-2020 (Rel. 144, Last updated, Version 1)
+XX
+DE   Amemiyaia pacifica YO20170823_01 mitochondrial gene for 16S ribosomal RNA,
+DE   partial sequence.
+XX
+KW   .
+XX
+OS   Amemiyaia pacifica
+OC   Eukaryota; Metazoa; Spiralia; Lophotrochozoa; Platyhelminthes;
+OC   Rhabditophora; Polycladida; Acotylea; Cryptoceloidea; Cryptocelidae;
+OC   Amemiyaia.
+OG   Mitochondrion
+XX
+RN   [1]
+RP   1-473
+RA   Oya Y., Kajihara H.;
+RT   ;
+RL   Submitted (04-NOV-2019) to the INSDC.
+RL   Contact:Yuki Oya Hokkaido University, Graduate School of Science; N10W8,
+RL   Sapporo, Hokkaido 060-0810, Japan
+XX
+RN   [2]
+RC   DOI:10.2108/zs190136
+RA   Oya Y., Kajihara H.;
+RT   "Molecular Phylogenetic Analysis of Acotylea (Platyhelminthes:
+RT   Polycladida)";
+RL   Zool. Sci. 37:271-279(2020).
+XX
+DR   MD5; 6cd037b7762047005a8f2d4d41c27934.
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..473
+FT                   /organism="Amemiyaia pacifica"
+FT                   /organelle="mitochondrion"
+FT                   /isolate="YO20170823_01"
+FT                   /mol_type="genomic DNA"
+FT                   /country="Japan:Wakayama"
+FT                   /collected_by="Yuki Oya"
+FT                   /collection_date="2017-08-23"
+FT                   /db_xref="taxon:1784811"
+FT   rRNA            <1..>473
+FT                   /product="16S ribosomal RNA"
+XX
+SQ   Sequence 473 BP; 156 A; 54 C; 83 G; 180 T; 0 other;
+     ttcctttaga aaatatttaa aggtaaagcc tgctcaatgt ctattattgt tttataaata        60
+     gctgcggtat cttaactgca ctaaggtagc ataattaatt gtcttttgaa tggtgacttg       120
+     tttgaatggt ttaatgagag aacttttatt cttgagctaa tattgaattt atattttaag       180
+     gttaaaatac ctaaatatta aagaaagacg agaagaccct gttgagtttt acagttctat       240
+     ttataaatac tgttaaaatg ggaaatttat tttttttatg aaaatttatt gatcctgaga       300
+     ataagatctt tttactttgt tcttggaaat aggataaaat taccacaggg ataacaggac       360
+     aatattgatt gagagttcta atcgaaatca atggttgtta cctcgatgtt gaatcgaaat       420
+     atcttcttga tgcagcagtt agagaagtag gtctgttcga ccttttaaat ttc              473
+//

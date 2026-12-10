@@ -1,0 +1,21 @@
+Combined multigene alignment info
+
+number of taxa: 3
+number of partitions: 3
+total length: 36
+mode: strict
+missing partition entries filled with N: 0
+
+Genes:
+- 18S
+  input file: <FIXTURE_ROOT>/01_cleaned/18S_clean.fasta
+  gene length: 12
+  partition range: 1-12
+- 28S
+  input file: <FIXTURE_ROOT>/01_cleaned/28S_clean.fasta
+  gene length: 12
+  partition range: 13-24
+- COI
+  input file: <FIXTURE_ROOT>/01_cleaned/COI_clean.fasta
+  gene length: 12
+  partition range: 25-36

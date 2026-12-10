@@ -1,0 +1,59 @@
+ID   LC508189; SV 1; linear; genomic DNA; STD; INV; 449 BP.
+XX
+AC   LC508189;
+XX
+DT   13-JUN-2020 (Rel. 144, Created)
+DT   13-JUN-2020 (Rel. 144, Last updated, Version 1)
+XX
+DE   Discocelis sp. YO-2019 ICHUM:6009 mitochondrial gene for 16S ribosomal RNA,
+DE   partial sequence.
+XX
+KW   .
+XX
+OS   Discocelis sp. YO-2019
+OC   Eukaryota; Metazoa; Spiralia; Lophotrochozoa; Platyhelminthes;
+OC   Rhabditophora; Polycladida; Acotylea; Cryptoceloidea; Discocelidae;
+OC   Discocelis.
+OG   Mitochondrion
+XX
+RN   [1]
+RP   1-449
+RA   Oya Y., Kajihara H.;
+RT   ;
+RL   Submitted (04-NOV-2019) to the INSDC.
+RL   Contact:Yuki Oya Hokkaido University, Graduate School of Science; N10W8,
+RL   Sapporo, Hokkaido 060-0810, Japan
+XX
+RN   [2]
+RC   DOI:10.2108/zs190136
+RA   Oya Y., Kajihara H.;
+RT   "Molecular Phylogenetic Analysis of Acotylea (Platyhelminthes:
+RT   Polycladida)";
+RL   Zool. Sci. 37:271-279(2020).
+XX
+DR   MD5; fbe81e3c12ba35545d77fde62d1d0e62.
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..449
+FT                   /organism="Discocelis sp. YO-2019"
+FT                   /organelle="mitochondrion"
+FT                   /mol_type="genomic DNA"
+FT                   /country="Japan:Kumamoto"
+FT                   /specimen_voucher="ICHUM:6009"
+FT                   /collected_by="Yuki Oya"
+FT                   /collection_date="2018-06-14"
+FT                   /db_xref="taxon:2666499"
+FT   rRNA            <1..>449
+FT                   /product="16S ribosomal RNA"
+XX
+SQ   Sequence 449 BP; 148 A; 61 C; 95 G; 145 T; 0 other;
+     ttccttaaga aaatatttaa ggtactgcct gctcgatgat ataaataaag tataaattgc        60
+     tgcggtatct taactgcact aaggtagcat aattaattgt cttttaaatg gtgacttgtt       120
+     tgaatggcgt aatgagagaa agattttctt tgagttaata tgaaattata tactggggtc       180
+     aaaataccca gaaatagtag aaagacgaga agaccctgtt gagttttaca gttagtctgt       240
+     ttaaatggga aatttaatcc ctaattggga tttaattgat cttggaaaat ttatttttcg       300
+     gatataggat aaaattacca cagggataac aggacaatgc caactaagag tccaaattaa       360
+     agttggcgat tgttacctcg atgttgaatc ggaaatgtcc tactggtgca acggttaggt       420
+     aggagggtct gttcgacctt taaacttcc                                         449
+//

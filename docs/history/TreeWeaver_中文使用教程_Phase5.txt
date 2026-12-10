@@ -1,0 +1,1768 @@
+历史教程说明（TreeWeaver）
+=======================
+
+TreeWeaver 在 Phase 5 后已改名为 ARKHE。本文件保留旧名称和旧路径，作为历史兼容文档；新的推荐命令、MPI 验证规则和资源设置请查看同目录的 ARKHE_中文使用教程.txt。旧项目仍可正常打开。
+
+版本说明
+--------
+本教程根据你上传的 TreeWeaver.py 和 README.md 整理，面向第一次使用系统发育树脚本的生物专业同学。它不是代码开发文档，而是“照着做就能跑”的操作说明。
+
+重要提醒：TreeWeaver 可以从本地 FASTA 或少量 NCBI accession 开始，并一路整理到多基因拼接、IQ-TREE 最大似然法建树、MrBayes 贝叶斯法建树、ML/BI 比较和方法总结。它不负责 BLAST 物种鉴定、替你决定外群、自动删除 taxon、替你作 DAMBE 最终结论或论文讨论解释。这些仍然需要你根据数据、文献和导师意见判断。
+
+
+1. TreeWeaver 是做什么的
+-------------------------
+
+TreeWeaver 是一个命令行交互式工作流，目标是帮助你从用户准备好的 FASTA 文件出发，完成多基因系统发育分析。它适合用于分类学论文、新种论文、实验记录或课程项目中的系统发育树构建流程。
+
+它主要覆盖以下步骤：
+
+1. 初始化项目文件夹。
+2. FASTA 质量检查和 header 清理。
+3. 检查不同基因之间 taxon 是否重叠。
+4. 运行 MAFFT 进行多序列比对（multiple sequence alignment, MSA）。
+5. 运行 ClipKIT 进行序列修剪。
+6. 记录 DAMBE 饱和度检验结果。
+7. 对 COI / COX1 去除第三密码子位点，生成 COI12。
+8. 拼接多基因矩阵。
+9. 生成 MrBayes 可以运行的 NEXUS 文件。
+10. 运行 IQ-TREE 构建最大似然法（maximum likelihood, ML）树。
+11. 运行 MrBayes 构建贝叶斯推断（bayesian inference, BI）树。
+12. 合并 ML bootstrap 和 BI 后验概率（posterior probability, PP）。
+13. 生成最终方法总结、方法草稿和归档文件。
+
+TreeWeaver 的核心价值不是替你做生物学判断，而是把容易出错、重复又繁琐的文件整理、命令记录、输出归档和方法总结编织成一条比较稳的流水线。像给系统发育分析加了扶手，不是替你走路。🧬
+
+
+2. 运行前需要准备什么
+---------------------
+
+2.1 Python 环境
+
+推荐环境：
+
+- Linux / WSL / macOS。
+- Python 3.10 或更新版本。
+- 推荐使用 conda 环境，例如环境名 phylo。
+
+Windows 用户建议使用 WSL，因为 MAFFT、IQ-TREE、MrBayes 这类工具在 Linux/WSL 环境里通常更顺。
+
+2.2 外部软件
+
+TreeWeaver 会调用一些外部软件。你至少需要准备：
+
+- MAFFT：用于多序列比对。
+- ClipKIT：用于修剪比对结果。
+- IQ-TREE：用于最大似然法建树、ModelFinder 模型选择和 bootstrap。
+- MrBayes：用于贝叶斯法建树，命令通常叫 mb，不叫 mybayes。
+
+可选或后续手动使用的软件：
+
+- DAMBE：用于替换饱和度检验，通常是图形界面软件，TreeWeaver 不会自动运行它。
+- FigTree：用于打开和查看树。
+- iTOL：在线树图美化与注释工具。
+- MEGA：可用于格式转换、遗传距离等辅助分析。
+- Tracer：用于查看 MrBayes 的 .p 文件，检查有效样本量（effective sample size, ESS）。
+
+当前这版脚本会在对应步骤检查外部命令是否可用，例如 MAFFT、ClipKIT、IQ-TREE、MrBayes。如果缺少工具，会在相应步骤提示安装建议或要求你手动指定路径。它目前不是“启动时集中自动安装所有工具”的版本。
+
+2.3 输入文件
+
+你可以选择本地 FASTA，或输入少量 accession 并审核 GenBank 注释。使用本地 FASTA 时推荐：
+
+- 一个基因一个 FASTA 文件。
+- 文件名包含基因名，例如：18S.fasta、28S.fasta、COI.fasta。
+- 原始 FASTA 放进 00_raw/ 文件夹。
+- 同一个物种在不同基因文件中的 taxon 名尽量一致。
+- header 尽量只用英文字母、数字、下划线。
+- 不建议使用中文、空格、括号、逗号、冒号、分号、斜杠、连字符等符号。
+
+不推荐：
+
+>中文 taxon sp. (sample-1)
+
+推荐：
+
+>Genus_species_sample1
+
+如果原始 header 很乱也没关系，TreeWeaver 的 FASTA QC 步骤会帮你生成安全名，并保存原始名和安全名的对应表。
+
+2.4 项目级 taxa.tsv
+
+新建项目后，项目根目录会出现 taxa.tsv。它统一保存内群、外群、目标物种和展示名称。
+表格至少包含：
+
+schema_version	taxon_id	display_name	role	focal	notes
+1	Hoploplana_californica	Hoploplana californica	ingroup	no	none
+1	New_species_01	New species 01	ingroup	yes	target species
+1	Outgroup_species_A	Outgroup species A	outgroup	no	none
+
+填写规则：
+
+- taxon_id 是稳定名称，必须与 FASTA header 完全一致，并继续用于 NEXUS 和树文件。
+- taxon_id 必须以英文字母开头，只使用英文字母、数字和下划线。
+- display_name 是报告和 iTOL 展示名称，可以包含空格，但不会替换分析文件中的 taxon_id。
+- role 只能填写 ingroup、outgroup 或 unassigned，大小写也必须完全一致。
+- focal 只能填写 yes 或 no，大小写也必须完全一致。
+- 同一个 taxon_id 只能出现一次；重复或冲突行会被报告为错误。
+- OUTGROUP_ 只是普通字符。TreeWeaver 不会根据名称前缀判断外群，只有 role=outgroup 才是 biological outgroup。
+
+biological_outgroups 表示项目定义的全部外群。rooting_reference 表示以后实际用于定根的
+单个外群 taxon，或者由多个外群 taxon_id 构成的 clade。多外群的单系性检查和最终定根
+留在阶段 7，本阶段不会提前改变树。
+
+
+3. 如何启动 TreeWeaver
+----------------------
+
+可以从任意工作目录启动。推荐明确指定项目根目录和输入目录：
+
+python3 /path/to/TreeWeaver.py --project-root /path/to/project --input-dir /path/to/project/input --project-name FourGeneProject
+
+第一次使用这个项目时，TreeWeaver 会建立 project.json、input/、runs/ 和 reports/。
+每次明确新建 run 时，会在 runs/<run_id>/ 保存一份 run_config.json。它是当次运行的
+项目配置快照；以后修改 project.json 不会反向改写历史 run。
+
+继续最近一次 run：
+
+python3 /path/to/TreeWeaver.py --project-root /path/to/project --resume
+
+如果这台电脑已经记住最近打开的项目，也可以省略项目路径：
+
+python3 /path/to/TreeWeaver.py --resume
+
+继续某个指定的历史 run：
+
+python3 /path/to/TreeWeaver.py --project-root /path/to/project --resume <run_id>
+
+只查看、不创建或继续 run：
+
+python3 /path/to/TreeWeaver.py --project-root /path/to/project --project-info
+python3 /path/to/TreeWeaver.py --project-root /path/to/project --list-runs
+python3 /path/to/TreeWeaver.py --project-root /path/to/project --run-info <run_id>
+
+填写 taxa.tsv 后，可以在不创建 run 的情况下执行四基因 metadata 审计：
+
+python3 /path/to/TreeWeaver.py --project-root /path/to/project --audit-taxa
+
+审计会检查 COI、16S、18S 和 28S，输出到项目的 reports/ 文件夹。即使审计失败，
+validation report 仍会写出；命令会返回失败状态，提醒你先修正 metadata 或 FASTA 名称。
+
+注意：--run-id 表示“新建一个指定名称的 run”，不能和 --resume 同时使用。
+继续 run 时，TreeWeaver 使用 run_config.json 保存的输入目录，不允许临时换成另一套输入，
+避免旧结果和新输入混在一起。查看命令不会写日志、重置 status.json 或修改 manifest.json。
+
+最近项目列表只保存在本机用户配置目录，不进入科研结果，也不会随项目一起分享。
+TreeWeaver 的这些项目功能全部在本地工作，不会上传 FASTA 或公开序列。
+
+正式分析前可以先运行只读预检：
+
+python3 /path/to/TreeWeaver.py --project-root /path/to/project --input-dir /path/to/raw_fasta --preflight
+
+预检会检查 Python、Biopython、MAFFT、ClipKIT、IQ-TREE、MrBayes、目录权限和配置一致性，
+并在本次 run 目录写出 preflight.json 和 preflight_report.txt。预检不会安装软件，
+也不会修改你的 Python、conda 或外部工具环境。
+
+如果不提供任何参数，TreeWeaver 第一屏先询问半自动或全自动；第二屏才显示新建项目、
+打开项目和最近项目。新建项目会先建立完整目录和 project_id，再询问 accession 或本地 FASTA。
+仅打开项目不会创建 run。半自动在 12 个步骤中选择执行项；全自动在完整任务单确认后才创建 run。
+
+打开项目后会显示项目摘要、taxa 数量、内群/外群/目标 taxon 数量、当前 run 和已有状态。
+生成过推荐计划后，摘要会只读取 workflow_status.json 和 artifact_registry.json，
+显示有效结果、推荐下一步、STALE 和 BLOCKED 数量。仅打开项目仍不会写文件。
+
+
+4. 路径和工具配置界面怎么用
+---------------------------
+
+无参数启动后，选择“6. 高级工具”，再选择“3. 修改外部软件路径或命令”，会看到：
+
+1. raw FASTA 文件夹
+2. 输出文件夹/项目根目录
+3. MAFFT 路径或命令
+4. trim 工具路径或命令
+5. IQ-TREE 路径或命令
+6. MrBayes 路径或命令
+
+含义如下：
+
+raw FASTA 文件夹：
+存放原始 FASTA 的地方，通常是 00_raw/。
+
+输出文件夹/项目根目录：
+当前项目根目录。TreeWeaver 新建 run 时会生成唯一 run_id，并在
+<项目根目录>/runs/<run_id>/ 中创建 01_cleaned、02_mafft 等分析文件夹。
+不同运行不会共用分析输出；使用 --resume 时会打开原 run，不会再创建新目录。
+
+每个 run 根目录还会生成：
+
+- run_config.json：当次运行使用的项目配置快照和输入目录；历史快照不会被项目更新覆盖。
+- manifest.json：记录 TreeWeaver/Git 版本、输入与输出 SHA-256、分析配置、完整外部命令、
+  软件版本、随机种子（未设置时明确记录为空）、开始/结束时间和退出码。
+- status.json：机器可读的运行状态。
+- status_report.txt：人类可读状态；程序执行、数据 QC、分析可靠性和 MCMC 收敛分别报告。
+
+注意：外部程序退出不等于分析可靠，也不等于 MrBayes 已收敛。
+
+MAFFT 路径或命令：
+如果 mafft 已经在 PATH 里，填 mafft 就行。如果没有，可以填完整路径。
+
+trim 工具路径或命令：
+默认是 clipkit。如果你后续脚本支持其他修剪工具，可能会改成对应命令。
+
+IQ-TREE 路径或命令：
+优先可能是 iqtree3、iqtree2 或 iqtree。脚本会尽量检测已有命令。
+
+MrBayes 路径或命令：
+通常是 mb。注意软件叫 MrBayes，不是 mybayes。
+
+修改界面提供：
+
+1. 修改单个路径或命令。
+2. 重新填写全部路径和命令。
+B. 返回高级工具菜单。
+
+工具路径仍保存在脚本目录的 phylo_config.json。项目根目录、四基因输入文件、taxa metadata
+和分析默认参数保存在项目自己的 project.json，不再混在启动路径确认界面中。
+
+路径输入支持：
+
+- Windows 路径，例如 F:\project\file.fasta。
+- WSL 路径，例如 /mnt/f/project/file.fasta。
+- 带引号的路径，例如 "F:\my project\18S.fasta"。
+- 项目相对路径，例如 00_raw/18S.fasta。
+- 只输入文件名，例如 18S.fasta。
+- 输入文件夹路径，让脚本列出候选 FASTA。
+- 输入 ls 或 dir，列出候选 FASTA。
+- 误输入 cd <folder> 时，脚本会尝试列出那个文件夹中的 FASTA，而不是直接炸掉。
+
+Windows 盘符路径只会在 Windows 或 WSL 中转换。在 macOS/普通 Linux 中输入
+Windows 盘符路径会明确报错，不会再被误当成 /mnt 路径。
+
+如果路径不存在，脚本会进入恢复对话：
+
+A. re-enter path：重新输入路径。
+B. show files in parent directory：显示父目录里的候选文件。
+C. return to previous menu：返回上一级菜单。
+Q. quit program：退出程序。
+
+这个设计是为了避免你输错路径就被脚本“踢出门”。
+
+
+5. 主菜单总览
+-------------
+
+打开项目后的主菜单是：
+
+1. 运行或继续推荐建树流程
+2. 单独运行某一步
+3. 查看状态与结果
+4. 修改项目设置
+5. 新建一个 run
+6. 切换历史 run
+7. 高级可选分析
+0. 返回
+
+“运行或继续推荐建树流程”现在会读取 Artifact Registry，生成总体计划，
+并在你确认一次后继续可自动复用和可执行的步骤。没有 run 时必须先选择“新建一个 run”。
+
+“单独运行某一步”保留以下已有能力：
+
+1. 初始化 run 输出文件夹。
+2. FASTA 质量检查和 header 清理。
+3. 检查不同基因之间 taxon 是否重叠。
+4. 运行 MAFFT。
+5. 运行 ClipKIT。
+6. 拼接四基因矩阵。
+7. 生成 MrBayes NEXUS 文件。
+8. 运行 IQ-TREE。
+9. 运行 MrBayes。
+10. 整理 ML/BI 支持率。
+11. 生成最终方法总结和归档。
+
+“高级可选分析”保留：
+
+1. 记录 DAMBE 饱和度检验结果。
+2. 生成 COI123、COI12 和 COI3 文件。
+
+DAMBE 和 COI 密码子位点功能没有删除，只是不再与四基因主树必需步骤平级。后面各章节沿用
+旧步骤名称讲解具体功能；通过“单独运行某一步”或“高级可选分析”进入即可。
+
+每次执行一个步骤后，Last action 会记录上一步做了什么、输入输出是什么和下一步提示，并保存到：
+
+<项目根目录>/runs/<run_id>/logs/last_action.txt
+
+完整日志在：
+
+<项目根目录>/runs/<run_id>/logs/pipeline.log
+
+
+6. 选项 1：Initialize project folders
+------------------------------------
+
+作用：
+创建项目标准文件夹结构。
+
+什么时候选：
+第一次开始一个新项目时先选它。它不会替你下载序列，只是把文件夹架子搭好。
+
+原始输入目录由 input_dir 配置；分析目录全部创建在本次 run_dir 中：
+
+<项目根目录>/runs/<run_id>/
+01_cleaned/
+02_mafft/
+03_clipkit/
+04_saturation_notes/
+05_codon_processing/
+06_concat/
+07_iqtree/
+07_iqtree/keep/
+07_iqtree/intermediate/
+08_mrbayes/
+08_mrbayes/keep/
+08_mrbayes/intermediate/
+09_final_tree/
+09_final_tree/final_keep/
+logs/
+
+建议：
+把原始 FASTA 放入配置的 input_dir。TreeWeaver 只读取该目录，不会把原始文件复制或改写到 run_dir。
+
+
+7. 项目状态 project_state.json 是什么
+-------------------------------------
+
+第一次运行基因相关步骤时，TreeWeaver 会在本次 run_dir 中创建：
+
+project_state.json
+
+它记录：
+
+- 项目目录。
+- 基因数量。
+- 基因顺序。
+- 每个基因的名称。
+- marker type。
+- 原始 FASTA 路径。
+- cleaned FASTA 路径。
+- MAFFT FASTA 路径。
+- trimmed FASTA 路径。
+- COI12 FASTA 路径。
+- 当前状态。
+- 外群。
+- 上一步完成状态。
+
+初次配置基因时，脚本会问：
+
+- Number of genes：基因数。
+- Gene names in the final working order：基因名称和顺序。
+- Marker type：marker 类型。
+- Original/input FASTA path：原始输入文件。
+- Current file status：当前文件状态。
+
+基因名称菜单：
+
+1. 16S
+2. 18S
+3. 28S
+4. COI
+5. COX1
+6. other/custom
+
+COI12 不在初始菜单里。它只会在你已经有 COI12 处理文件，或通过选项 7 生成之后出现。
+
+后续基因相关步骤会问：
+
+Use existing gene configuration? [Y/n]
+
+按 Enter 或 y：使用已有配置。
+输入 n：重新编辑基因配置。
+
+建议：
+如果你只是继续同一个项目，不要乱改 project_state.json。它是 TreeWeaver 记忆项目进度的小账本。
+
+
+8. 选项 2：FASTA QC and header cleaning
+---------------------------------------
+
+作用：
+读取原始 FASTA，检查格式和序列问题，并生成 header 清理后的 FASTA。
+
+它不会做什么：
+
+- 不会改原始 FASTA。
+- 不会 BLAST。
+- 不会下载 NCBI 序列。
+- 不会判断物种该不该保留。
+
+检查内容：
+
+- 每个文件有多少条序列。
+- 每条序列长度。
+- 同一文件中序列长度是否一致。
+- 是否有 gap，也就是 -。
+- 是否有重复 header。
+- 是否有空 header。
+- header 是否包含空格。
+- header 是否包含中文或其他非 ASCII 字符。
+- header 是否包含括号、冒号、斜杠、连字符等容易导致后续软件报错的符号。
+- 序列是否含非法字符。
+
+允许的 DNA 字符：
+
+A C G T U R Y S W K M B D H V N ? -
+
+header 清理规则大概是：
+
+- 去掉首尾空格。
+- 把空格、中文、括号、点、连字符、斜杠、冒号等非字母/数字/下划线字符替换成下划线。
+- 多个下划线合并成一个。
+- 去掉首尾下划线。
+- 如果名字不以英文字母开头，就自动加 T_。
+- 如果清理后重名，就加 _2、_3 等后缀。
+
+输出文件：
+
+01_cleaned/<gene>_clean.fasta
+01_cleaned/header_cleaning_map.tsv
+01_cleaned/fasta_qc_report.tsv
+
+怎么看输出：
+
+<gene>_clean.fasta：
+后续流程真正使用的清理后 FASTA。
+
+header_cleaning_map.tsv：
+原始名称和清理后名称的对应表。后面画图、写论文、核对物种名时很重要。
+
+fasta_qc_report.tsv：
+每条序列的 QC 记录。比如哪个 header 有中文、哪个序列含 X/Z 之类非法字符。
+
+常见问题：
+
+问题：为什么 taxon 名被改了？
+答：因为 MrBayes、NEXUS、一些树文件对特殊字符很敏感。改名是为了减少后续报错。
+
+问题：不同基因里同一个物种被改成不同名字怎么办？
+答：这会影响 taxon overlap。你需要回到原始 FASTA 或 cleaned FASTA 检查，尽量让同一物种在不同基因中对应到同一个安全名。
+
+下一步：
+运行选项 3，检查 taxon overlap。
+
+
+9. 选项 3：Taxon overlap check
+-------------------------------
+
+作用：
+检查不同基因文件中 taxon 是否能对上。
+
+它只报告，不删除。TreeWeaver 不会替你决定删哪个物种。
+
+输出文件：
+
+01_cleaned/taxon_overlap.tsv
+01_cleaned/taxon_overlap_summary.txt
+01_cleaned/taxon_gene_matrix.tsv
+01_cleaned/ingroup_taxa.txt
+01_cleaned/outgroup_taxa.txt
+01_cleaned/focal_taxa.txt
+01_cleaned/unassigned_taxa.txt
+01_cleaned/taxon_metadata_validation_report.tsv
+
+输出怎么看：
+
+taxon_overlap.tsv：
+每一行是一个 taxon，每个基因一列，用 yes/no 表示是否存在。
+
+例子：
+
+taxon    18S    28S    COI
+TaxonA   yes    yes    no
+TaxonB   yes    no     yes
+
+意思是 TaxonA 有 18S 和 28S，但没有 COI。TaxonB 有 18S 和 COI，但没有 28S。
+
+taxon_overlap_summary.txt：
+总结每个基因的 taxon 数量、所有基因共有的 taxon 数、每个 taxon 缺哪些基因。
+
+taxon_gene_matrix.tsv：
+把 taxa.tsv 的 role、focal、display_name 与四个基因的 yes/no 存在情况放在同一张表中。
+
+ingroup_taxa.txt、outgroup_taxa.txt、focal_taxa.txt、unassigned_taxa.txt：
+每行只写稳定 taxon_id，不写 display_name。
+
+taxon_metadata_validation_report.tsv：
+记录未登记 FASTA taxon、所有 FASTA 都缺失的 metadata taxon、疑似命名不一致、缺失 focal、
+外群可用性、重复 ID 和 rooting_reference 问题。脚本不会自动合并疑似同物种的不同名称。
+
+什么时候需要紧张：
+
+- 同一个物种在 18S 里叫 A，在 28S 里叫 A_2 或 A_sample，这可能是名字不一致。
+- 大量 taxon 只出现在一个基因里，可能是命名不统一，也可能是数据本来缺失。
+
+后续怎么处理：
+
+- 如果只是缺少某些基因，后续拼接时可以选择 allow-missing mode，用 N 补齐缺失片段。
+- 如果是名字不一致，建议先修正 FASTA header 或 cleaned 文件，再重新跑 QC 和 overlap。
+
+下一步：
+运行选项 4，进行 MAFFT 比对。
+
+
+10. 选项 4：Run MAFFT
+---------------------
+
+作用：
+运行 MAFFT 进行多序列比对（multiple sequence alignment, MSA）。多序列比对会把同源位置对齐，并用 - 表示 gap。
+
+输入：
+通常使用 01_cleaned/<gene>_clean.fasta。
+
+输出：
+
+02_mafft/<gene>_mafft.fasta
+02_mafft/ 中每个基因对应的 log 文件
+
+运行前会问：
+
+- 是否使用已有 gene configuration。
+- 每个基因是否运行 MAFFT。
+- 选择比对策略。
+- 是否调整序列方向。
+- 运行前会打印完整 MAFFT 命令，并要求确认。
+
+MAFFT 策略解释：
+
+A. --auto
+让 MAFFT 根据数据自动选择策略。适合不确定该选什么的时候。新手可以先用它。
+
+B. --globalpair --maxiterate 1000
+接近 G-INS-i。适合整体同源性较强、希望全局精细比对的序列。
+
+C. --localpair --maxiterate 1000
+接近 L-INS-i。适合序列数量不太大、希望比对更精细的情况。很多 rDNA 数据可以考虑。
+
+D. --genafpair --maxiterate 1000
+接近 E-INS-i。适合可能有长插入、长 gap 或局部难对齐区域的数据。
+
+E. custom arguments
+自定义 MAFFT 参数。适合你知道自己在做什么，或者导师/文献要求特定参数。
+
+通常选B。
+
+方向调整解释：
+
+A. no direction adjustment
+不调整方向。适合你确定所有序列方向一致。
+
+B. --adjustdirection
+检测可能的反向互补序列并调整。适合下载来的序列来源复杂、方向可能不一致。
+
+C. --adjustdirectionaccurately
+更仔细但更慢的方向检查。如果你的 MAFFT 版本不支持，脚本会警告并退回 --adjustdirection。
+
+通常选B。
+
+什么时候用方向调整：
+
+- 你从 NCBI 下载的序列来源很多，可能有人提交的是反向互补。
+- 比对结果非常怪，某些序列明显对不上。
+
+什么时候不用：
+
+- 你已经确认所有序列方向统一。
+- 你不希望 MAFFT 自动改变序列方向。
+
+结果检查：
+
+- 输出 FASTA 中序列长度应该一致。
+- 如果长度不一致，说明比对结果或输入可能有问题。
+- log 里如果有报错，要先修正再进入 trimming。
+
+下一步：
+运行选项 5，进行 ClipKIT 修剪。
+
+
+11. 选项 5：Run ClipKIT
+-----------------------
+
+作用：
+运行 ClipKIT 修剪比对结果，去掉一些不可靠、gap 太多或不适合建树的位点。
+
+输入：
+非蛋白编码基因通常使用 02_mafft/<gene>_mafft.fasta。
+蛋白编码基因必须显式提供保持密码子结构的比对文件；普通核苷酸 MAFFT 结果不会被当作
+密码子比对。项目配置中还必须明确 reading_frame 和 NCBI genetic_code。
+
+输出：
+
+03_clipkit/<gene>_trimmed.fasta
+03_clipkit/clipkit_summary.tsv
+03_clipkit/ 中每个基因对应的 log 文件
+
+蛋白编码基因会强制使用 ClipKIT --codon --log。只有退出码为 0、输出非空、日志正常，
+并且 per-site log 证明只按完整密码子保留/删除时，结果才会标记为密码子相位可靠。
+
+修剪模式：
+
+A. kpic-gappy
+默认模式。比较常用，兼顾保留系统发育信息位点和去除 gap 过多区域。新手可以优先用默认。
+
+B. gappy
+更偏向处理 gap 较多的位置。
+
+C. kpic
+保留 parsimony-informative 和 constant sites 的思路，具体效果要结合数据检查。
+
+D. smart-gap
+ClipKIT 的智能 gap 模式。适合你想让工具更自动地处理 gap。
+
+E. custom arguments
+自定义参数。适合文献或导师要求特定 ClipKIT 参数。
+
+通常选A。
+
+怎么看 clipkit_summary.tsv：
+
+里面会记录基因名、输入文件、输出文件、修剪模式、taxon 数、修剪后长度、序列是否等长。
+
+常见问题：
+
+问题：修剪后长度变得很短怎么办？
+答：说明比对中很多位点被判断为不可靠。需要检查 MAFFT 比对是否正确、序列是否过于发散、是否混入了错误片段。
+
+问题：所有基因都一定要修剪吗？
+答：不一定，但正式分析需要说明你是否修剪、用什么工具和参数。TreeWeaver 会记录这些信息。
+
+下一步：
+手动做 DAMBE，之后运行选项 6 记录结果。
+
+
+12. 选项 6：Record DAMBE saturation-test notes
+----------------------------------------------
+
+作用：
+记录你已经在 DAMBE 里手动做好的替换饱和度检验结果。
+
+注意：
+TreeWeaver 不会自动打开 DAMBE，不会替你完成饱和度检验，也不会替你下最终结论。
+
+需要输入：
+
+- file tested：你测试的是哪个文件。
+- sequence type：序列类型。
+  - Non-protein Nuc. Seq.
+  - Protein-coding Nuc. Seq.
+- genetic code：遗传密码表，例如线粒体密码表。没有就留空。
+- Part I Iss。
+- Part I Iss.c。
+- Part I P。
+- Part II Iss。
+- Part II Iss.c。
+- Part II P。
+- user conclusion：pass / saturated / uncertain。
+- notes：备注。
+
+输出：
+
+04_saturation_notes/saturation_notes.tsv
+04_saturation_notes/saturation_summary.txt
+
+一般判断思路：
+
+通常 Iss < Iss.c 且 P < 0.05 时，说明没有明显饱和。但这只是常用参考，最终仍然要根据 DAMBE 输出、数据类型和论文要求判断。
+
+如果 COI 全长被你记录为 saturated，脚本可能会提示你是否进入 COI12 生成步骤。它不会未经确认就自动生成。
+
+下一步：
+如果有 COI / COX1 且需要去除第三位点，运行选项 7。否则进入选项 8 拼接。
+
+
+13. 选项 7：Generate COI12 by removing third codon positions
+------------------------------------------------------------
+
+作用：
+对 COI / COX1 去除第三密码子位点，只保留第一、第二密码子位点，生成 COI12。
+
+COI12 是什么：
+COI12 指 COI 基因的第 1 和第 2 密码子位点。第三密码子位点变化快，容易饱和，有时会在系统发育分析中被去掉。
+
+输入：
+只接受已经通过密码子结构检查和 ClipKIT --codon 修剪、并保存了 per-site log 的
+COI/COX1 FASTA。不会从普通 ClipKIT 结果机械删除第 3、6、9……列。
+
+输出：
+
+05_codon_processing/<gene>_COI123.fasta
+05_codon_processing/<gene>_COI12.fasta
+05_codon_processing/<gene>_COI3.fasta
+05_codon_processing/<gene>_codon_column_map.tsv
+05_codon_processing/codon_processing_report.txt
+
+报告会记录：
+
+- COI123、COI12 和 COI3 长度。
+- taxon 数。
+- reading frame、genetic code、ClipKIT log 和逐列坐标映射。
+
+重要提醒：
+
+- reading frame 偏移后的编码区必须能被 3 整除，否则直接停止。
+- 会翻译序列并检查内部终止密码子、非法字符和不完整密码子 gap。
+- COI123 长度必须能被 3 整除，COI12 必须严格等于 COI123 的 2/3。
+- 是否生成 COI12 始终由你明确确认，脚本不会根据饱和度记录自动决定删除第三位点。
+
+什么时候选：
+
+- COI 全长饱和。
+- 文献或导师要求使用 COI12。
+- 你想比较 COI 全长和 COI12 的树。
+
+什么时候不要乱选：
+
+- 你不确定读码框是否正确。
+- 输入不是蛋白编码基因。除COⅠ基因均不考虑该选项。
+- 输入不是按正确方向和阅读框整理好的序列。
+
+下一步：
+运行选项 8 进行多基因拼接。
+
+
+14. 选项 8：Concatenate gene matrices
+-------------------------------------
+
+作用：
+把多个已经比对、修剪好的基因矩阵拼接成一个多基因联合矩阵。
+
+输入：
+通常使用 03_clipkit/<gene>_trimmed.fasta。如果 COI/COX1 已经生成 COI12，拼接时会优先使用 COI12 文件。
+
+要求：
+
+- 每个基因文件必须是 aligned matrix。
+- 同一个基因文件内所有序列长度必须一致。
+- 基因顺序来自 project_state.json 中保存的顺序。
+
+两种拼接模式：
+
+A. strict mode
+所有基因必须包含完全相同的 taxon。只要有一个 taxon 缺某个基因，就会停止，并输出差异表。
+
+适合：
+所有基因都很完整，或者你只想分析共有 taxon。
+
+如果失败，输出：
+
+06_concat/strict_mode_taxon_differences.tsv
+
+B. allow-missing mode
+允许某些 taxon 缺少某些基因。缺失的那段基因会用 N 补齐。
+
+
+适合：
+NCBI 数据不完整、不同物种不是每个基因都有序列，但你仍想保留这些 taxon。
+
+其实
+输出：
+
+06_concat/combined_multigene.fasta
+06_concat/combined_multigene_partitions.txt
+06_concat/combined_multigene_partitions.nex
+06_concat/combined_multigene_info.txt
+06_concat/missing_data.tsv
+
+重要文件解释：
+
+combined_multigene.fasta：
+拼接后的多基因矩阵。
+
+combined_multigene_partitions.txt：
+分区文件，常用于 IQ-TREE。
+
+combined_multigene_partitions.nex：
+NEXUS 格式分区文件。
+
+combined_multigene_info.txt：
+记录 taxon 数、分区数、总长度、每个基因长度、分区范围、拼接模式、缺失数据数量。
+
+missing_data.tsv：
+记录哪些 taxon 哪些基因缺失，以及用多少个 N 补齐。
+
+分区范围怎么理解：
+
+例如：
+
+DNA, 18S = 1-1688
+DNA, 28S = 1689-3242
+DNA, COI12 = 3243-4100
+
+意思是拼接矩阵中第 1 到 1688 位是 18S，第 1689 到 3242 位是 28S，第 3243 到 4100 位是 COI12。
+
+下一步：
+建议先运行选项 10 的 IQ-TREE 快速测试档，看流程能不能跑通。
+
+
+15. 选项 9：Generate MrBayes NEXUS file
+----------------------------------------
+
+作用：
+根据拼接好的多基因矩阵和分区文件，生成 MrBayes 可以读取的 NEXUS 文件。
+
+注意：
+这个步骤只生成 MrBayes 输入文件，不真正运行 MrBayes。真正运行是选项 11。
+
+输入：
+
+项目根目录/taxa.tsv
+06_concat/combined_multigene.fasta
+06_concat/combined_multigene_partitions.txt
+06_concat/combined_multigene_info.txt
+
+外群设置：
+
+这个步骤不再让你临时手填外群。TreeWeaver 从 taxa.tsv 读取全部 biological_outgroups，
+并从 project.json 读取 rooting_reference。
+
+- 只有一个可用外群时，可以生成合法的 outgroup Taxon; 命令。
+- 多个 biological outgroups 不会被拼成 outgroup A B;。
+- 如果 rooting_reference 是多个 taxon 组成的 clade，MrBayes 输入不写显式 outgroup 命令。
+- 多外群的最终定根在推断结束后处理，本阶段不会自动定根或添加拓扑约束。
+- 外群 metadata 与 partition model 完全分开；修改外群不会重写 lset 模型。
+
+仍需填写的参数：
+
+ngen：
+总迭代代数。默认 3000000。
+
+samplefreq：
+每隔多少代采样一次。默认 1000。
+
+nchains：
+链数。默认 4。
+
+nruns：
+独立运行次数。默认 2。
+
+burnin：
+舍弃前多少个样本。可以自动按 25% 计算，也可以自定义。
+
+log filename：
+日志文件名，默认 BI_log.txt。
+
+burnin 怎么算：
+
+samples = ngen / samplefreq
+burnin 通常取 samples 的 25%
+
+例子：
+
+ngen = 3000000
+samplefreq = 1000
+samples = 3000
+burnin = 750
+
+输出：
+
+08_mrbayes/combined_multigene_mrbayes_block.nex
+08_mrbayes/combined_multigene_for_BI.nex
+08_mrbayes/combined_multigene_for_BI_checked.nex
+08_mrbayes/taxon_name_mapping.tsv
+08_mrbayes/mrbayes_input_summary.txt
+
+重要文件解释：
+
+combined_multigene_mrbayes_block.nex：
+单独的 MrBayes 命令块。
+
+combined_multigene_for_BI.nex：
+完整 NEXUS 文件，包含 data block 和 mrbayes block。
+
+combined_multigene_for_BI_checked.nex：
+安全检查后的 NEXUS 文件。后面选项 11 会优先使用这类 checked 文件。
+
+taxon_name_mapping.tsv：
+记录 MrBayes 安全 taxon 名和原名的对应关系。
+
+mrbayes_input_summary.txt：
+记录本次生成 NEXUS 的参数。
+
+常见问题：
+
+问题：为什么 taxon 名又被改了？
+答：如果 taxa.tsv 审计已经通过，taxon_id 应当原样进入 NEXUS 和树文件，不应再次变化。
+如果仍被改名，说明输入绕过了 metadata 审计或名称不符合稳定 ID 规则，应先检查
+taxon_metadata_validation_report.tsv 和 taxon_name_mapping.tsv。
+
+问题：有多个外群时，为什么 NEXUS 中没有 outgroup 命令？
+答：MrBayes 3.2 的 outgroup 命令只接受一个 taxon。TreeWeaver 会保留无显式外群的 BI
+推断，并记录等待阶段 7 按外群 clade 统一定根，不会为了写命令而随意挑第一个外群。
+
+下一步：
+运行选项 11 跑 MrBayes，或者先跑选项 10 的 IQ-TREE。
+
+
+16. 选项 10：Run IQ-TREE
+------------------------
+
+作用：
+使用 IQ-TREE 构建最大似然法（maximum likelihood, ML）系统发育树，并进行模型选择和 bootstrap 支持率分析。
+
+默认输入：
+
+06_concat/combined_multigene.fasta
+06_concat/combined_multigene_partitions.txt
+
+如果默认文件不存在，脚本会要求你手动选择文件。
+
+sequence type：
+默认是 DNA，也就是 IQ-TREE 参数 -st DNA。注意这个是 IQ-TREE 的序列类型，不是 project_state.json 里的 marker type。
+
+模型/分区选项：
+脚本支持类似以下思路：
+
+- 使用分区文件并让 ModelFinder 合并分区，例如 MFP+MERGE。
+- 不使用分区文件，直接 MFP。
+- 使用已有模型/分区文件。
+- 手动输入模型。
+
+具体界面以脚本实际提示为准。
+
+IQ-TREE 四个预设档：
+
+1. 快速测试档
+默认参数：-B 100
+不默认加 -bnni。
+用途：检查流程能不能跑通，不适合作为论文最终结果。
+适合：刚拼接好矩阵，想先确认不会报错。
+
+2. 草稿分析档
+默认参数：-B 1000
+不默认加 -bnni。
+用途：初步查看拓扑结构。
+适合：想看大概树形，但还没到最终正式分析。
+
+3. 正式常用档
+默认参数：-B 1000 -bnni
+用途：论文前常规正式分析。
+适合：数据量不是特别大，希望 UFBoot 结果更稳。
+
+4. 高强度正式档
+默认参数：-B 5000 -bnni
+可以输入 10000。
+用途：更严谨或数据较复杂时使用。
+缺点：更慢，可能慢很多。
+
+5. 自定义模式
+你可以自己选择：
+
+- bootstrap 类型：-B 或 -b。
+- bootstrap 次数。
+- 是否加 -bnni。
+- 线程数。
+- 模型。
+- 额外 IQ-TREE 参数。
+
+关键参数解释：
+
+-B：
+ultrafast bootstrap，超快速自展（ultrafast bootstrap, UFBoot）。速度相对快，常用于 IQ-TREE。
+
+-b：
+standard bootstrap，传统 bootstrap。通常比 -B 慢很多。
+
+-B 1000：
+不是跑 1000 秒，而是做 1000 次 bootstrap replicate。数据越大、分区越多、模型越复杂，就越慢。
+
+-bnni：
+用于减少 UFBoot 对支持率过高估计的风险。正式分析时常用，但会增加运行时间。
+
+-T AUTO：
+让 IQ-TREE 自动选择线程。线程不是越多越好，太多可能反而调度效率低。
+
+-redo：
+允许覆盖或重跑已有结果。没有 -redo 时，IQ-TREE 可能因为已有输出而拒绝重跑。
+
+dry-run：
+只打印命令和写 summary，不真正运行 IQ-TREE。适合检查命令。
+
+运行前：
+脚本会打印完整命令，并询问确认。
+
+输出文件：
+
+07_iqtree/<prefix>.treefile
+07_iqtree/<prefix>.iqtree
+07_iqtree/<prefix>.log
+07_iqtree/<prefix>.runner.log
+07_iqtree/keep/
+07_iqtree/intermediate/
+07_iqtree/iqtree_summary.txt
+
+文件解释：
+
+.treefile：
+主要树文件，可以用 FigTree 或 iTOL 打开。
+
+.iqtree：
+详细报告，包括模型、参数、似然值、分区信息等。写论文方法和结果时很有用。
+
+.log：
+IQ-TREE 自己的日志。
+
+.runner.log：
+TreeWeaver 捕获的外部命令 stdout/stderr。报错时优先看它。
+
+keep/：
+关键输出文件备份。
+
+intermediate/：
+非关键但可能有用的中间文件。
+
+常见问题：
+
+问题：正式分析选哪个档？
+答：一般可以先快速测试档，再草稿分析档，最后正式常用档。如果数据复杂或需要更严格，可以用高强度正式档。
+
+问题：哪个文件拿去画树？
+答：通常先打开 .treefile。若后续合并 ML/BI 支持率，则最终看 09_final_tree/ML_BI_combined_support.treefile。
+
+下一步：
+运行选项 9 生成 MrBayes NEXUS，然后选项 11 跑 MrBayes。
+
+
+17. 选项 11：Run MrBayes
+------------------------
+
+作用：
+真正运行 MrBayes，进行贝叶斯推断（bayesian inference, BI）建树。
+
+它和选项 9 的区别：
+
+- 选项 9：只生成 NEXUS 输入文件。
+- 选项 11：调用 mb 运行 MrBayes。
+
+运行前会做 NEXUS safety check：
+
+- 是否有 #NEXUS。
+- 是否有 begin data; 或合法数据块。
+- datatype=dna 是否正确。
+- ntax / nchar 是否与矩阵大体一致。
+- taxon 名是否安全。
+- 序列字符是否合法。
+- CHARSET 范围是否超过 nchar。
+- CHARSET 是否重叠。
+- applyto 编号是否超过分区数量。
+- 是否有 begin mrbayes;。
+- 是否有 mcmcp、mcmc、sump、sumt。
+- mcmcp 是否在 mcmc 前。
+
+如果发现严重问题，脚本会在调用 mb 前停止，避免 MrBayes 跑到一半才吐一串难懂错误。
+
+模式：
+
+A. dry-run only
+只打印命令，不运行。
+
+B. run MrBayes now
+真正运行 MrBayes。
+
+运行命令大概是：
+
+mb combined_multigene_for_BI_checked.nex
+
+运行目录通常是 08_mrbayes/。
+
+输出文件：
+
+08_mrbayes/log.txt
+08_mrbayes/*.con.tre
+08_mrbayes/*.mcmc
+08_mrbayes/*.run1.p
+08_mrbayes/*.run2.p
+08_mrbayes/*.run1.t
+08_mrbayes/*.run2.t
+08_mrbayes/mrbayes_summary.txt
+08_mrbayes/keep/
+
+文件解释：
+
+.con.tre：
+MrBayes 的一致树文件。后续和 ML 树合并支持率时会用。
+
+.mcmc：
+MCMC 运行总结。
+
+.run1.p / .run2.p：
+参数采样文件。用 Tracer 打开检查 ESS。
+
+.run1.t / .run2.t：
+树采样文件。
+
+log.txt / BI_log.txt：
+运行日志。
+
+mrbayes_summary.txt：
+TreeWeaver 汇总的 MrBayes 运行信息和收敛提示。
+
+收敛性怎么看：
+
+ASDSF：
+average standard deviation of split frequencies。通常 < 0.01 比较好。
+
+PSRF：
+potential scale reduction factor。接近 1.0 比较好。
+
+ESS：
+effective sample size，有效样本量。通常希望 > 200。TreeWeaver 不自动计算 ESS，需要你用 Tracer 查看 .p 文件。
+
+重要提醒：
+
+有 .con.tre 不等于结果一定可靠。必须检查收敛性。MrBayes 没收敛就解释树，等于在雾里认亲戚。
+
+常见问题：
+
+
+问题：为什么跑完没有树？
+答：可能 NEXUS 有问题、命令没有真正执行、运行太快就报错退出、或者输出文件位置不对。先看 08_mrbayes/log.txt 和 mrbayes_summary.txt。
+
+问题：跑多久才够？
+答：不能只看代数。要看 ASDSF、PSRF、ESS 和 trace 是否稳定。
+
+下一步：
+MrBayes 收敛后，运行选项 12 合并 ML/BI 支持率。
+
+
+18. 选项 12：Merge ML/BI support values
+----------------------------------------
+
+作用：
+把 IQ-TREE 的 ML bootstrap 值和 MrBayes 的 posterior probability 合并到 ML 树拓扑上。
+
+注意：
+它不会改变 ML 拓扑，也不会替你判断哪个拓扑更合理。它只是把能匹配的 BI 支持率贴到 ML 的对应节点上。
+
+输入：
+
+ML treefile：
+默认可能是 07_iqtree/ML_multigene_standardBS.treefile，也可以手动选择你的 IQ-TREE .treefile。
+
+BI consensus tree：
+默认可能是 08_mrbayes/combined_multigene_for_BI.nex.con.tre 或 08_mrbayes/combined_multigene_for_BI.con.tre。
+
+可选 outgroup：
+如果提供单个外群 taxon，脚本会额外输出 rooted tree。
+
+输出：
+
+09_final_tree/ML_BI_combined_support.treefile
+09_final_tree/ML_BI_support_matching_table.tsv
+可选：09_final_tree/ML_BI_combined_support_rooted.treefile
+可选：09_final_tree/itol_labels.txt
+可选：09_final_tree/itol_colors.txt
+
+支持率格式：
+
+ML bootstrap / BI posterior probability
+
+例子：
+
+83/0.97
+100/1.00
+64/-
+
+解释：
+
+83/0.97：
+ML bootstrap 为 83，BI 后验概率为 0.97。
+
+100/1.00：
+ML 和 BI 都高支持。
+
+64/-：
+ML 有这个节点，但 BI 树没有匹配到相应节点，或拓扑不一致。- 不是 0，只是未匹配。
+
+matching_table 怎么看：
+
+ML_BI_support_matching_table.tsv 会列出每个 ML 节点、对应 split、ML clade、BI posterior 是否匹配。这个表适合检查哪些节点没有匹配到。
+
+iTOL helper 文件：
+如果你选择生成，脚本会让你输入重点 taxon 和外群 taxon。默认重点 taxon 标红加粗，外群标灰。
+
+下一步：
+运行选项 13 生成方法总结和归档。
+
+
+19. 选项 13：Generate final method summary and archive
+------------------------------------------------------
+
+作用：
+从前面已有输出中生成最终方法总结、中文/英文方法草稿、机器可读 summary，并把关键文件复制到 final_keep。
+
+它不会删除原文件，也不会替你写出可以直接投稿的最终方法部分。
+
+输出：
+
+09_final_tree/method_summary.txt
+09_final_tree/methods_summary.md
+09_final_tree/run_summary.json
+09_final_tree/methods_draft_cn.txt
+09_final_tree/methods_draft_en.txt
+09_final_tree/final_keep/
+
+文件解释：
+
+method_summary.txt：
+文本形式的方法和运行总结。
+
+methods_summary.md：
+更适合复制进文档的 Markdown 中文总结。
+
+run_summary.json：
+机器可读的运行记录，方便复现和排错。
+
+methods_draft_cn.txt：
+中文方法草稿。开头会提醒需要人工核对。
+
+methods_draft_en.txt：
+英文方法草稿。也需要人工核对。
+
+final_keep/：
+最终关键文件归档区。方便你交给导师、写论文或备份。
+
+summary 里通常会包括：
+
+- 输入基因数和基因名。
+- 每个基因输入文件。
+- cleaned taxon 数。
+- MAFFT 和 ClipKIT 结果长度。
+- COI12 处理记录。
+- 拼接模式。
+- 总 taxon 数。
+- 总矩阵长度。
+- 分区范围。
+- 缺失数据记录。
+- IQ-TREE 档位、命令、模型、bootstrap 类型和次数、是否 -bnni、线程、输出文件。
+- MrBayes ngen、samplefreq、nchains、nruns、burnin、outgroup、分区设置、ASDSF、PSRF 和 ESS 提醒。
+- 保留的关键文件。
+- 需要人工检查的项目。
+
+需要人工检查的项目：
+
+- DAMBE 饱和度结论。
+- 外群选择依据。
+- 是否删除 taxon 的依据。
+- ML 和 BI 拓扑是否一致。
+- 低支持率节点如何解释。
+- 软件版本、模型和参数是否与真实输出一致。
+
+final_keep 可能包含：
+
+- combined_multigene.fasta
+- combined_multigene_partitions.txt
+- combined_multigene_info.txt
+- combined_multigene_for_BI.nex
+- checked MrBayes NEXUS
+- taxon_name_mapping.tsv
+- ML .treefile / .iqtree / .log
+- BI .con.tre / .mcmc / .run1.p / .run2.p / BI log
+- ML_BI_combined_support.treefile
+- ML_BI_support_matching_table.tsv
+- method_summary.txt
+- methods_summary.md
+- run_summary.json
+- methods_draft_cn.txt
+- methods_draft_en.txt
+
+下一步：
+打开 methods_summary.md 和 methods_draft_cn.txt，对照真实输出修改成论文方法部分。
+
+
+20. 选项 14：Exit
+-----------------
+
+作用：
+退出程序。
+
+它不会删除文件，也不会自动清理中间结果。
+
+建议：
+退出前确认需要的步骤已经完成，尤其是 final_keep 是否生成。
+
+
+21. 新手推荐完整操作路线
+-------------------------
+
+这是比较稳的一条流程：
+
+第一步：准备文件
+
+1. 新建一个项目文件夹。
+2. 把 TreeWeaver.py 放进去。
+3. 打开终端进入这个项目文件夹。
+4. 运行：python TreeWeaver.py
+5. 选 1，初始化项目文件夹。
+6. 把原始 FASTA 放入 00_raw/。
+
+第二步：清理和检查
+
+7. 选 2，做 FASTA QC 和 header cleaning。
+8. 查看 01_cleaned/fasta_qc_report.tsv。
+9. 查看 01_cleaned/header_cleaning_map.tsv。
+10. 选 3，检查 taxon overlap。
+11. 查看 01_cleaned/taxon_overlap_summary.txt。
+
+第三步：比对和修剪
+
+12. 选 4，运行 MAFFT。
+13. 新手可以先用 --auto 或 L-INS-i 近似选项。
+14. 如果序列方向可能混乱，考虑 --adjustdirection。
+15. 选 5，运行 ClipKIT。
+16. 新手可以先用默认 kpic-gappy。
+17. 检查 03_clipkit/clipkit_summary.tsv。
+
+第四步：饱和度和 COI12
+
+18. 手动用 DAMBE 做饱和度检验。
+19. 选 6，把 DAMBE 结果记录进 TreeWeaver。
+20. 如果 COI 饱和且你决定使用 COI12，选 7。
+21. 检查 05_codon_processing/codon_processing_report.txt。
+
+第五步：拼接
+
+22. 选 8，拼接多基因矩阵。
+23. 如果所有基因 taxon 完全一致，用 strict mode。
+24. 如果有缺失基因但你想保留 taxon，用 allow-missing mode。
+25. 检查 06_concat/combined_multigene_info.txt。
+26. 检查 06_concat/missing_data.tsv。
+
+第六步：ML 建树
+
+27. 选 10，运行 IQ-TREE。
+28. 先用快速测试档 -B 100。
+29. 如果能跑通，再用草稿分析档或正式常用档。
+30. 正式结果常用 -B 1000 -bnni 或更高强度档。
+31. 检查 07_iqtree/iqtree_summary.txt。
+32. 检查 .treefile、.iqtree、.log。
+
+第七步：BI 建树
+
+33. 选 9，生成 MrBayes NEXUS。
+34. 检查 08_mrbayes/combined_multigene_for_BI_checked.nex。
+35. 选 11，先 dry-run 检查命令。
+36. 确认无误后 run MrBayes now。
+37. 用 Tracer 打开 .p 文件检查 ESS。
+38. 检查 ASDSF、PSRF。
+
+第八步：合并和总结
+
+39. 选 12，合并 ML/BI 支持率。
+40. 用 FigTree 或 iTOL 打开 09_final_tree/ML_BI_combined_support.treefile。
+41. 选 13，生成最终方法总结和归档。
+42. 查看 09_final_tree/final_keep/。
+43. 修改 methods_summary.md 或 methods_draft_cn.txt，整理进论文。
+
+
+22. 常见问题 FAQ
+-----------------
+
+Q1：TreeWeaver 会帮我从 NCBI 下载序列吗？
+A：不会。它从你已经准备好的 FASTA 文件开始。BLAST、NCBI 下载和物种选择要你自己完成。
+
+Q2：为什么要清理 header？
+A：很多工具对 taxon 名很敏感，尤其是 NEXUS 和 MrBayes。中文、空格、括号、冒号、分号、斜杠、连字符都可能造成报错。清理 header 可以减少后续爆雷。
+
+Q3：taxon 名被改了，我后面怎么知道原名？
+A：看 header_cleaning_map.tsv 或 taxon_name_mapping.tsv。它们是原名和安全名的地图。
+
+Q4：不同基因 taxon 对不上怎么办？
+A：先看 taxon_overlap.tsv。判断是数据真的缺失，还是命名不统一。如果是命名问题，先改名并重新跑 QC。如果是真缺失，拼接时可以考虑 allow-missing mode。
+
+Q5：strict mode 和 allow-missing mode 选哪个？
+A：如果所有基因都有完全相同的 taxon，strict mode 更干净。如果很多物种缺某些基因，但你仍想保留它们，就选 allow-missing mode。
+
+Q6：N 填充是什么意思？
+A：某个 taxon 缺少某个基因时，用 N 填充那段基因长度，表示未知碱基。这样多基因矩阵仍能保持长度一致。
+
+Q7：MAFFT 方向调整什么时候用？
+A：当你怀疑序列方向不一致，尤其是从不同来源下载序列时，可以用 --adjustdirection。若你确定方向统一，可不选。
+
+Q8：ClipKIT 模式怎么选？
+A：新手先用默认 kpic-gappy。正式论文中记录该模式和参数。若修剪过度或结果异常，再比较其他模式。
+
+Q9：DAMBE 没做能不能继续？
+A：技术上可以继续，但论文或实验记录可能需要饱和度说明。TreeWeaver 会记录“未执行或需手动补充”的性质，最终你要自己补判断。
+
+Q10：COI12 是什么？
+A：COI12 是 COI 基因去掉第三密码子位点后，保留第一和第二位点的序列。第三位点变化快，有时容易饱和。
+
+Q11：-B 1000 为什么很慢？
+A：-B 1000 不是 1000 秒，而是 1000 次 ultrafast bootstrap。数据越大、模型越复杂、分区越多，运行越慢。
+
+Q12：-B 和 -b 有什么区别？
+A：-B 是 ultrafast bootstrap，速度较快；-b 是 standard bootstrap，传统方式，通常更慢。
+
+Q13：-bnni 是什么？
+A：它用于降低 ultrafast bootstrap 支持率过高估计的风险，正式分析常用，但会增加运行时间。
+
+Q14：MrBayes 是不是叫 mybayes？
+A：不是。软件名是 MrBayes，常用命令是 mb。
+
+Q15：MrBayes 跑完没有树怎么办？
+A：看 08_mrbayes/log.txt 和 mrbayes_summary.txt。可能是 NEXUS 文件有问题、命令没启动、程序快速报错退出、或者输出路径不对。
+
+Q16：ESS、PSRF、ASDSF 分别看什么？
+A：ESS 看采样是否充分，通常 > 200。PSRF 看不同链/运行是否一致，接近 1.0 较好。ASDSF 看 split frequencies 差异，通常 < 0.01 较好。
+
+Q17：ML 和 BI 树不一致怎么办？
+A：不能硬合成一个“看起来最好”的故事。先检查数据、模型、支持率和收敛性。合并支持率时，拓扑不一致的节点可能显示 -，论文中要谨慎解释。
+
+Q18：支持率低的节点能不能写进论文？
+A：可以描述，但不要强解释。一般需要写成“该节点支持较低，关系仍存在不确定性”。
+
+Q19：哪些文件不要删？
+A：至少保留 .treefile、.iqtree、.log、.con.tre、.mcmc、.p、.t、checked NEXUS、taxon mapping、partition 文件、methods_summary、run_summary 和 final_keep。
+
+Q20：FigTree 应该打开哪个文件？
+A：单独看 ML 树时打开 IQ-TREE 的 .treefile。看合并后的 ML/BI 支持率时打开 09_final_tree/ML_BI_combined_support.treefile。
+
+
+23. 文件清单速查
+-----------------
+
+phylo_config.json
+位置：项目根目录
+用途：保存 raw FASTA 文件夹、输出目录和外部工具命令。
+什么时候看：启动时路径不对、工具找不到时。
+
+project_state.json
+位置：项目根目录
+用途：保存基因配置、文件路径、当前状态和外群。
+什么时候看：脚本反复问你基因配置，或者路径引用不对时。
+
+logs/pipeline.log
+位置：logs/
+用途：完整运行日志。
+什么时候看：步骤失败或需要回溯操作时。
+
+logs/last_action.txt
+位置：logs/
+用途：上一步操作摘要。
+什么时候看：忘记刚刚做了什么时。
+
+01_cleaned/header_cleaning_map.tsv
+用途：原始 header 和 cleaned header 对应表。
+什么时候看：核对物种名和树图标签时。
+
+01_cleaned/fasta_qc_report.tsv
+用途：FASTA QC 明细。
+什么时候看：检查非法字符、重复 header、长度问题时。
+
+01_cleaned/taxon_overlap.tsv
+用途：不同基因 taxon yes/no 表。
+什么时候看：拼接前检查 taxon 是否对应。
+
+01_cleaned/taxon_overlap_summary.txt
+用途：taxon overlap 文字总结。
+什么时候看：快速判断缺失情况。
+
+02_mafft/*_mafft.fasta
+用途：MAFFT 比对结果。
+什么时候看：修剪前、检查比对是否合理时。
+
+03_clipkit/*_trimmed.fasta
+用途：ClipKIT 修剪后的 FASTA。
+什么时候看：拼接前、正式建树输入。
+
+03_clipkit/clipkit_summary.tsv
+用途：修剪长度和模式记录。
+什么时候看：写方法或检查修剪是否过度时。
+
+04_saturation_notes/saturation_notes.tsv
+用途：手动录入的 DAMBE 结果。
+什么时候看：写饱和度检验部分。
+
+04_saturation_notes/saturation_summary.txt
+用途：DAMBE 记录总结。
+什么时候看：快速查看哪些基因 pass/saturated/uncertain。
+
+05_codon_processing/*_COI12.fasta
+用途：去除第三密码子位点后的 COI12 文件。
+什么时候看：COI 饱和或需要 COI12 分析时。
+
+05_codon_processing/codon_processing_report.txt
+用途：COI12 处理报告。
+什么时候看：核对原始长度、新长度和去除位点。
+
+06_concat/combined_multigene.fasta
+用途：拼接后的多基因矩阵。
+什么时候看：IQ-TREE 和 MrBayes 输入。
+
+06_concat/combined_multigene_partitions.txt
+用途：分区文件。
+什么时候看：IQ-TREE 分区分析和写方法时。
+
+06_concat/combined_multigene_partitions.nex
+用途：NEXUS 格式分区文件。
+什么时候看：需要 NEXUS 分区信息时。
+
+06_concat/combined_multigene_info.txt
+用途：拼接总结。
+什么时候看：核对总长度、分区范围、拼接模式。
+
+06_concat/missing_data.tsv
+用途：缺失基因和 N 填充记录。
+什么时候看：解释缺失数据时。
+
+07_iqtree/*.treefile
+用途：IQ-TREE ML 树文件。
+什么时候看：FigTree / iTOL 打开树。
+
+07_iqtree/*.iqtree
+用途：IQ-TREE 详细报告。
+什么时候看：查模型、参数、似然值、bootstrap 设置。
+
+07_iqtree/*.log
+用途：IQ-TREE 日志。
+什么时候看：排错和核对运行记录。
+
+07_iqtree/iqtree_summary.txt
+用途：TreeWeaver 汇总的 IQ-TREE 运行摘要。
+什么时候看：快速写方法或排错。
+
+08_mrbayes/*_checked.nex
+用途：安全检查后的 MrBayes NEXUS 输入。
+什么时候看：运行 MrBayes 或排查 NEXUS 报错时。
+
+08_mrbayes/taxon_name_mapping.tsv
+用途：MrBayes taxon 安全名映射表。
+什么时候看：BI 树标签和原始物种名对照。
+
+08_mrbayes/*.con.tre
+用途：MrBayes 一致树。
+什么时候看：合并 BI 后验概率时。
+
+08_mrbayes/*.p
+用途：MrBayes 参数采样文件。
+什么时候看：用 Tracer 检查 ESS。
+
+08_mrbayes/*.t
+用途：MrBayes 树采样文件。
+什么时候看：高级检查或复现。
+
+08_mrbayes/mrbayes_summary.txt
+用途：MrBayes 运行和收敛摘要。
+什么时候看：检查 ASDSF、PSRF、运行参数。
+
+09_final_tree/ML_BI_combined_support.treefile
+用途：合并 ML bootstrap 和 BI posterior probability 的最终树。
+什么时候看：最终画图和论文展示。
+
+09_final_tree/ML_BI_support_matching_table.tsv
+用途：ML/BI 节点匹配表。
+什么时候看：检查哪些节点未匹配。
+
+09_final_tree/method_summary.txt
+用途：最终方法总结。
+什么时候看：写实验记录或论文方法。
+
+09_final_tree/methods_summary.md
+用途：更适合复制的中文方法总结。
+什么时候看：整理成论文方法部分。
+
+09_final_tree/run_summary.json
+用途：机器可读运行记录。
+什么时候看：复现和排错。
+
+09_final_tree/methods_draft_cn.txt
+用途：中文方法草稿。
+什么时候看：写中文实验记录。
+
+09_final_tree/methods_draft_en.txt
+用途：英文方法草稿。
+什么时候看：写英文论文方法。
+
+09_final_tree/final_keep/
+用途：最终关键文件归档。
+什么时候看：项目完成后备份、发导师、写论文。
+
+
+24. 写论文方法部分时怎么用 TreeWeaver 输出
+-------------------------------------------
+
+优先参考：
+
+09_final_tree/methods_summary.md
+09_final_tree/methods_draft_cn.txt
+09_final_tree/methods_draft_en.txt
+07_iqtree/*.iqtree
+07_iqtree/*.log
+08_mrbayes/mrbayes_summary.txt
+06_concat/combined_multigene_info.txt
+04_saturation_notes/saturation_summary.txt
+
+注意：
+TreeWeaver 生成的是草稿，不是论文终稿。所有软件版本、参数、模型、外群依据和生物学解释都要手动核对。
+
+中文方法模板，只能当草稿：
+
+本研究基于若干基因片段构建多基因系统发育树。首先对各基因 FASTA 文件进行序列名称清理和质量检查，随后使用 MAFFT 进行多序列比对，并使用 ClipKIT 对比对结果进行修剪。对需要进行饱和度检验的序列，使用 DAMBE 手动检测替换饱和度，并将结果记录于分析日志中。多基因矩阵按基因顺序拼接，缺失片段根据分析设置以 N 补齐，并记录各基因分区范围。最大似然法分析使用 IQ-TREE 进行，模型选择和 bootstrap 设置以 IQ-TREE 输出文件为准。贝叶斯推断分析使用 MrBayes 进行，设置的 ngen、samplefreq、nchains、nruns 和 burnin 以 MrBayes NEXUS 文件及运行日志为准。最终使用 ML 树为框架合并 ML bootstrap 与 BI posterior probability，并在 FigTree 或 iTOL 中进行可视化。
+
+你需要把上面这段里的“若干基因片段”“MAFFT 参数”“ClipKIT 参数”“IQ-TREE 模型”“bootstrap 次数”“MrBayes 参数”“外群”等全部替换为自己的真实结果。
+
+
+25. 最终检查 checklist
+----------------------
+
+输入数据：
+[ ] 原始 FASTA 已备份。
+[ ] 每个基因一个 FASTA。
+[ ] 同一物种在不同基因中的 taxon 名尽量一致。
+[ ] 原始文件放在 00_raw/。
+
+FASTA QC：
+[ ] 已运行选项 2。
+[ ] 查看过 fasta_qc_report.tsv。
+[ ] 查看过 header_cleaning_map.tsv。
+[ ] 非法字符和重复 header 已处理。
+
+Taxon overlap：
+[ ] 已运行选项 3。
+[ ] 查看过 taxon_overlap_summary.txt。
+[ ] 明确哪些 taxon 缺哪些基因。
+[ ] 没有把命名错误误认为真实缺失。
+
+MAFFT：
+[ ] 已运行选项 4。
+[ ] 输出 FASTA 序列等长。
+[ ] 方向调整选择合理。
+[ ] MAFFT log 没有严重报错。
+
+ClipKIT：
+[ ] 已运行选项 5。
+[ ] 修剪后长度合理。
+[ ] clipkit_summary.tsv 已保存。
+[ ] 修剪参数准备写进方法。
+
+DAMBE：
+[ ] 已手动做饱和度检验，或明确说明未做。
+[ ] 已运行选项 6 记录结果。
+[ ] pass/saturated/uncertain 是你自己判断的，不是脚本替你判断的。
+
+COI12：
+[ ] 如果使用 COI/COX1，已判断是否需要 COI12。
+[ ] 如果生成 COI12，确认序列长度和读码框合理。
+[ ] codon_processing_report.txt 已保存。
+
+拼接：
+[ ] 已运行选项 8。
+[ ] strict 或 allow-missing 选择合理。
+[ ] combined_multigene_info.txt 中总长度和分区范围正确。
+[ ] missing_data.tsv 中缺失记录可解释。
+
+IQ-TREE：
+[ ] 已先用快速测试档检查流程。
+[ ] 正式分析档位选择合理。
+[ ] .treefile 已生成。
+[ ] .iqtree 和 .log 已保存。
+[ ] bootstrap 类型和次数记录清楚。
+[ ] -bnni 是否使用记录清楚。
+
+MrBayes：
+[ ] 已生成 checked NEXUS。
+[ ] MrBayes 能正常运行。
+[ ] .con.tre 已生成。
+[ ] .p 文件已用 Tracer 检查 ESS。
+[ ] PSRF 接近 1。
+[ ] ASDSF 合理。
+[ ] 如果不收敛，已继续跑或谨慎处理。
+
+ML/BI 合并：
+[ ] 已运行选项 12。
+[ ] ML_BI_combined_support.treefile 已生成。
+[ ] 支持率格式是 Bootstrap/PP。
+[ ] “-” 节点已核对，不误写成 0。
+
+最终归档：
+[ ] 已运行选项 13。
+[ ] methods_summary.md 已生成。
+[ ] methods_draft_cn.txt / methods_draft_en.txt 已生成。
+[ ] final_keep/ 包含关键文件。
+[ ] 论文方法部分已人工核对，不直接复制草稿投稿。
+
+
+26. 推荐流程和 Artifact Registry
+--------------------------------
+
+项目已有 run 时，项目主菜单的“运行或继续推荐建树流程”会：
+
+1. 读取项目配置、run 快照、taxa.tsv、status.json 和 manifest.json。
+2. 发现已有主要结果，检查哈希、步骤状态和来源链。
+3. 标准化显示已完成、可复用、stale、blocked 和下一个推荐步骤。
+4. 只进行一次总体计划确认。
+5. 把规划和文件索引保存到 runs/<run_id>/。
+
+重要文件：
+
+- workflow_plan.json：本次计划、推荐步骤、fingerprint 和阻塞原因。
+- workflow_status.json：供程序读取的步骤状态。
+- artifact_registry.json：每个文件的类型、哈希、产生步骤、来源和有效性。
+- artifact_index.tsv / artifact_index.md：可人工查看的文件索引。
+
+valid 表示可用；stale 表示上游或相关参数已变；failed 表示产生或验证失败；missing 表示登记文件已不存在。旧文件不会因为 stale 被自动删除。
+
+默认流程不包含 DAMBE 和 COI123/COI12/COI3，它们仍在高级可选分析中。蛋白编码基因仍必须使用已验证的保持密码子结构的比对；不会把普通 MAFFT 结果冒充为密码子比对。
+
+
+27. 阶段 5：半自动、全自动和项目复用
+--------------------------------------
+
+现在无参数启动的第一屏是：
+
+1. 半自动模式
+2. 全自动模式
+0. 退出
+
+半自动适合逐步检查；全自动适合先确定完整任务单再执行。两者都使用项目、run、taxa.tsv、
+Artifact Registry、hash 和日志。全自动会先选分析终点，再选预设、资源、顺序和动态暂停点，
+最后只确认一次。确认后不会再逐项询问已经确定的参数。
+
+项目是长期容器；run 是一次独立分析。TEST 不能作为论文正式结果，EXPLORATORY 与正式结果
+分开，FORMAL_CANDIDATE 仍需质量检查。MrBayes 跑完不代表收敛；只有项目要求的 ASDSF、
+PSRF、ESS 和其他正式要求通过，才可标记 FORMAL_COMPLETE。
+
+全自动 run 内的重要文件：
+
+- workflow.original.yaml：当时确认的原始任务，执行后不改写。
+- workflow.resolved.json：实际解析后的参数和前置步骤。
+- workflow_execution_status.json：暂停、成功、失败和 blocked 状态。
+- reports/：中英文方法草稿、模型、参数、版本、命令、输入来源和收敛表。
+
+“基于已有预处理结果创建新任务”会验证 prepared_dataset_manifest.json 与每个文件 hash，
+只复用矩阵、partition、taxa 和定根 metadata，不复制 TEST 树。没有 manifest 的陌生文件夹
+不会被扫描或导入。复制整个项目后，必须明确选择“移动”或“独立副本”；独立副本会取得
+新的 project_id。
+
+选择饱和度检验时，TreeWeaver 生成 COI123、COI12、COI3 后暂停，等待你录入 DAMBE/Xia
+结果。软件建议不能代替研究者决定，也不会自动删除第三位点。选择两套数据会建立两个独立
+run。ML/BI 并行时使用独立进程、目录、日志和状态；一个失败不会杀死另一个。
+
+AUTO 不等于报告写 AUTO。TreeWeaver 会尽量解析软件实际策略和模型；软件没有报告时写
+“软件未报告”，不会猜。方法草稿仍须研究者逐项核对。
+
+
+28. 最后提醒
+------------
+
+TreeWeaver 可以帮你减少手工文件转换、路径混乱、参数忘记记录、树文件到处乱飞的问题。但系统发育分析最关键的几件事仍然需要你自己把关：
+
+- 序列是不是目标基因。
+- taxon 选择是否合理。
+- 外群是否合理。
+- 比对是否可信。
+- 修剪是否过度。
+- 饱和度是否影响结论。
+- 模型和分区是否合理。
+- ML 和 BI 是否收敛或支持一致。
+- 低支持率节点是否谨慎解释。
+
+脚本是织布机，论文结论还是你来裁衣。🪡

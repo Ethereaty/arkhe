@@ -1,0 +1,60 @@
+ID   MW376599; SV 1; linear; genomic DNA; STD; INV; 467 BP.
+XX
+AC   MW376599;
+XX
+DT   10-MAR-2021 (Rel. 144, Created)
+DT   10-MAR-2021 (Rel. 144, Last updated, Version 1)
+XX
+DE   Echinoplana celerrima voucher AM W.50263 large subunit ribosomal RNA gene,
+DE   partial sequence; mitochondrial.
+XX
+KW   .
+XX
+OS   Echinoplana celerrima
+OC   Eukaryota; Metazoa; Spiralia; Lophotrochozoa; Platyhelminthes;
+OC   Rhabditophora; Polycladida; Acotylea; Leptoplanoidea; Gnesiocerotidae;
+OC   Echinoplana.
+OG   Mitochondrion
+XX
+RN   [1]
+RP   1-467
+RA   Rodriguez J., Hutchings P., Williamson J.E.;
+RT   "Biodiversity of intertidal marine flatworms (Polycladida, Platyhelminthes)
+RT   in southeastern Australia";
+RL   Unpublished.
+XX
+RN   [2]
+RP   1-467
+RA   Rodriguez J., Hutchings P., Williamson J.E.;
+RT   ;
+RL   Submitted (16-DEC-2020) to the INSDC.
+RL   Marine Invertebrates, Australian Museum, 1 William St, Darlinghurst NSW
+RL   2010, Sydney, NSW 2010, Australia
+XX
+DR   MD5; f9bd964a8e819b0e11522cc2301ba813.
+XX
+CC   ##Assembly-Data-START##
+CC   Sequencing Technology :: Sanger dideoxy sequencing
+CC   ##Assembly-Data-END##
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..467
+FT                   /organism="Echinoplana celerrima"
+FT                   /organelle="mitochondrion"
+FT                   /mol_type="genomic DNA"
+FT                   /specimen_voucher="AM W.50263"
+FT                   /db_xref="taxon:983673"
+FT   rRNA            <1..>467
+FT                   /product="large subunit ribosomal RNA"
+XX
+SQ   Sequence 467 BP; 156 A; 60 C; 92 G; 159 T; 0 other;
+     aacatttctt ttagaaaata ttaaaagtct tacctgccca gtgtgctaaa tgttatataa        60
+     atggctgcgg tatcctaact gcactaaggt agcataatta attgtcttct gattggtgac       120
+     ttgattgaat ggtgtaatga ggaaaagtct tttttgttat taataggaaa ttatatgttc       180
+     aggttaaaat accttatata aaaggaaaga cgagaagacc ctgttgagtt ttcagttaaa       240
+     aactgttaaa tgggaaattt ggctcttatc tagagctttt ttgatcctga ataaaaaatt       300
+     atttggatat aggataaagt taccacaggg ataacaggac aatatttatt gagagttcaa       360
+     atcgaaataa atggttgtta cctcgatgtt gaatcgaaat tcctccgtga tgcagcaatt       420
+     acaggagtag gtctgttcga cctataaaat ttcacgtgat ttgagtt                     467
+//

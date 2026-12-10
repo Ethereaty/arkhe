@@ -1,0 +1,14 @@
+Taxon overlap summary
+
+Gene taxon counts:
+- COI: 3
+- 16S: 2
+- 18S: 3
+- 28S: 3
+
+Taxa shared by all genes: 2
+
+Missing genes by taxon:
+- Focal_taxon: none
+- Ingroup_taxon: 16S
+- Outgroup_taxon: none

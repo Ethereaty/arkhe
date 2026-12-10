@@ -1,0 +1,19 @@
+MrBayes input summary
+
+ngen: 10000
+samplefreq: 100
+nchains: 4
+nruns: 2
+burnin: 25
+burnin mode: fixture
+outgroup: Outgroup_taxon
+partition models: nst=6 rates=invgamma; nst=6 rates=gamma; nst=2 rates=gamma; nst=6 rates=invgamma
+prset: statefreqpr=dirichlet(1,1,1,1)
+unlink: statefreq revmat shape pinvar
+ratepr: variable
+log filename: BI_log.txt
+input matrix: <FIXTURE_ROOT>/06_concat/combined_multigene.fasta
+partition file: <FIXTURE_ROOT>/06_concat/combined_multigene_partitions.txt
+concat info: <FIXTURE_ROOT>/06_concat/combined_multigene_info.txt
+output NEXUS: <FIXTURE_ROOT>/08_mrbayes/combined_multigene_for_BI.nex
+output MrBayes block: <FIXTURE_ROOT>/08_mrbayes/combined_multigene_mrbayes_block.nex

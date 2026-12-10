@@ -1,0 +1,66 @@
+ID   MW376751; SV 1; linear; genomic DNA; STD; INV; 966 BP.
+XX
+AC   MW376751;
+XX
+DT   10-MAR-2021 (Rel. 144, Created)
+DT   10-MAR-2021 (Rel. 144, Last updated, Version 1)
+XX
+DE   Cestoplana rubrocincta voucher AM W.51328 small subunit ribosomal RNA gene,
+DE   partial sequence.
+XX
+KW   .
+XX
+OS   Cestoplana rubrocincta
+OC   Eukaryota; Metazoa; Spiralia; Lophotrochozoa; Platyhelminthes;
+OC   Rhabditophora; Polycladida; Cotylea; Cestoplanidae; Cestoplana.
+XX
+RN   [1]
+RP   1-966
+RA   Rodriguez J., Hutchings P., Williamson J.E.;
+RT   "Biodiversity of intertidal marine flatworms (Polycladida, Platyhelminthes)
+RT   in southeastern Australia";
+RL   Unpublished.
+XX
+RN   [2]
+RP   1-966
+RA   Rodriguez J., Hutchings P., Williamson J.E.;
+RT   ;
+RL   Submitted (16-DEC-2020) to the INSDC.
+RL   Marine Invertebrates, Australian Museum, 1 William St, Darlinghurst NSW
+RL   2010, Sydney, NSW 2010, Australia
+XX
+DR   MD5; eef4c801b6f80cc0b6329e95d561ea00.
+XX
+CC   ##Assembly-Data-START##
+CC   Sequencing Technology :: Sanger dideoxy sequencing
+CC   ##Assembly-Data-END##
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..966
+FT                   /organism="Cestoplana rubrocincta"
+FT                   /mol_type="genomic DNA"
+FT                   /specimen_voucher="AM W.51328"
+FT                   /db_xref="taxon:983671"
+FT   rRNA            <1..>966
+FT                   /product="small subunit ribosomal RNA"
+XX
+SQ   Sequence 966 BP; 254 A; 207 C; 264 G; 241 T; 0 other;
+     aaaaggactt cggttctatt tgttggtttt cggaacatga agtaatgatt aagagggaca        60
+     gacgggggca ttcgtattgc ggtgggagag gtgaaattct tggatcatcg caagacgccc       120
+     tacagcgaaa gcatttgcca agaatgtttc cattaatcaa gaacgaaagt cagaggttcg       180
+     aagacgatca gataccgtcc tagttctgac cataaacgat gccaactggt gatccgttgc       240
+     gattgcaagt tcgatccaac gggcagcctc cgggaaacca aagtctttgg gttccggggg       300
+     aagtatggtt gcaaagctga aacttaaagg aattgacgga aaggcaccac aaggagtgga       360
+     gcctgcggct taatttgact caacacggga aaactcaccc ggcccggaca ctgtgaggat       420
+     tgacagattg aaagctcttt cttgattcgg tgggtggtgg tgcatggccg ttcttagttg       480
+     gtggagcgat ttgtctggtt aattccgata acgaacgaga ctctagccta ctaaatagta       540
+     cactcatcca attgtgtgag tgccgacttc ttagggggac aagtggcatt caagccatac       600
+     gaaattgagc aataacaggt ctgtgatgcc cttagatgtc cggggccgca cgcgcgctac       660
+     actgaatagc gtaacgagtt tgtctcctgg tccgaaaggg ccgggcaacc tggtgaaacc       720
+     tattcgtgac agggatcggg gcttgcaatt tttccccgtg aacgaggaat tcctagtaag       780
+     cgcaagtcat aaacttgcgt tgattacgtc cctgcctttt gtacacaccg cccgtcgcta       840
+     ctaccgattg aatggtttag caaggtcttc ggattggcgc ctgagtgatt cgtcactctc       900
+     ggtgtccgag aagatgatca aacttgatca tttagaggaa gtaaaagtcg taacaaggtt       960
+     tccgta                                                                  966
+//

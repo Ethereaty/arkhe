@@ -1,0 +1,27 @@
+include LICENSE
+include .gitignore
+include .github/workflows/ci.yml
+include README.md
+include README.zh-CN.md
+include ARKHE_中文使用教程.md
+include ARKHE_中文使用教程.txt
+include CHANGELOG.md
+include CITATION.cff
+include CONTRIBUTING.md
+include DEVELOPMENT.md
+include SECURITY.md
+include requirements.txt
+include SHA256SUMS
+include arkhe_cli.py
+include phylo_config.json
+
+recursive-include docs *
+recursive-include examples *
+recursive-include provenance *.md *.sha256
+recursive-include backups *
+recursive-include scripts *.py
+recursive-include tests *
+
+global-exclude .DS_Store
+global-exclude __pycache__
+global-exclude *.py[cod]

@@ -1,0 +1,26 @@
+{
+  "public_accession_count": 20,
+  "taxon_count": 5,
+  "gene_counts": {
+    "COI": 5,
+    "16S": 5,
+    "18S": 5,
+    "28S": 5
+  },
+  "direct_raw_record_coordinate_matches": 20,
+  "offline_rebuild_files_identical": 12,
+  "offline_rebuild_network_used": false,
+  "COI_complete_codon_translation_annotation_matches": 5,
+  "COI_full_annotation_translation_matches": 4,
+  "COI_documented_terminal_partial_codon_cases": 1,
+  "retained_28S_ambiguity_symbols": {
+    "LC508143.1": {
+      "K": 1
+    },
+    "MW377507.1": {
+      "K": 1
+    }
+  },
+  "cross_gene_annotated_specimen_identity_matches": 5,
+  "taxonomic_conclusion": false
+}

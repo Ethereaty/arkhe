@@ -1,0 +1,28 @@
+#NEXUS
+begin data;
+    dimensions ntax=3 nchar=36;
+    format datatype=dna missing=? gap=-;
+    matrix
+    Taxon_A ACGTACGTACGTTTGCAATTGCAAATGGCTGCTGCT
+    Taxon_B ACGTACGTACGATTGCAATTGCAGATGGCCGCCGCC
+    Outgroup_taxon ACGTACGTACGGTTGCAATTGCATATGGTTGTTGTT
+    ;
+end;
+begin mrbayes;
+    outgroup Outgroup_taxon;
+    charset G18S = 1-12;
+    charset G28S = 13-24;
+    charset COI = 25-36;
+    partition gene = 3: G18S, G28S, COI;
+    set partition = gene;
+    lset applyto=(1) nst=6 rates=invgamma;
+    lset applyto=(2) nst=6 rates=invgamma;
+    lset applyto=(3) nst=6 rates=invgamma;
+    prset applyto=(all) statefreqpr=dirichlet(1,1,1,1);
+    log start filename=BI_log.txt replace;
+    mcmcp savebrlens=yes ngen=10000 samplefreq=100 nchains=4 nruns=2;
+    mcmc;
+    sump burnin=25;
+    sumt contype=allcompat burnin=25;
+    log stop;
+end;

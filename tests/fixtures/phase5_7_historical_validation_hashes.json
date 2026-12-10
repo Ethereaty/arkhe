@@ -1,0 +1,26 @@
+{
+  "ARKHE_phase5_5_VALIDATION": {
+    "content_manifest_sha256": "e279874479dde0ce4aa5ecccbee492fc556fb34e5ee2f8b2928d142557c65dec",
+    "regular_file_count": 36
+  },
+  "ARKHE_phase5_5_VALIDATION_failed_attempt_1": {
+    "content_manifest_sha256": "46ed01d74a8f388017b5e5716c1afff7598be4ab6bd06d495e06565bac2776bb",
+    "regular_file_count": 25
+  },
+  "TreeWeaver_phase5_VALIDATION": {
+    "content_manifest_sha256": "623a2f30cb98a3a8238f06971138210ef84a2a9a7fbbf1848287eb984f484354",
+    "regular_file_count": 3574
+  },
+  "TreeWeaver_phase5_VALIDATION_2": {
+    "content_manifest_sha256": "6a005701ab1b9ab3d44b6426c8edd4ef17895472c73f28c0596e7ba5e5b51d15",
+    "regular_file_count": 3652
+  },
+  "TreeWeaver_phase5_VALIDATION_3": {
+    "content_manifest_sha256": "b7de7a354ffd8cf1f9f848971e2489caa0925a8f1ff28fd1d3c00c39ccf2b4f0",
+    "regular_file_count": 3674
+  },
+  "TreeWeaver_validation_4gene_VALIDATION": {
+    "content_manifest_sha256": "dce3dcfcfc1ba30d88a9769c1ae3ab329de65303524d20771685217e144718b7",
+    "regular_file_count": 3556
+  }
+}
