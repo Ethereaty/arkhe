@@ -399,7 +399,7 @@ shasum -a 256 -c SHA256SUMS
 The validation suite covers the interactive CLI, accession and FASTA input, environment checks, project-root safety, legacy projects, advanced arguments, Homebrew tool discovery, immutable run state, and symbolic-link escape protection.
 
 The repository CI workflow runs the regression suite on current GitHub-hosted
-Linux and macOS runners with Python 3.9 and 3.12. External scientific-tool
+runners: macOS with Python 3.9 and 3.12, Linux with Python 3.10 and 3.12. External scientific-tool
 execution is validated separately because CI does not silently install MAFFT,
 ClipKIT, IQ-TREE, MrBayes, or MPI.
 
