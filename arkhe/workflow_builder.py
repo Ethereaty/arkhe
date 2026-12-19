@@ -7,6 +7,7 @@ import hashlib
 from pathlib import Path
 from typing import Any, Iterable
 
+from .analysis_parameters import validate_barcode_settings
 from .artifact_registry import ArtifactRegistry, project_identifier
 from .artifacts import Artifact, ArtifactQuery, ArtifactStatus
 from .presets import (
@@ -22,6 +23,12 @@ from .workflow_schema import (
     LEGACY_WORKFLOW_SEMANTICS_VERSION,
 )
 from .resource_settings import make_iqtree_resource_setting
+
+
+def default_seed(workflow_id: str) -> int:
+    """Match the CLI's positive signed 32-bit contract for new plans only."""
+    raw = int(hashlib.sha256(workflow_id.encode("utf-8")).hexdigest()[:8], 16)
+    return (raw - 1) % 2_147_483_647 + 1
 
 
 class WorkflowBuildError(RuntimeError):
@@ -396,47 +403,6 @@ def _resolve_coi_barcode_workflow(
         "mafft": preset_to_dict(
             MAFFT_PRESETS[source.presets.get("mafft", "AUTO")]
         ),
-        "p_distance": dict(
-            source.custom_parameters.get(
-                "p_distance",
-                {"missing_policy": "pairwise_deletion_non_acgt"},
-            )
-        ),
-        "k2p": dict(
-            source.custom_parameters.get(
-                "k2p",
-                {"missing_policy": "pairwise_deletion_non_acgt"},
-            )
-        ),
-        "asap": dict(
-            source.custom_parameters.get(
-                "asap",
-                {"distance_model": "K2P", "executable": ""},
-            )
-        ),
-        "coi_tree": dict(
-            source.custom_parameters.get(
-                "coi_tree",
-                {
-                    "executable": "",
-                    "model": "MFP",
-                    "ufboot": 1000,
-                    "threads": "AUTO",
-                },
-            )
-        ),
-        "bptp": dict(
-            source.custom_parameters.get(
-                "bptp",
-                {
-                    "executable": "",
-                    "mcmc_generations": 100000,
-                    "thinning": 100,
-                    "burnin": 0.1,
-                    "starting_method": "H1",
-                },
-            )
-        ),
         "reportable_nodes": (
             P_DISTANCE,
             K2P_DISTANCE,
@@ -451,11 +417,22 @@ def _resolve_coi_barcode_workflow(
                 "output_contract": "exploratory species partition plus provenance",
             }
         },
-        "random_seed": int(
-            hashlib.sha256(source.workflow_id.encode("utf-8")).hexdigest()[:8],
-            16,
-        ),
+        "random_seed": default_seed(source.workflow_id),
     }
+    validate_barcode_settings(source.custom_parameters, modules)
+    # Freeze per-node defaults even when only one setting was supplied.
+    for group, defaults in {
+        "p_distance": {"missing_policy": "pairwise_deletion_non_acgt"},
+        "k2p": {"missing_policy": "pairwise_deletion_non_acgt"},
+        "asap": {"distance_model": "K2P", "executable": ""},
+        "coi_tree": {"model": "MFP", "threads": "AUTO", "ufboot": 1000,
+                     "seed": resolved_parameters["random_seed"], "executable": ""},
+        "bptp": {"mcmc_generations": 100000, "thinning": 100, "burnin": 0.1,
+                 "starting_method": "H1", "seed": resolved_parameters["random_seed"],
+                 "executable": "", "reroot_longest_branch": False,
+                 "remove_outgroups": False, "outgroup_sequence_ids": []},
+    }.items():
+        resolved_parameters[group] = {**defaults, **source.custom_parameters.get(group, {})}
     # These are DAG siblings, not a request for concurrent processes.  Keeping
     # them sequential avoids concurrent artifact-registry writes while still
     # guaranteeing that one sibling's failure cannot block another.
@@ -565,7 +542,7 @@ def resolve_workflow(
         resolved_parameters: dict[str, Any] = {
             "mafft": preset_to_dict(MAFFT_PRESETS[source.presets.get("mafft", "AUTO")]),
             "resource": make_iqtree_resource_setting(source.resource_preset).to_dict(),
-            "random_seed": int(hashlib.sha256(source.workflow_id.encode("utf-8")).hexdigest()[:8], 16),
+            "random_seed": default_seed(source.workflow_id),
             "coi": dict(
                 source.custom_parameters.get(
                     "coi",
@@ -668,7 +645,7 @@ def resolve_workflow(
             "rDNA": ["-m", "kpic-gappy", "--log"],
         },
         "random_seed": int(source.custom_parameters.get(
-            "random_seed", int(hashlib.sha256(source.workflow_id.encode("utf-8")).hexdigest()[:8], 16),
+            "random_seed", default_seed(source.workflow_id),
         )),
         "marker_qc": dict(
             source.custom_parameters.get(

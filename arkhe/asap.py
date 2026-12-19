@@ -2,12 +2,18 @@
 
 from __future__ import annotations
 
+import csv
+import hashlib
 import json
+import re
 import shutil
 import subprocess
 from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
+
+from .marker_qc import read_fasta
+from .provider_attempt import new_attempt
 
 
 ASAP_DISTANCE_MODELS = {
@@ -63,8 +69,35 @@ def _version(executable: str) -> str:
             continue
         text = (completed.stdout or completed.stderr).strip()
         if text:
-            return text.splitlines()[0][:300]
+            for line in text.splitlines():
+                if re.search(r"\b(?:ASAP|version)\b.*?\d+\.\d+", line, re.I):
+                    return line.strip()[:300]
     return "unknown"
+
+
+def _partition_files(directory: Path, source: Path, ids: tuple[str, ...]) -> tuple[str, ...]:
+    """ASAP -a emits headerless 'identifier , group' rows for each ranked partition."""
+    if not ids or len(set(ids)) != len(ids):
+        raise ValueError("ASAP input must contain unique IDs")
+    pattern = re.compile(re.escape(source.name) + r"\.Partition_([1-9][0-9]*)\.csv")
+    ranked = {int(match[1]): p for p in directory.iterdir() if (match := pattern.fullmatch(p.name))}
+    if 1 not in ranked or sorted(ranked) != list(range(1, len(ranked) + 1)):
+        raise ValueError("Missing or incomplete ranked ASAP partition CSV files")
+    for path in ranked.values():
+        if path.is_symlink() or not path.is_file():
+            raise ValueError("Invalid ASAP partition file")
+        seen = set()
+        with path.open(encoding="utf-8-sig", newline="") as handle:
+            for row in csv.reader(handle, strict=True):
+                if len(row) != 2 or not re.fullmatch(r"[1-9][0-9]*", row[1].strip()):
+                    raise ValueError("Invalid ASAP partition row")
+                identifier = row[0].strip()
+                if not identifier or identifier in seen:
+                    raise ValueError("Empty or duplicate ASAP identifier")
+                seen.add(identifier)
+        if seen != set(ids):
+            raise ValueError("ASAP partition does not match alignment identifiers")
+    return tuple(str(ranked[k]) for k in sorted(ranked))
 
 
 def run_asap(
@@ -78,8 +111,9 @@ def run_asap(
     source = Path(aligned_fasta).expanduser().resolve()
     if not source.is_file() or source.stat().st_size == 0:
         raise FileNotFoundError(f"ASAP input alignment is missing or empty: {source}")
-    destination = Path(output_dir).expanduser().resolve()
-    destination.mkdir(parents=True, exist_ok=True)
+    before = hashlib.sha256(source.read_bytes()).hexdigest()
+    ids = tuple(record.identifier for record in read_fasta(source))
+    destination = new_attempt(output_dir)
     stdout_path = destination / "asap.stdout.log"
     stderr_path = destination / "asap.stderr.log"
     manifest_path = destination / "asap_result.json"
@@ -103,17 +137,22 @@ def run_asap(
             str(destination),
             str(source),
         )
-        completed = subprocess.run(command, text=True, capture_output=True, check=False)
+        completed = subprocess.run(command, cwd=destination, text=True, capture_output=True, check=False)
         stdout_path.write_text(completed.stdout, encoding="utf-8")
         stderr_path.write_text(completed.stderr, encoding="utf-8")
-        outputs = tuple(
-            str(path)
-            for path in sorted(destination.iterdir())
-            if path.is_file() and path not in {manifest_path}
-        )
+        outputs = ()
+        message = "ASAP returned a non-zero exit code"
+        if completed.returncode == 0:
+            try:
+                if hashlib.sha256(source.read_bytes()).hexdigest() != before:
+                    raise ValueError("ASAP alignment changed during execution")
+                outputs = _partition_files(destination, source, ids)
+                message = "Validated ranked ASAP partitions"
+            except (OSError, ValueError, csv.Error) as error:
+                message = f"ASAP output failed the partition contract: {error}"
         ended = datetime.now().astimezone().isoformat(timespec="milliseconds")
         result = AsapResult(
-            "COMPLETED" if completed.returncode == 0 else "FAILED",
+            "COMPLETED" if outputs else "FAILED",
             command,
             selected,
             _version(selected),
@@ -124,10 +163,13 @@ def run_asap(
             outputs,
             str(stdout_path),
             str(stderr_path),
-            "ASAP completed" if completed.returncode == 0 else "ASAP returned a non-zero exit code",
+            message,
         )
     manifest_path.write_text(
-        json.dumps(result.to_dict(), ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        json.dumps({
+            **result.to_dict(), "alignment_sha256": before,
+            "executable_sha256": hashlib.sha256(Path(selected).read_bytes()).hexdigest() if selected else None,
+        }, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
     return result, manifest_path

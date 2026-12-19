@@ -19,6 +19,8 @@ import sys
 from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
+
+from .provider_attempt import new_attempt
 from typing import Iterable
 
 from .coi_tree import COI_TREE_SCIENTIFIC_SCOPE, validate_coi_tree
@@ -204,7 +206,7 @@ def _parse_supported_partition(
     path: Path,
     expected_sequence_ids: tuple[str, ...],
 ) -> tuple[SpeciesGroup, ...]:
-    if not path.is_file() or path.stat().st_size == 0:
+    if path.is_symlink() or not path.is_file() or path.stat().st_size == 0:
         raise FileNotFoundError(
             "bPTP did not produce its highest-supported partition text file"
         )
@@ -226,6 +228,8 @@ def _parse_supported_partition(
         )
         if not identifiers:
             raise ValueError("bPTP partition contains an empty species group")
+        if not 0 <= float(match.group(2)) <= 1:
+            raise ValueError("Invalid bPTP species support")
         groups.append(
             SpeciesGroup(
                 group_id=f"species_{int(match.group(1)):04d}",
@@ -234,6 +238,8 @@ def _parse_supported_partition(
             )
         )
         index += 2
+    if len({g.group_id for g in groups}) != len(groups):
+        raise ValueError("Duplicate bPTP species group")
     observed = tuple(
         identifier for group in groups for identifier in group.sequence_ids
     )
@@ -375,8 +381,7 @@ def run_bptp(
     if not partition_expected:
         raise ValueError("bPTP cannot remove every DatasetSnapshot sequence")
 
-    destination = Path(output_dir).expanduser().resolve()
-    destination.mkdir(parents=True, exist_ok=True)
+    destination = new_attempt(output_dir)
     manifest_path = destination / BPTP_MANIFEST
     stdout_path = destination / "bptp.stdout.log"
     stderr_path = destination / "bptp.stderr.log"
@@ -453,7 +458,7 @@ def run_bptp(
     if remove_outgroups:
         command_values.append("-d")
     command = tuple(command_values)
-    completed = subprocess.run(command, text=True, capture_output=True, check=False)
+    completed = subprocess.run(command, cwd=destination, text=True, capture_output=True, check=False)
     stdout_path.write_text(completed.stdout, encoding="utf-8")
     stderr_path.write_text(completed.stderr, encoding="utf-8")
     raw_outputs = tuple(
@@ -471,6 +476,8 @@ def run_bptp(
     if completed.returncode == 0:
         raw_partition = Path(f"{output_prefix}.PTPhSupportPartition.txt")
         try:
+            if _sha256(tree_path) != tree_hash or _sha256(tree_manifest_path) != tree_manifest_hash:
+                raise ValueError("bPTP input changed during execution")
             groups = _parse_supported_partition(raw_partition, partition_expected)
             json_path, tsv_path = _write_partition(
                 destination,

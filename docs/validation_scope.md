@@ -1,4 +1,4 @@
-# Validation scope: 0.7.0
+# Validation scope: 0.7.1
 
 ARKHE is a research workflow and provenance layer, not a new alignment,
 phylogenetic-inference, or species-delimitation algorithm. MAFFT, ClipKIT,
@@ -62,11 +62,11 @@ count guarantees convergence.
 
 ## Known limitations and deferred work
 
-- ASAP, COI-tree retry handling and bPTP adapters still need isolated attempt
-  directories and real-provider acceptance tests. In particular, legacy output
-  directories can contain stale provider files and an empty successful exit
-  is not sufficient evidence of a valid partition. Do not use these optional
-  adapters for application-facing claims of validated species delimitation.
+- COI-tree, ASAP and bPTP now use fresh attempt directories. The supported
+  ASAP interface emits ranked, headerless two-column partition CSV files.
+  Empty or unsupported output fails validation. These optional adapters
+  remain experimental. A valid partition file alone provides no taxonomic
+  validation or evidence of chain convergence.
 - Relaxing Marker QC frame uniqueness is not yet a supported end-to-end COI
   alignment contract. Keep the strict default; ambiguous coding frames must
   be resolved from biological/annotation evidence before alignment.

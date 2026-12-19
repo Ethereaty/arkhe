@@ -1,5 +1,8 @@
 include LICENSE
 include .gitignore
+include .zenodo.json
+include .github/workflows/release-070.yml
+include .github/workflows/release-071.yml
 include .github/workflows/ci.yml
 include README.md
 include README.zh-CN.md

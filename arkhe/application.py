@@ -45,6 +45,7 @@ from arkhe import workflow as workflow_core
 from arkhe import configuration as user_configuration
 from arkhe import saturation as phase5_saturation
 from arkhe import coi_exploration
+from arkhe.analysis_parameters import validate_barcode_settings
 from arkhe.repository import (
     RepositoryError,
     RepositoryIntegrityError,
@@ -118,7 +119,7 @@ from arkhe.model_preparation import (
     parse_mrbayes_scheme_nexus,
     write_model_preparation_record,
 )
-from arkhe.provenance_reports import generate_publication_reports
+from arkhe.provenance_reports import combined_reliability, generate_publication_reports
 from arkhe.prepared_data import (
     PreparedDataError,
     export_prepared_dataset,
@@ -1090,11 +1091,11 @@ def write_run_status(
 
 
 def update_run_status_section(
-    section_name: Literal["data_qc", "analysis_reliability", "mcmc_convergence"],
+    section_name: Literal["data_qc", "analysis_reliability", "mcmc_convergence", "support_merge", "bi_assessment"],
     state: str,
     values: dict[str, object] | None = None,
 ) -> dict[str, object]:
-    """Update one non-execution status dimension without touching the others."""
+    """Record a component assessment and recompute summary reliability."""
     document = load_run_status()
     section = document.get(section_name)
     if not isinstance(section, dict):
@@ -1103,6 +1104,10 @@ def update_run_status_section(
     section["state"] = state
     if values:
         section.update(values)
+    if section_name != "data_qc":
+        document["analysis_reliability"] = combined_reliability(
+            document, requires_bi=section_name in {"bi_assessment", "support_merge"},
+        )
     write_run_status(document)
     return document
 
@@ -7967,6 +7972,7 @@ def collect_final_archive_source_entries(base_dir: Path | None = None) -> tuple[
             prefer_newest=True,
         ),
     )
+    add_optional("Support interpretation", project_file(base_dir, "09_final_tree", "support_interpretation.txt"))
     add("ML_BI_combined_support.treefile", project_file(base_dir, "09_final_tree", ML_BI_COMBINED_TREE_FILE.name))
     add("ML_BI_support_matching_table.tsv", project_file(base_dir, "09_final_tree", ML_BI_MATCHING_TABLE_FILE.name))
     add("method_summary.txt", project_file(base_dir, "09_final_tree", METHOD_SUMMARY_FILE.name))
@@ -10830,7 +10836,7 @@ def run_mrbayes() -> None:
         else "indeterminate"
     )
     update_run_status_section(
-        "analysis_reliability",
+        "bi_assessment",
         reliability_state,
         {
             "reasons": [
@@ -10963,7 +10969,7 @@ def merge_ml_bi_support_values() -> None:
         print(f"\nML/BI support merge failed: {error}")
         log_event(f"ML/BI support merge failed: {error}")
         update_run_status_section(
-            "analysis_reliability",
+            "support_merge",
             "unreliable",
             {"reasons": [str(error)]},
         )
@@ -11006,10 +11012,18 @@ def merge_ml_bi_support_values() -> None:
         reliability_reasons.append("ML and BI topologies differ; only shared clades are combined.")
     if unmatched_count:
         reliability_reasons.append(f"{unmatched_count} ML branches have BI support marked NA.")
-    update_run_status_section(
-        "analysis_reliability",
+    status = update_run_status_section(
+        "support_merge",
         "warning" if reliability_reasons else "reliable",
         {"reasons": reliability_reasons},
+    )
+    reliability = status["analysis_reliability"]
+    write_text(
+        FINAL_TREE_DIR / "support_interpretation.txt",
+        "Support merge: " + status["support_merge"]["state"] + "\n"
+        + "MCMC convergence: " + status.get("mcmc_convergence", {}).get("state", "not_assessed") + "\n"
+        + "Analysis reliability: " + reliability["state"] + "\n"
+        + "".join(reason + "\n" for reason in reliability["reasons"]),
     )
     update_last_action(
         "Merge ML/BI support values",
@@ -14233,6 +14247,10 @@ def execute_resolved_workflow(
     global ACTIVE_WORKFLOW_DEFAULTS, ACTIVE_WORKFLOW_ARTIFACT_PATHS
     global ACTIVE_RESOLVED_WORKFLOW
     validate_run_workflow(workflow, selected_run.run_dir)
+    if workflow.source.analysis_target is AnalysisTarget.COI_BARCODE:
+        validate_barcode_settings(
+            workflow.resolved_parameters, workflow.resolved_parameters.get("modules"), frozen=True,
+        )
     adapter.write(
         "Loaded immutable workflow.resolved.json; all recorded parameters "
         "will be reused without reinterpretation."

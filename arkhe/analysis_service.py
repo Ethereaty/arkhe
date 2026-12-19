@@ -284,7 +284,7 @@ def create_coi_analysis(
     """Create one COI DatasetSnapshot and explicit barcode-analysis DAG."""
     try:
         settings = prepare_analysis_parameters(
-            "coi_barcode", analysis_goal, parameters,
+            "coi_barcode", analysis_goal, parameters, modules=modules or {},
             presets=presets, resource_preset=resource_preset,
         )
     except ValueError as error:
@@ -311,6 +311,7 @@ def create_coi_analysis(
             "analysis_goal": analysis_goal,
             "coi_required": True,
             "materialized_header_mode": "sequence_id",
+            "materialized_record_order": "taxon_then_sequence_hash",
             **_role_rules(project, repository),
         },
     )

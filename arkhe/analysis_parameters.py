@@ -6,6 +6,7 @@ from dataclasses import dataclass
 import math
 from typing import Any, Mapping
 
+from .asap import ASAP_DISTANCE_MODELS
 from .coi import SUPPORTED_GENETIC_CODES
 from .presets import (
     IQTREE_PRESETS,
@@ -48,6 +49,83 @@ def _integer(value: object, label: str) -> None:
         raise AnalysisParameterError(f"{label} must be an integer")
 
 
+BARCODE_FIELDS = {
+    "p_distance": {"missing_policy"},
+    "k2p": {"missing_policy"},
+    "asap": {"executable", "distance_model"},
+    "coi_tree": {"executable", "model", "seed", "threads", "ufboot"},
+    "bptp": {"executable", "mcmc_generations", "thinning", "seed", "burnin",
+             "starting_method", "reroot_longest_branch", "remove_outgroups",
+             "outgroup_sequence_ids", "source_revision"},
+}
+
+
+def validate_barcode_settings(
+    parameters: Mapping[str, Any], modules: Mapping[str, bool] | None = None,
+    *, frozen: bool = False,
+) -> None:
+    """Reject unsupported policies before freezing, and guard old plans at execution."""
+    if modules is not None:
+        _known_keys(modules, {"p_distance", "k2p", "asap", "coi_ml_tree", "bptp",
+                              "coi_aware_alignment", "marker_qc"}, "COI module")
+        if any(type(flag) is not bool for flag in modules.values()):
+            raise AnalysisParameterError("COI module selections must be boolean")
+    for group, allowed in BARCODE_FIELDS.items():
+        if group not in parameters:
+            continue
+        opts = _mapping(parameters[group], group)
+        key = "coi_ml_tree" if group == "coi_tree" else group
+        if modules is not None:
+            active = modules.get(key, key not in {"coi_ml_tree", "bptp"})
+            if key == "coi_ml_tree" and modules.get("bptp"):
+                active = True
+            if not active:
+                if frozen:
+                    continue  # resolved plans contain defaults for inactive nodes
+                raise AnalysisParameterError(f"{group} settings require the corresponding module")
+        _known_keys(opts, allowed, f"{group} parameters")
+        for name, value in opts.items():
+            label = f"{group}.{name}"
+            if name in {"executable", "source_revision", "model"}:
+                if not isinstance(value, str) or (name == "model" and not value.strip()):
+                    raise AnalysisParameterError(f"Invalid string for {label}")
+            elif name in {"seed", "ufboot", "mcmc_generations", "thinning"}:
+                _integer(value, label)
+                if name == "ufboot":
+                    if value != 0 and value < 1000:
+                        raise AnalysisParameterError("coi_tree.ufboot requires 0 or at least 1000")
+                elif value <= 0 or (name == "seed" and value > 2_147_483_647):
+                    raise AnalysisParameterError(f"Out of range: {label}")
+            elif name in {"reroot_longest_branch", "remove_outgroups"}:
+                if type(value) is not bool:
+                    raise AnalysisParameterError(f"{label} must be boolean")
+            elif name == "threads":
+                if value != "AUTO" and not (
+                    type(value) is int and value > 0 or
+                    isinstance(value, str) and value.isascii() and value.isdigit() and int(value) > 0
+                ):
+                    raise AnalysisParameterError("coi_tree.threads requires AUTO or a positive integer")
+            elif name == "missing_policy" and value != "pairwise_deletion_non_acgt":
+                raise AnalysisParameterError(f"{label} only supports pairwise_deletion_non_acgt")
+            elif name == "distance_model" and (
+                not isinstance(value, str) or value not in ASAP_DISTANCE_MODELS
+            ):
+                raise AnalysisParameterError("Unsupported ASAP distance_model")
+            elif name == "starting_method" and value not in ("H0", "H1", "H2", "H3"):
+                raise AnalysisParameterError("Invalid bPTP starting_method")
+            elif name == "burnin" and (type(value) not in (int, float) or not 0 <= value < 1):
+                raise AnalysisParameterError("bptp.burnin must be in [0, 1)")
+            elif name == "outgroup_sequence_ids":
+                if (not isinstance(value, (list, tuple))
+                        or any(not isinstance(x, str) or not x.strip() or x.strip() != x for x in value)
+                        or len(set(value)) != len(value)):
+                    raise AnalysisParameterError("Invalid bPTP outgroup identifiers")
+        if opts.get("remove_outgroups") and not opts.get("outgroup_sequence_ids"):
+            raise AnalysisParameterError("Removing outgroups requires explicit identifiers")
+        if group == "bptp" and opts.get("thinning", 100) > opts.get("mcmc_generations", 100000):
+            raise AnalysisParameterError("bptp.thinning exceeds the chain length")
+
+
 def prepare_analysis_parameters(
     analysis_type: str,
     analysis_goal: str,
@@ -55,6 +133,7 @@ def prepare_analysis_parameters(
     *,
     presets: Mapping[str, str] | None = None,
     resource_preset: str | None = None,
+    modules: Mapping[str, bool] | None = None,
 ) -> PreparedAnalysisParameters:
     supplied = _mapping(parameters if parameters is not None else {}, "parameters")
     selected = _mapping(presets if presets is not None else {}, "presets")
@@ -147,6 +226,7 @@ def prepare_analysis_parameters(
         label = "EXPLORATORY_SINGLE_LOCUS"
         for name in supplied:
             supplied[name] = _mapping(supplied[name], name)
+        validate_barcode_settings(supplied, modules)
     else:
         raise AnalysisParameterError(f"Unsupported analysis type: {analysis_type}")
 

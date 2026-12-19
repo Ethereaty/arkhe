@@ -690,7 +690,7 @@ def _request_from_options(options: argparse.Namespace) -> NewAnalysisRequest:
     try:
         prepare_analysis_parameters(
             analysis_type, analysis_goal, parameters,
-            presets=presets, resource_preset=options.resource_preset,
+            modules=_modules_for_goal(analysis_goal, modules), presets=presets, resource_preset=options.resource_preset,
         )
     except ValueError as error:
         raise AnalysisCliError(str(error)) from error
@@ -778,7 +778,7 @@ def _create_analysis(request: NewAnalysisRequest, *, guided: bool = False) -> Cr
     try:
         prepare_analysis_parameters(
             request.analysis_type, request.analysis_goal, request.parameters,
-            presets=request.presets, resource_preset=request.resource_preset,
+            modules=request.modules, presets=request.presets, resource_preset=request.resource_preset,
         )
     except ValueError as error:
         raise AnalysisCliError(str(error)) from error

@@ -17,6 +17,8 @@ import subprocess
 from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
+
+from .provider_attempt import new_attempt, reported_seed
 from typing import Iterable
 
 from Bio import Phylo
@@ -86,6 +88,8 @@ class CoiTreeResult:
     stdout_path: str
     stderr_path: str
     message: str
+    requested_threads: str = ""
+    reported_seed: int | None = None
     scientific_scope: str = COI_TREE_SCIENTIFIC_SCOPE
     producer: str = "arkhe.coi_tree.run_coi_ml_tree"
 
@@ -270,8 +274,7 @@ def run_coi_ml_tree(
             "IQ-TREE ultrafast-bootstrap count must be 0 (disabled) or at least 1000"
         )
 
-    destination = Path(output_dir).expanduser().resolve()
-    destination.mkdir(parents=True, exist_ok=True)
+    destination = new_attempt(output_dir)
     manifest_path = destination / COI_TREE_MANIFEST
     stdout_path = destination / "coi_tree.stdout.log"
     stderr_path = destination / "coi_tree.stderr.log"
@@ -316,6 +319,11 @@ def run_coi_ml_tree(
         )
         return result, _write_result(manifest_path, result)
 
+    version = _tool_version(selected)
+    if selected_threads == "AUTO" and any(
+        marker in version.casefold() for marker in ("single-core", "sequential version")
+    ):
+        selected_threads = "1"
     command_values = [
         selected,
         "-s",
@@ -337,7 +345,7 @@ def run_coi_ml_tree(
         )
     )
     command = tuple(command_values)
-    completed = subprocess.run(command, text=True, capture_output=True, check=False)
+    completed = subprocess.run(command, cwd=destination, text=True, capture_output=True, check=False)
     stdout_path.write_text(completed.stdout, encoding="utf-8")
     stderr_path.write_text(completed.stderr, encoding="utf-8")
     state = "FAILED"
@@ -346,6 +354,8 @@ def run_coi_ml_tree(
     tips: tuple[str, ...] = ()
     if completed.returncode == 0:
         try:
+            if tree_path.is_symlink() or _sha256(source) != alignment_hash:
+                raise ValueError("Unexpected tree link or input changed during IQ-TREE execution")
             validation = validate_coi_tree(tree_path, expected)
         except (FileNotFoundError, ValueError) as error:
             message = f"IQ-TREE output failed the COI tree contract: {error}"
@@ -369,7 +379,9 @@ def run_coi_ml_tree(
         expected_sequence_ids=expected,
         command=command,
         executable=selected,
-        executable_version=_tool_version(selected),
+        executable_version=version,
+        requested_threads=str(threads),
+        reported_seed=reported_seed(completed.stdout + "\n" + completed.stderr),
         model=str(model),
         seed=selected_seed,
         threads=selected_threads,

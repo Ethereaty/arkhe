@@ -49,7 +49,7 @@ Missing external tools do not prevent project creation or data import. Use
 analysis. Selected optional COI providers are also checked by their own DAG
 nodes and become `BLOCKED_TOOL_MISSING` without blocking sibling results.
 
-ARKHE 0.7.0 supports macOS and Linux. WSL2 is expected to work
+ARKHE 0.7.1 supports macOS and Linux. WSL2 is expected to work
 when ARKHE and every external tool are installed inside WSL, but WSL2 has not
 yet passed the formal release-validation matrix. Native Windows is not
 currently supported.
@@ -390,3 +390,29 @@ ClipKIT, IQ-TREE, MrBayes, or MPI.
 Citation metadata is provided in [`CITATION.cff`](../CITATION.cff). Cite the exact ARKHE version used and, when the repository is publicly archived, its release DOI.
 
 ARKHE is released under the [MIT License](../LICENSE). The software is a research workflow tool and does not guarantee that an analysis is scientifically valid or suitable for publication without researcher review.
+
+
+## Reliability changes in 0.7.1
+
+The barcode branch accepts only `pairwise_deletion_non_acgt` for p-distance
+and K2P. Unknown keys and inactive module settings fail before project creation.
+For the module `coi_ml_tree`, the parameter object is `coi_tree`. Use
+`model`, `threads` (positive or AUTO), `ufboot` (0 or at least 1000), `seed`
+and `executable`. A selected bPTP node activates its tree prerequisite.
+A partially specified bPTP request now receives the same defaults as an
+empty request. Review the frozen chain length before running.
+
+ASAP, COI tree and bPTP run in new `attempt-*` subdirectories. Follow the
+workflow's artifact IDs to registered paths. A failed retry leaves previous
+files intact. The ASAP adapter expects `<alignment name>.Partition_1.csv`
+and validates every rank against the alignment. Each row must have a sequence
+ID and a positive integer group. A successful exit alone never supplies a
+partition. A provider that only emits SPART needs a separate adapter.
+
+For ML+BI runs inspect `support_interpretation.txt` alongside the merged tree.
+Use the raw diagnostic values for scientific interpretation. The IQ-TREE
+command seed and reported seed are distinct fields in the execution report.
+A missing reported value remains unverified. Old workflows retain their
+original parameters. If a legacy barcode policy was unsupported, use
+`analysis show` to inspect it and create a corrected analysis with a new ID.
+No existing report is retroactively certified by upgrading ARKHE.

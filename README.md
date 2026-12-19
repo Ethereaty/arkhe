@@ -96,7 +96,7 @@ The [fruit fly](examples/arthropoda/README.md) and
 automatic selection of mitochondrial translation tables 5 and 2, respectively,
 and show how ARKHE handles conflicting annotations.
 
-## What to keep in mind for ARKHE 0.7.0
+## What to keep in mind for ARKHE 0.7.1
 
 - The multigene workflow is the main, tested path. ASAP and bPTP integration
   is still experimental.

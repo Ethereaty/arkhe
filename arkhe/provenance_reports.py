@@ -11,6 +11,7 @@ import re
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
+from .provider_attempt import reported_seed
 from .project import ProjectStore, read_json_object, write_json_atomic
 from .project_scope import ProjectScope
 from .workflow_schema import ResolvedWorkflow
@@ -180,7 +181,8 @@ def _actual_execution_parameters(
             "command_threads": _numeric_value(
                 _argv_value(iqtree_argv, "-T", "-nt")
             ),
-            "random_seed": _numeric_value(
+            "reported_seed": actual.get("iqtree_reported_seed"),
+            "command_seed": _numeric_value(
                 _argv_value(iqtree_argv, "--seed", "-seed")
             ),
         },
@@ -408,6 +410,7 @@ def parse_actual_results(run_dir: str | Path) -> dict[str, Any]:
             iqtree_files + iqtree_logs,
         ),
         "iqtree_actual_threads": actual_threads,
+        "iqtree_reported_seed": reported_seed(iqtree_text),
         "mrbayes_partition_models": dict(model_record.get("partition_models", {}))
         if isinstance(model_record.get("partition_models"), dict)
         else {},
@@ -437,6 +440,33 @@ def _write_tsv(
         for row in rows:
             writer.writerow({name: row.get(name, "") for name in fieldnames})
     return path
+
+
+def combined_reliability(document, *, requires_bi=False):
+    """Reduce independent assessments; topology agreement cannot validate sampling."""
+    base = document.get("bi_assessment", document.get("analysis_reliability", {}))
+    merge = document.get("support_merge", {})
+    convergence = document.get("mcmc_convergence", {})
+    states = [s.get("state") for s in (base, merge) if isinstance(s, dict)]
+    mcmc = convergence.get("state") if isinstance(convergence, dict) else None
+    reasons = [str(reason) for s in (base, merge, convergence) if isinstance(s, dict)
+               for reason in s.get("reasons", ())]
+    if "unreliable" in states or mcmc == "not_converged":
+        state = "unreliable"
+        if mcmc == "not_converged":
+            reasons.append("MrBayes sampling did not converge.")
+    elif (requires_bi or merge or mcmc not in (None, "not_assessed")) and mcmc != "converged":
+        state = "indeterminate"
+        reasons.append("MrBayes convergence is unverified.")
+    elif "indeterminate" in states:
+        state = "indeterminate"
+    elif "warning" in states:
+        state = "warning"
+    elif "reliable" in states:
+        state = "reliable"
+    else:
+        state = "not_assessed"
+    return {"state": state, "reasons": list(dict.fromkeys(reasons))}
 
 
 def _result_status(workflow: ResolvedWorkflow, actual: Mapping[str, Any], overall: str) -> tuple[str, bool]:
@@ -544,6 +574,27 @@ def generate_publication_reports(
         commands = []
     actual_execution = _actual_execution_parameters(run, commands, actual)
 
+    seed_info = actual_execution["iqtree"]
+    seed_info["requested_seed"] = workflow.source.custom_parameters.get("random_seed")
+    seed_info["frozen_seed"] = parameters.get("random_seed")
+    # Preserve the legacy command value for readers of the v1 JSON schema.
+    seed_info["random_seed"] = seed_info["command_seed"]
+    cmd_seed, log_seed = seed_info["command_seed"], seed_info["reported_seed"]
+    seed_info["seed_check"] = (
+        "unverified" if cmd_seed is None or log_seed is None else
+        "match" if cmd_seed == log_seed == seed_info["frozen_seed"] else "mismatch"
+    )
+    reliability = combined_reliability(
+        {**run_status, "mcmc_convergence": {
+            **(run_status.get("mcmc_convergence") or {}), "state": actual["mcmc_state"]
+        }}, requires_bi="mrbayes" in workflow.steps,
+    )
+    analysis_reliability_state = reliability["state"].upper()
+    if (analysis_reliability_state in {"UNRELIABLE", "INDETERMINATE", "WARNING"}
+            or seed_info["seed_check"] == "mismatch"):
+        formal_recommended = False
+        if result_status == "FORMAL_COMPLETE":
+            result_status = "REVIEW_REQUIRED"
     parameter_rows: list[dict[str, object]] = []
     for section_name, values in (
         ("MAFFT", parameters.get("mafft", {})),
@@ -568,7 +619,7 @@ def generate_publication_reports(
         if not isinstance(values, dict):
             continue
         for key, value in values.items():
-            if key == "commands":
+            if key == "commands" or (section_name == "iqtree" and key == "random_seed"):
                 continue
             parameter_rows.append(
                 {
@@ -700,7 +751,7 @@ def generate_publication_reports(
                 f"Run label/status: {workflow.source.result_label} / {result_status}.",
                 f"MAFFT requested setting: {dict(parameters.get('mafft', {})).get('preset_id', '')}; actual strategy: {actual['mafft_actual_strategy']}.",
                 f"ClipKIT settings: {json.dumps(parameters.get('clipkit', {}), ensure_ascii=False)}.",
-                f"IQ-TREE used ModelFinder request {iqtree.get('model', '')}; final model: {actual['iqtree_final_model']}; partition scheme: {actual['iqtree_partition_scheme']}; SH-aLRT={iqtree.get('sh_alrt')}; UFBoot={iqtree.get('ufboot')}; BNNI={iqtree.get('bnni')}; resource choice={resource.get('label')}; maximum threads={resource.get('max_threads')}; system logical cores={resource.get('system_logical_cores')}; actual threads={actual['iqtree_actual_threads'] if actual['iqtree_actual_threads'] is not None else 'not explicitly reported by IQ-TREE'}; seed={parameters.get('random_seed')}.",
+                f"IQ-TREE used ModelFinder request {iqtree.get('model', '')}; final model: {actual['iqtree_final_model']}; partition scheme: {actual['iqtree_partition_scheme']}; SH-aLRT={iqtree.get('sh_alrt')}; UFBoot={iqtree.get('ufboot')}; BNNI={iqtree.get('bnni')}; resource choice={resource.get('label')}; maximum threads={resource.get('max_threads')}; system logical cores={resource.get('system_logical_cores')}; actual threads={actual['iqtree_actual_threads'] if actual['iqtree_actual_threads'] is not None else 'not explicitly reported by IQ-TREE'}; command seed={cmd_seed}, reported seed={log_seed}.",
                 f"MrBayes parameters: ngen={mrbayes.get('ngen')}, nruns={mrbayes.get('nruns')}, nchains={mrbayes.get('nchains')}, samplefreq={mrbayes.get('samplefreq')}, diagnfreq={mrbayes.get('diagnfreq')}, burninfrac={mrbayes.get('burninfrac')}. Build={mrbayes_resource.get('build')}; effective processes={mrbayes_resource.get('effective_processes')}; MPI runtime={mrbayes_resource.get('mpi_family')} {mrbayes_resource.get('mpi_version')}; MPI verified={mrbayes_resource.get('mpi_verified')}. Per-partition models are listed in model_summary.tsv.",
                 f"MCMC diagnostics: ASDSF={actual['asdsf']}, average PSRF={actual['average_psrf']}, maximum PSRF={actual['maximum_psrf']}, minimum ESS={actual['minimum_ess']}; state={actual['mcmc_state']}.",
             )
@@ -717,7 +768,7 @@ def generate_publication_reports(
                 f"运行标签/状态：{workflow.source.result_label} / {result_status}。",
                 f"MAFFT 请求设置：{dict(parameters.get('mafft', {})).get('preset_id', '')}；实际策略：{actual['mafft_actual_strategy'] if actual['mafft_actual_strategy'] != NOT_REPORTED_EN else NOT_REPORTED_ZH}。",
                 f"ClipKIT 设置：{json.dumps(parameters.get('clipkit', {}), ensure_ascii=False)}。",
-                f"IQ-TREE 最终模型：{actual['iqtree_final_model']}；最终分区：{actual['iqtree_partition_scheme']}；SH-aLRT={iqtree.get('sh_alrt')}；UFBoot={iqtree.get('ufboot')}；BNNI={iqtree.get('bnni')}；资源档位={resource.get('label')}；最大线程={resource.get('max_threads')}；系统报告逻辑核心={resource.get('system_logical_cores')}；实际线程={actual['iqtree_actual_threads'] if actual['iqtree_actual_threads'] is not None else 'IQ-TREE 未明确报告'}；seed={parameters.get('random_seed')}。",
+                f"IQ-TREE 最终模型：{actual['iqtree_final_model']}；最终分区：{actual['iqtree_partition_scheme']}；SH-aLRT={iqtree.get('sh_alrt')}；UFBoot={iqtree.get('ufboot')}；BNNI={iqtree.get('bnni')}；资源档位={resource.get('label')}；最大线程={resource.get('max_threads')}；系统报告逻辑核心={resource.get('system_logical_cores')}；实际线程={actual['iqtree_actual_threads'] if actual['iqtree_actual_threads'] is not None else 'IQ-TREE 未明确报告'}；命令种子={cmd_seed}，程序报告种子={log_seed}。",
                 f"MrBayes：ngen={mrbayes.get('ngen')}，nruns={mrbayes.get('nruns')}，nchains={mrbayes.get('nchains')}，samplefreq={mrbayes.get('samplefreq')}，diagnfreq={mrbayes.get('diagnfreq')}，burninfrac={mrbayes.get('burninfrac')}；构建={mrbayes_resource.get('build')}；实际进程={mrbayes_resource.get('effective_processes')}；MPI={mrbayes_resource.get('mpi_family')} {mrbayes_resource.get('mpi_version')}；MPI 已验证={mrbayes_resource.get('mpi_verified')}。各分区模型见 model_summary.tsv。",
                 f"MCMC 诊断：ASDSF={actual['asdsf']}，average PSRF={actual['average_psrf']}，maximum PSRF={actual['maximum_psrf']}，minimum ESS={actual['minimum_ess']}；状态={actual['mcmc_state']}。",
             )
@@ -731,6 +782,9 @@ def generate_publication_reports(
         f"- Result status: {result_status}",
         f"- Recommended as formal result: {'yes' if formal_recommended else 'no'}",
         f"- MCMC convergence: {actual['mcmc_state']}",
+        f"- Analysis reliability: {analysis_reliability_state}",
+        *(f"- {reason}" for reason in reliability["reasons"]),
+        f"- IQ-TREE seed check: {seed_info['seed_check']}",
         "- AUTO values not reported by software are explicitly marked; ARKHE does not guess them.",
         "- All method text requires final researcher verification.",
     ]
@@ -744,12 +798,6 @@ def generate_publication_reports(
     scientific_qc_state = str(
         data_qc.get("state") or "not_assessed"
     ).upper()
-    reliability = run_status.get("analysis_reliability", {})
-    if not isinstance(reliability, dict):
-        reliability = {}
-    analysis_reliability_state = str(
-        reliability.get("state") or "not_assessed"
-    ).upper()
     write_json_atomic(
         report_paths["status"],
         {
@@ -757,6 +805,9 @@ def generate_publication_reports(
             "technical_execution": technical_state,
             "scientific_qc": scientific_qc_state,
             "analysis_reliability": analysis_reliability_state,
+            "reliability_reasons": reliability["reasons"],
+            "support_merge": run_status.get("support_merge", {}),
+            "seed_check": seed_info["seed_check"],
             "result_label": workflow.source.result_label,
             "result_status": result_status,
             "formal_recommended": formal_recommended,
@@ -961,6 +1012,9 @@ def generate_publication_reports(
             "technical_execution": technical_state,
             "scientific_qc": scientific_qc_state,
             "analysis_reliability": analysis_reliability_state,
+            "reliability_reasons": reliability["reasons"],
+            "support_merge": run_status.get("support_merge", {}),
+            "seed_check": seed_info["seed_check"],
             "result_status": result_status,
             "mcmc_convergence": actual["mcmc_state"],
             "species_delimitation": "NOT_RUN",
@@ -1045,6 +1099,8 @@ def generate_publication_reports(
         f"- Scientific QC: **{scientific_qc_state}**",
         f"- Result status: **{result_status}**",
         f"- MCMC convergence: **{actual['mcmc_state']}**",
+        f"- Analysis reliability: **{analysis_reliability_state}**",
+        *(f"- {reason}" for reason in reliability["reasons"]),
         "- Species delimitation: **NOT_RUN**",
         "",
         "## Requested, resolved, and actual parameters",

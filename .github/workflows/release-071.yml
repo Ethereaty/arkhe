@@ -1,0 +1,41 @@
+name: Publish ARKHE 0.7.1
+"on":
+  push:
+    tags: ['v0.7.1']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'Ethereaty/arkhe' && github.ref == 'refs/tags/v0.7.1' && github.event.created
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build and verify release files
+        run: |
+          sha256sum -c SHA256SUMS
+          python -m pip install build
+          python -m build
+          python scripts/generate_checksums.py dist
+          (cd dist && sha256sum -c SHA256SUMS)
+          mkdir -p "$RUNNER_TEMP/package"
+          tar xzf dist/arkhe_phylo-0.7.1.tar.gz -C "$RUNNER_TEMP/package" --strip-components=1
+          (cd "$RUNNER_TEMP/package" && sha256sum -c SHA256SUMS)
+          python -m pip install dist/arkhe_phylo-0.7.1-py3-none-any.whl
+          python -m pip check
+          (cd "$RUNNER_TEMP" && test "$(arkhe --version)" = 'ARKHE 0.7.1')
+          sed -n '/^## 0\.7\.1 (2026-12-19)$/,/^## 0\.7\.0 /p' CHANGELOG.md | sed '1d;$d' > "$RUNNER_TEMP/notes.md"
+          grep -q 'MCMC' "$RUNNER_TEMP/notes.md"
+      - name: Publish verified tag and assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.7.1 --repo Ethereaty/arkhe --verify-tag --latest \
+            --title 'ARKHE 0.7.1' --notes-file "$RUNNER_TEMP/notes.md" \
+            dist/arkhe_phylo-0.7.1-py3-none-any.whl dist/arkhe_phylo-0.7.1.tar.gz dist/SHA256SUMS

@@ -1106,10 +1106,14 @@ class SequenceRepository:
                 "materialized_header_mode must be sequence_id, specimen_id, or taxon_id"
             )
         record_order = snapshot.selection_rules.get("materialized_record_order", "sequence_id")
-        if not isinstance(record_order, str) or record_order not in {"sequence_id", "header_then_sequence_id"}:
+        if not isinstance(record_order, str) or record_order not in {
+            "sequence_id", "header_then_sequence_id", "taxon_then_sequence_hash"
+        }:
             raise RepositorySelectionError(
                 f"Unsupported materialized_record_order: {record_order!r}"
             )
+        if record_order == "taxon_then_sequence_hash" and header_mode != "sequence_id":
+            raise RepositorySelectionError("COI ordering requires sequence ID headers")
         if record_order == "header_then_sequence_id" and header_mode != "taxon_id":
             raise RepositorySelectionError(
                 "header_then_sequence_id ordering requires taxon_id materialized headers"
@@ -1124,17 +1128,17 @@ class SequenceRepository:
             if filename.casefold() in used_names:
                 raise RepositoryError(f"Marker names collide as filenames: {marker}")
             used_names.add(filename.casefold())
-            # Old snapshots retain their original sequence-ID ordering. New
-            # multilocus snapshots explicitly opt into stable taxon headers so
-            # freshly generated observation UUIDs cannot perturb tool inputs.
-            records = sorted(
-                grouped[marker],
-                key=(
-                    (lambda item: (str(item.taxon_id or "").strip(), item.sequence_id))
-                    if record_order == "header_then_sequence_id"
-                    else (lambda item: item.sequence_id)
-                ),
-            )
+            # Retain exact historical ordering unless the snapshot explicitly opts in.
+            # COI keeps individual IDs as headers, even for identical sequences.
+            def order_key(item: SequenceRecord) -> tuple[str, ...]:
+                taxon = str(item.taxon_id or "").strip()
+                if record_order == "taxon_then_sequence_hash":
+                    return taxon, item.sequence_hash, item.sequence_id
+                if record_order == "header_then_sequence_id":
+                    return taxon, item.sequence_id
+                return (item.sequence_id,)
+
+            records = sorted(grouped[marker], key=order_key)
             lines: list[str] = []
             header_map: dict[str, str] = {}
             for record in records:

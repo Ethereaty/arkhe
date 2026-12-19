@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 from arkhe.analysis import DatasetSnapshot, SpecimenRecord
-from arkhe.analysis_service import create_multilocus_analysis
+from arkhe.analysis_service import create_coi_analysis, create_multilocus_analysis
 from arkhe.project import ProjectGeneConfig, ProjectStore
 from arkhe.repository import RepositorySelectionError, SequenceRepository
 
@@ -69,6 +69,20 @@ class MaterializationOrderTests(unittest.TestCase):
         self.assertTrue(snapshot_ids[0].isdisjoint(snapshot_ids[1]))
         self.assertEqual(observed[0], observed[1])
         self.assertEqual(b">Taxon_a\nACGTTCGT\n>Taxon_z\nACGTACGT\n", observed[0]["16S"])
+
+    def test_coi_order_independent_of_project_ids_but_retains_identity(self):
+        for name, reverse in (("first", True), ("second", False)):
+            store, repo = self.project(name, reverse_ids=reverse)
+            for taxon, seq in (("Taxon_z", "ATGAAAATG"), ("Taxon_a", "ATGAAGATG")):
+                suffix = "a" if (taxon == "Taxon_z") == reverse else "z"
+                repo.add_sequence(marker="COI", sequence=seq, specimen_id=taxon,
+                                  taxon_id=taxon, sequence_id=f"{name}_{suffix}")
+            created = create_coi_analysis(store, analysis_id="coi",
+                                          parameters={"coi": {"genetic_code": 9}})
+            rows = (created.project_run.run_dir / "inputs/COI.fasta").read_text().splitlines()
+            self.assertEqual(rows[1::2], ["ATGAAGATG", "ATGAAAATG"])
+            self.assertEqual({row[1:] for row in rows[::2]},
+                             set(created.dataset_snapshot.included_sequence_ids))
 
     def test_snapshot_without_policy_keeps_original_sequence_id_order_on_reopen(self):
         store, repository = self.project("historical", reverse_ids=True)

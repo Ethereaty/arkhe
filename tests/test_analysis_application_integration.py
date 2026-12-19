@@ -255,12 +255,9 @@ class AnalysisApplicationIntegrationTests(unittest.TestCase):
         )
         self.assertEqual("COMPLETED", status["steps"]["bptp"]["state"])
         partition = json.loads(
-            (
-                created.project_run.run_dir
-                / "coi_exploration"
-                / "bptp"
-                / "species_partition.json"
-            ).read_text()
+            next((created.project_run.run_dir / "coi_exploration" / "bptp").glob(
+                "attempt-*/species_partition.json"
+            )).read_text()
         )
         self.assertFalse(partition["taxonomic_conclusion"])
         self.assertEqual("NOT_ASSESSED", partition["convergence_status"])

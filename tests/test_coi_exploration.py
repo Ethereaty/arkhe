@@ -151,7 +151,7 @@ class AsapAdapterTests(unittest.TestCase):
             executable.write_text(
                 "#!/bin/sh\n"
                 "if [ \"$1\" = \"--version\" ] || [ \"$1\" = \"-h\" ]; then echo 'ASAP test'; exit 0; fi\n"
-                "touch \"$6.Partition_1.csv\"\n",
+                "printf 'a , 1\\nb , 2\\n' > \"$5/coi.fasta.Partition_1.csv\"\n",
                 encoding="utf-8",
             )
             executable.chmod(0o755)
@@ -207,7 +207,7 @@ class CoiWorkflowProfileTests(unittest.TestCase):
             executable.write_text(
                 "#!/bin/sh\n"
                 "if [ \"$1\" = \"--version\" ] || [ \"$1\" = \"-h\" ]; then echo 'ASAP test'; exit 0; fi\n"
-                "touch \"$5/COI.Partition_1.csv\"\n",
+                "printf 'a , 1\\nb , 2\\n' > \"$5/$(basename \"$6\").Partition_1.csv\"\n",
                 encoding="utf-8",
             )
             executable.chmod(0o755)

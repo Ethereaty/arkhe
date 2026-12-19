@@ -509,6 +509,9 @@ def run_asap_step(
         executable=str(settings.get("executable") or ""),
         distance_model=str(settings.get("distance_model") or "K2P"),
     )
+    if alignment_artifact_id:
+        _current_artifact(registry, alignment_artifact_id, run, alignment,
+                          ("aligned_fasta", "codon_alignment"))
     artifact_ids: list[str] = []
     status = (
         ArtifactStatus.VALID
@@ -628,11 +631,14 @@ def run_coi_tree_step(
         if result.state == "COMPLETED"
         else ArtifactStatus.FAILED
     )
+    _current_artifact(registry, alignment_artifact_id, run, alignment,
+                      ("aligned_fasta", "codon_alignment"))
     manifest_parameters = {
         "analysis_id": analysis_id,
         "dataset_id": dataset_id,
         "model": result.model,
         "seed": result.seed,
+        "reported_seed": result.reported_seed,
         "threads": result.threads,
         "ufboot": result.ufboot,
         "command": list(result.command),
@@ -799,6 +805,8 @@ def run_bptp_step(
         if result.state == "COMPLETED"
         else ArtifactStatus.FAILED
     )
+    _current_artifact(registry, tree_artifact_id, run, tree, ("coi_ml_tree",))
+    _current_artifact(registry, tree_manifest_artifact_id, run, tree_manifest, ("coi_tree_manifest",))
     source_ids = (tree_source.artifact_id, manifest_source.artifact_id)
     result_parameters = {
         "analysis_id": analysis_id,
@@ -1041,15 +1049,37 @@ def _node_states(
                     }
                 )
                 break
-        manifest = _json_object(manifests[node]) if node in manifests else None
+        manifest = None
+        if node in manifests:
+            legacy = manifests[node]
+            # Bind to the executor's selected attempt, never a previous successful sibling.
+            ids = raw.get("artifact_ids", ()) if isinstance(raw, dict) else ()
+            candidates = [a for a in registry.artifacts if a.producer_step in aliases
+                          and (not ids or a.artifact_id in ids)
+                          and registry.resolve_path(a).name == legacy.name]
+            if candidates and (not state or state == "COMPLETED" or ids):
+                item = max(candidates, key=lambda a: (a.created_at, a.artifact_id))
+                path = registry.resolve_path(item)
+                if path.is_file() and sha256_file(path) == item.output_hash:
+                    manifest = _json_object(path)
+            elif not state and not any(legacy.parent.glob("attempt-*")):
+                manifest = _json_object(legacy)
         if manifest is not None and manifest.get("state"):
-            state = _report_state(str(manifest.get("state")))
+            if not state or state == "COMPLETED":
+                state = _report_state(str(manifest.get("state")))
             detail.update(
                 {
                     "manifest_state": str(manifest.get("state")),
                     "message": str(manifest.get("message") or detail.get("message", "")),
                 }
             )
+            if node == "coi_ml_tree":
+                detail["command_seed"] = manifest.get("seed")
+                detail["reported_seed"] = manifest.get("reported_seed")
+                detail["seed_check"] = (
+                    "unverified" if detail["reported_seed"] is None else
+                    "match" if detail["command_seed"] == detail["reported_seed"] else "mismatch"
+                )
             if manifest.get("convergence_status"):
                 detail["convergence_status"] = str(
                     manifest["convergence_status"]

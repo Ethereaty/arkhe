@@ -2,6 +2,24 @@
 
 All notable changes to ARKHE are documented here.
 
+## 0.7.1 (2026-12-19)
+
+- Keep topology matching separate from MCMC diagnostics. Never promote an
+  unconverged analysis after merging support labels. Preserve the reasons
+  next to the tree and in status and reproducibility reports.
+- Reject unsupported COI settings, misspellings and inactive options. Freeze
+  defaults for partially specified modules. For new bPTP plans the default
+  chain length is consistently 100,000, including partial overrides.
+- Isolate ASAP, COI ML and bPTP outputs per attempt and check their origin,
+  contents and sequence set before accepting a result. The new paths include
+  an attempt directory. Read the registry instead of hardcoding a filename.
+- Stabilize new COI input order across projects using taxon and sequence
+  digest before the local ID. Historical snapshots keep their original order.
+- Use one thread for AUTO on recognized sequential COI IQ-TREE builds.
+- Constrain new IQ-TREE seeds to 1..2147483647. Record command and reported
+  values separately. Retain frozen seeds on existing runs.
+- Include the two missing repository metadata files in source distributions.
+
 ## 0.7.0 (2026-12-19)
 
 Changes since the first public development build (0.7.0.dev1)
