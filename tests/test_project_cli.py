@@ -50,7 +50,7 @@ class ProjectMenuErrorBoundaryTests(unittest.TestCase):
             store = ProjectStore(Path(temporary_directory) / "project")
             store.create("Recovery")
             output: list[str] = []
-            adapter = ConsoleAdapter(input_fn=lambda _prompt: "0", output_fn=output.append)
+            adapter = ConsoleAdapter(input_fn=lambda _prompt: "0", output_fn=output.append, language="zh-CN")
 
             with patch.object(
                 arkhe_application,

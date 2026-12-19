@@ -119,7 +119,7 @@ class RunStatusTests(unittest.TestCase):
         self.assertEqual("indeterminate", self.treeweaver.assess_mcmc_convergence(missing_ess).state)
 
     def test_iqtree_quick_preset_uses_legal_ufboot_minimum(self) -> None:
-        with patch("builtins.input", side_effect=["1", ""]):
+        with patch.dict("os.environ", ARKHE_LANGUAGE="zh-CN"), patch("builtins.input", side_effect=["1", ""]):
             name, args, bootstrap_type, count, use_bnni = (
                 self.treeweaver.ask_iqtree_preset_settings()
             )

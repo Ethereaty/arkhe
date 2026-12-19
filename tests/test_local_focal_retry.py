@@ -13,12 +13,13 @@ from arkhe.cli_adapter import ConsoleAdapter
 from arkhe.project import ProjectStore
 
 
-class StubFocalAdapter:
+class StubFocalAdapter(ConsoleAdapter):
     def __init__(
         self,
         selections: list[dict[str, str] | None],
         retry_answers: list[bool] | None = None,
     ) -> None:
+        super().__init__(language="zh-CN")
         self.selections = iter(selections)
         self.retry_answers = iter(retry_answers or [])
         self.messages: list[str] = []

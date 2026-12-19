@@ -131,7 +131,7 @@ from arkhe.mrbayes_continue import (
 )
 from arkhe.mrbayes_diagnostics import parse_mrbayes_diagnostics
 from arkhe.mpi_tools import MpiToolError, resolve_mrbayes_execution
-from arkhe.i18n import ENGLISH, SIMPLIFIED_CHINESE, current_language, translate
+from arkhe.i18n import ENGLISH, SIMPLIFIED_CHINESE, current_language, display_settings, translate
 from arkhe.coi import (
     GENETIC_CODE_OVERRIDES,
     STANDARD_GENETIC_CODE,
@@ -643,6 +643,7 @@ class CodingSequencePreparation:
     coding_sequence: str
     codons: tuple[str, ...]
     translation: str
+    terminal_stop_removed: str = ""
 
 
 @dataclass(frozen=True)
@@ -1759,33 +1760,33 @@ def format_config_path_status(path_text: str, expect_dir: bool = False, base_dir
     try:
         path = resolve_context_path(path_text, base_dir)
     except ValueError:
-        return "当前平台不可用"
+        return translate("Unavailable on this platform")
     if expect_dir:
-        return "存在" if path.is_dir() else "未找到"
-    return "存在" if path.exists() else "未找到"
+        return translate("Present") if path.is_dir() else translate("Missing")
+    return translate("Present") if path.exists() else translate("Missing")
 
 
 def format_command_status(command_text: str) -> str:
     """Format external command availability for the configuration screen."""
-    return "可用" if command_is_available(command_text) else "未检测到"
+    return translate("Available") if command_is_available(command_text) else translate("Not detected")
 
 
 def print_phylo_config(config: dict[str, str], base_dir: Path | None = None) -> None:
     """Show the current saved path/tool configuration before the main menu."""
     base_dir = active_base_dir(base_dir)
-    print("\n当前路径与外部软件配置")
-    print(f"1. raw FASTA 文件夹: {config['raw_fasta_dir']} [{format_config_path_status(config['raw_fasta_dir'], True)}]")
-    print(f"2. 输出文件夹/项目根目录: {config['output_dir']} [{format_config_path_status(config['output_dir'], True)}]")
-    print(f"3. MAFFT 路径或命令: {config['mafft_command']} [{format_command_status(config['mafft_command'])}]")
-    print(f"4. trim 工具路径或命令: {config['trim_command']} [{format_command_status(config['trim_command'])}]")
-    print(f"5. IQ-TREE 路径或命令: {config['iqtree_command']} [{format_command_status(config['iqtree_command'])}]")
-    print(f"6. MrBayes 路径或命令: {config['mrbayes_command']} [{format_command_status(config['mrbayes_command'])}]")
-    print("其他项目配置:")
+    print(translate("\nCurrent paths and external tools"))
+    print(translate("1. Raw FASTA directory: {} [{}]").format(config['raw_fasta_dir'], format_config_path_status(config['raw_fasta_dir'], True)))
+    print(translate("2. Output directory/project root: {} [{}]").format(config['output_dir'], format_config_path_status(config['output_dir'], True)))
+    print(translate("3. MAFFT path or command: {} [{}]").format(config['mafft_command'], format_command_status(config['mafft_command'])))
+    print(translate("4. Trimming tool path or command: {} [{}]").format(config['trim_command'], format_command_status(config['trim_command'])))
+    print(translate("5. IQ-TREE path or command: {} [{}]").format(config['iqtree_command'], format_command_status(config['iqtree_command'])))
+    print(translate("6. MrBayes path or command: {} [{}]").format(config['mrbayes_command'], format_command_status(config['mrbayes_command'])))
+    print(translate("Other project settings:"))
     print(f"- project_state.json: {Path(base_dir) / PROJECT_STATE_FILE.name}")
-    print(f"- logs 文件夹: {Path(base_dir) / 'logs'}")
-    print(f"- 拼接输出: {Path(base_dir) / '06_concat'}")
-    print(f"- IQ-TREE 输出: {Path(base_dir) / '07_iqtree'}")
-    print(f"- MrBayes 输出: {Path(base_dir) / '08_mrbayes'}")
+    print(translate("- Logs directory: {}").format(Path(base_dir) / 'logs'))
+    print(translate("- Concatenation output: {}").format(Path(base_dir) / '06_concat'))
+    print(translate("- IQ-TREE output: {}").format(Path(base_dir) / '07_iqtree'))
+    print(translate("- MrBayes output: {}").format(Path(base_dir) / '08_mrbayes'))
 
 
 def prompt_config_directory(
@@ -1800,16 +1801,16 @@ def prompt_config_directory(
         raw_answer = input(f"{label} [{current_value}]: ").strip()
         candidate_text = strip_surrounding_quotes(raw_answer) or current_value
         if not candidate_text:
-            print("路径不能为空，请重新输入。")
+            print(translate("Enter a nonempty path."))
             continue
         candidate_path = resolve_input_path(candidate_text, base_dir)
         if candidate_path.is_dir():
             return str(candidate_path)
         if candidate_path.exists() and not candidate_path.is_dir():
-            print(f"这个路径存在，但不是文件夹: {candidate_path}")
+            print(translate("This path is not a directory: {}").format(candidate_path))
             continue
-        print(f"文件夹不存在: {candidate_path}")
-        if allow_create and ask_yes_no("是否创建这个输出文件夹?", default=True):
+        print(translate("Directory missing: {}").format(candidate_path))
+        if allow_create and ask_yes_no(translate("Create this output directory?"), default=True):
             try:
                 user_configuration.validate_user_write_root(
                     candidate_path,
@@ -1819,9 +1820,9 @@ def prompt_config_directory(
                 print(error)
                 continue
             candidate_path.mkdir(parents=True, exist_ok=True)
-            print(f"已创建: {candidate_path}")
+            print(translate("Created: {}").format(candidate_path))
             return str(candidate_path)
-        print("请重新输入，或直接按 Enter 使用当前值。")
+        print(translate("Try again or press Enter to keep the current value."))
 
 
 def prompt_config_command(label: str, current_value: str) -> str:
@@ -1830,13 +1831,13 @@ def prompt_config_command(label: str, current_value: str) -> str:
         raw_answer = input(f"{label} [{current_value}]: ").strip()
         candidate = strip_surrounding_quotes(raw_answer) or current_value
         if not candidate:
-            print("命令不能为空，请重新输入。")
+            print(translate("Enter a nonempty command."))
             continue
         if command_is_available(candidate):
             return candidate
-        print(f"未检测到这个命令或路径: {candidate}")
-        print("如果你还没有安装该软件，可以先保留这个命令；真正运行该步骤时脚本会再次给出清楚提示。")
-        if ask_yes_no("是否仍然保存这个命令?", default=True):
+        print(translate("Command or path not found: {}").format(candidate))
+        print(translate("You can keep the command and install the tool later. ARKHE checks it again before use."))
+        if ask_yes_no(translate("Save this command anyway?"), default=True):
             return candidate
 
 
@@ -1844,24 +1845,24 @@ def update_single_phylo_config_value(config: dict[str, str], base_dir: Path | No
     """Let the user update one saved path/tool setting."""
     base_dir = active_base_dir(base_dir)
     editable = {
-        "1": ("raw_fasta_dir", "raw FASTA 文件夹", "dir"),
-        "2": ("output_dir", "输出文件夹/项目根目录", "output_dir"),
-        "3": ("mafft_command", "MAFFT 路径或命令", "command"),
-        "4": ("trim_command", "trim 工具路径或命令", "command"),
-        "5": ("iqtree_command", "IQ-TREE 路径或命令", "command"),
-        "6": ("mrbayes_command", "MrBayes 路径或命令", "command"),
+        "1": ("raw_fasta_dir", translate("Raw FASTA directory"), "dir"),
+        "2": ("output_dir", translate("Output directory/project root"), "output_dir"),
+        "3": ("mafft_command", translate("MAFFT path or command"), "command"),
+        "4": ("trim_command", translate("Trimming tool path or command"), "command"),
+        "5": ("iqtree_command", translate("IQ-TREE path or command"), "command"),
+        "6": ("mrbayes_command", translate("MrBayes path or command"), "command"),
     }
-    print("\n选择要修改的路径/命令")
+    print(translate("\nChoose a path or command to edit"))
     for number, (_key, label, _kind) in editable.items():
         print(f"{number}. {label}")
-    print("B. 返回确认界面")
+    print(translate("B. Back to confirmation"))
     while True:
-        answer = input("请输入编号: ").strip().lower()
+        answer = input(translate("Enter number: ")).strip().lower()
         if answer in {"b", "back", ""}:
             return config
         item = editable.get(answer)
         if item is None:
-            print("请输入 1-6，或 B 返回。")
+            print(translate("Enter 1-6 or B to return."))
             continue
         key, label, kind = item
         if kind == "command":
@@ -1869,22 +1870,22 @@ def update_single_phylo_config_value(config: dict[str, str], base_dir: Path | No
         else:
             config[key] = prompt_config_directory(label, config[key], base_dir, allow_create=(kind == "output_dir"))
         write_phylo_config(config, base_dir)
-        print("已保存配置。")
+        print(translate("Configuration saved."))
         return config
 
 
 def refill_all_phylo_config_values(config: dict[str, str], base_dir: Path | None = None) -> dict[str, str]:
     """Ask for all saved paths/tool commands again."""
     base_dir = active_base_dir(base_dir)
-    print("\n重新填写全部路径/命令。直接按 Enter 可保留当前值。")
-    config["raw_fasta_dir"] = prompt_config_directory("raw FASTA 文件夹", config["raw_fasta_dir"], base_dir)
-    config["output_dir"] = prompt_config_directory("输出文件夹/项目根目录", config["output_dir"], base_dir, allow_create=True)
-    config["mafft_command"] = prompt_config_command("MAFFT 路径或命令", config["mafft_command"])
-    config["trim_command"] = prompt_config_command("trim 工具路径或命令", config["trim_command"])
-    config["iqtree_command"] = prompt_config_command("IQ-TREE 路径或命令", config["iqtree_command"])
-    config["mrbayes_command"] = prompt_config_command("MrBayes 路径或命令", config["mrbayes_command"])
+    print(translate("\nReconfigure all paths and commands. Press Enter to keep each current value."))
+    config["raw_fasta_dir"] = prompt_config_directory(translate("Raw FASTA directory"), config["raw_fasta_dir"], base_dir)
+    config["output_dir"] = prompt_config_directory(translate("Output directory/project root"), config["output_dir"], base_dir, allow_create=True)
+    config["mafft_command"] = prompt_config_command(translate("MAFFT path or command"), config["mafft_command"])
+    config["trim_command"] = prompt_config_command(translate("Trimming tool path or command"), config["trim_command"])
+    config["iqtree_command"] = prompt_config_command(translate("IQ-TREE path or command"), config["iqtree_command"])
+    config["mrbayes_command"] = prompt_config_command(translate("MrBayes path or command"), config["mrbayes_command"])
     write_phylo_config(config, base_dir)
-    print("全部配置已保存。")
+    print(translate("All settings saved."))
     return config
 
 
@@ -1892,18 +1893,18 @@ def update_phylo_config_dialog(config: dict[str, str], base_dir: Path | None = N
     """Enter the path update dialog instead of quitting on a no answer."""
     base_dir = active_base_dir(base_dir)
     while True:
-        print("\n更新文件路径/外部命令")
-        print("1. 修改单个路径或命令")
-        print("2. 重新填写全部路径和命令")
-        print("B. 返回配置确认")
-        answer = input("请选择 [1/2/B]: ").strip().lower()
+        print(translate("\nUpdate paths and commands"))
+        print(translate("1. Edit one path or command"))
+        print(translate("2. Reconfigure all paths and commands"))
+        print(translate("B. Back to configuration review"))
+        answer = input(translate("Select [1/2/B]: ")).strip().lower()
         if answer in {"1", "single"}:
             return update_single_phylo_config_value(config, base_dir)
         if answer in {"2", "all"}:
             return refill_all_phylo_config_values(config, base_dir)
         if answer in {"", "b", "back"}:
             return config
-        print("请输入 1、2 或 B。")
+        print(translate("Enter 1, 2 or B."))
 
 
 def confirm_or_update_phylo_config(base_dir: Path | None = None) -> dict[str, str]:
@@ -1913,11 +1914,11 @@ def confirm_or_update_phylo_config(base_dir: Path | None = None) -> dict[str, st
     write_phylo_config(config, base_dir)
     while True:
         print_phylo_config(config, base_dir)
-        print("\n是否确认以上配置并继续?")
-        print("y = 确认并继续")
-        print("n = 修改路径")
-        print("q = 退出程序")
-        answer = input("请选择 [y/n/q]: ").strip().lower()
+        print(translate("\nConfirm these settings and continue?"))
+        print(translate("y = confirm and continue"))
+        print(translate("n = edit paths"))
+        print(translate("q = quit"))
+        answer = input(translate("Select [y/n/q]: ")).strip().lower()
         if answer in {"", "y", "yes"}:
             return config
         if answer in {"n", "no"}:
@@ -1925,9 +1926,9 @@ def confirm_or_update_phylo_config(base_dir: Path | None = None) -> dict[str, st
             write_phylo_config(config, base_dir)
             continue
         if answer in {"q", "quit", "exit"}:
-            print("已退出 ARKHE。")
+            print(translate("Exited ARKHE."))
             raise SystemExit(0)
-        print("请输入 y、n 或 q。")
+        print(translate("Enter y, n or q."))
 
 
 def is_fasta_candidate(path: Path) -> bool:
@@ -2288,7 +2289,7 @@ def prompt_existing_path(
             continue
 
         if candidate_path.is_dir():
-            print("你输入的是文件夹路径，请输入具体文件路径。")
+            print(translate("Enter a file path instead of a directory."))
             log_event(f"Attempted directory path where file was required: {candidate_path}")
             had_failed_attempt = True
             action, new_candidates = prompt_path_recovery_action(
@@ -2356,7 +2357,7 @@ def prompt_fasta_path(prompt: str = "Input FASTA path: ", base_dir: Path | None 
 
         if "FASTA files in" in message and "Path not found" not in message:
             print(message)
-            print("你输入的是文件夹路径，请输入具体文件路径。")
+            print(translate("Enter a file path instead of a directory."))
             log_event(f"Attempted directory path where FASTA file was required: {raw_answer}")
         elif "Path not found" in message or "Folder from cd command was not found" in message:
             attempted_path = resolve_input_path(parse_fasta_path_request(raw_answer)[1] or raw_answer, base_dir)
@@ -4494,10 +4495,7 @@ def prepare_mrbayes_checked_nexus(
     if errors:
         details = "\n".join(f"- {message}" for message in errors[:20])
         raise ValueError(
-            "MrBayes NEXUS safety check failed.\n"
-            f"File: {input_nexus}\n"
-            f"{details}\n"
-            "请检查 taxon 名、NEXUS data/matrix、CHARSET 分区、burnin，以及 mcmcp/mcmc/sump/sumt 顺序。"
+            translate("MrBayes NEXUS safety check failed.\nFile: {}\n{}\nCheck taxon names, NEXUS data/matrix, CHARSET partitions, burnin and the order of mcmcp/mcmc/sump/sumt.").format(input_nexus, details)
         )
 
     checked_path.parent.mkdir(parents=True, exist_ok=True)
@@ -5252,7 +5250,17 @@ def prepare_coding_sequences(
     duplicates = sorted(header for header, count in Counter(headers).items() if count > 1)
     if duplicates:
         raise ValueError("Duplicate protein-coding FASTA header(s): " + ", ".join(duplicates))
-    return [detect_coding_sequence_frame(record, genetic_code) for record in records]
+    prepared = []
+    for record in records:
+        item = detect_coding_sequence_frame(record, genetic_code)
+        # MAFFT discards '*'. Keep source and frame evidence, but align only
+        # translated residues and their corresponding non-stop codons.
+        if item.translation.endswith("*"):
+            item = replace(item, terminal_stop_removed=item.codons[-1],
+                           translation=item.translation[:-1], codons=item.codons[:-1],
+                           coding_sequence=item.coding_sequence[:-3])
+        prepared.append(item)
+    return prepared
 
 
 def back_translate_protein_alignment(
@@ -5334,6 +5342,7 @@ def codon_alignment_validation_payload(
                 "reading_frame": item.reading_frame,
                 "leading_bases_removed": item.leading_bases_removed,
                 "trailing_bases_removed": item.trailing_bases_removed,
+                "terminal_stop_removed": item.terminal_stop_removed,
                 "coding_length": len(item.coding_sequence),
             }
             for item in prepared
@@ -5389,6 +5398,7 @@ def build_codon_preserving_alignment(
                 "reading_frame": item.reading_frame,
                 "leading_bases_removed": item.leading_bases_removed,
                 "trailing_bases_removed": item.trailing_bases_removed,
+                "terminal_stop_removed": item.terminal_stop_removed,
                 "coding_length": len(item.coding_sequence),
                 "amino_acid_length": len(item.translation),
                 "validation": "passed",
@@ -5402,6 +5412,7 @@ def build_codon_preserving_alignment(
             "reading_frame",
             "leading_bases_removed",
             "trailing_bases_removed",
+            "terminal_stop_removed",
             "coding_length",
             "amino_acid_length",
             "validation",
@@ -7520,13 +7531,13 @@ def format_method_summary(data: dict[str, object]) -> str:
 
 
 def step_was_executed(path: Path) -> str:
-    """Return a Chinese yes/no/not-found status for summary tables."""
-    return "已执行/有记录" if path.exists() else "未找到记录"
+    """Return a localized execution status for summary tables."""
+    return translate("Run recorded") if path.exists() else translate("No record found")
 
 
 def step_glob_was_executed(base_dir: Path, pattern: str) -> str:
     """Return execution status based on matching output files."""
-    return "已执行/有记录" if any(Path(base_dir).glob(pattern)) else "未找到记录"
+    return translate("Run recorded") if any(Path(base_dir).glob(pattern)) else translate("No record found")
 
 
 def collect_log_commands(directory: Path, suffix: str = ".log") -> list[str]:
@@ -7632,18 +7643,18 @@ def collect_methods_summary_record(base_dir: Path | None = None) -> dict[str, ob
             "average_ESS": format_optional_value(mrbayes_stats.average_ess),
         },
         "manual_items": [
-            "DAMBE 饱和度结论需要用户根据 DAMBE 原始输出确认。",
-            "外群选择依据需要用户根据分类学和研究问题说明。",
-            "是否删除 taxon 需要用户给出生物学和数据质量依据。",
-            "ML 和 BI 拓扑是否一致需要人工比较。",
-            "论文中如何解释支持率较低节点需要人工判断。",
+            translate("Verify the saturation assessment against the original DAMBE output."),
+            translate("Justify the outgroup choice using taxonomy and the research question."),
+            translate("Give biological and data quality reasons for any taxon exclusion."),
+            translate("Compare the maximum likelihood and Bayesian topologies manually."),
+            translate("Review how weakly supported nodes should be interpreted in the manuscript."),
         ],
         "retained_files": [display_project_path(path, base_dir) for path in retained_files],
     }
 
 
 def format_methods_summary_md(record: dict[str, object]) -> str:
-    """Format a Chinese Markdown methods/run summary."""
+    """Format a localized Markdown methods/run summary."""
     base_dir = record["base_dir"] if isinstance(record["base_dir"], Path) else BASE_DIR
     iqtree = record["iqtree"] if isinstance(record.get("iqtree"), IqtreeMethodSummary) else None
     mrbayes = record["mrbayes"] if isinstance(record.get("mrbayes"), dict) else {}
@@ -7652,72 +7663,72 @@ def format_methods_summary_md(record: dict[str, object]) -> str:
     lines = [
         "# methods_summary",
         "",
-        f"- 运行时间: {record['run_time']}",
-        f"- 项目/输出文件夹: {record['output_dir']}",
+        translate("- Run time: {}").format(record['run_time']),
+        translate("- Project/output directory: {}").format(record['output_dir']),
         "",
-        "## 输入文件",
+        translate("## Input files"),
     ]
     input_files = record["input_files"] if isinstance(record.get("input_files"), list) else []
-    lines.extend(f"- {item}" for item in input_files) if input_files else lines.append("- 未找到")
-    lines.extend(["", "## 步骤记录"])
+    lines.extend(f"- {item}" for item in input_files) if input_files else lines.append(translate("- Not found"))
+    lines.extend(["", translate("## Step records")])
     for step_name, status in steps.items():
         lines.append(f"- {step_name}: {status}")
-    lines.extend(["", "## 软件与完整命令"])
+    lines.extend(["", translate("## Software and full commands")])
     for label, value in commands.items():
         if isinstance(value, list):
             if value:
                 lines.append(f"- {label}:")
                 lines.extend(f"  - `{command}`" for command in value)
             else:
-                lines.append(f"- {label}: 未找到")
+                lines.append(translate("- {}: not found").format(label))
         else:
-            lines.append(f"- {label}: `{value}`" if value and value != "not found" else f"- {label}: 未找到")
+            lines.append(f"- {label}: `{value}`" if value and value != "not found" else translate("- {}: not found").format(label))
     lines.extend(
         [
             "",
-            "## MAFFT 与 trimming",
-            f"- MAFFT 策略/命令记录: {record['mafft_strategy']}",
-            "- trimming 工具与参数记录见 `03_clipkit/clipkit_summary.tsv`；完整命令见上方日志命令。",
+            translate("## MAFFT and trimming"),
+            translate("- MAFFT strategy/command: {}").format(record['mafft_strategy']),
+            translate("- See `03_clipkit/clipkit_summary.tsv` for trimming settings and the logs above for complete commands."),
             "",
-            "## 拼接与缺失数据",
-            f"- 缺失数据处理: {record['missing_data']}",
-            "- 基因顺序和范围:",
+            translate("## Concatenation and missing data"),
+            translate("- Missing data policy: {}").format(record['missing_data']),
+            translate("- Gene order and ranges:"),
         ]
     )
     partition_ranges = record["partition_ranges"] if isinstance(record.get("partition_ranges"), list) else []
-    lines.extend(f"  - {item}" for item in partition_ranges) if partition_ranges else lines.append("  - 未找到")
-    lines.extend(["", "## IQ-TREE 最大似然分析"])
+    lines.extend(f"  - {item}" for item in partition_ranges) if partition_ranges else lines.append(translate("  - Not found"))
+    lines.extend(["", translate("## IQ-TREE maximum likelihood analysis")])
     if iqtree is not None:
         lines.extend(
             [
-                f"- 档位: {iqtree.preset_name}",
-                f"- 模型: {iqtree.model}",
-                f"- bootstrap 类型: {iqtree.bootstrap_type}",
-                f"- bootstrap 次数: {iqtree.bootstrap_count}",
-                f"- 是否使用 -bnni: {iqtree.use_bnni}",
-                f"- 线程: {iqtree.threads}",
-                f"- 输出树文件: {display_project_path(iqtree.treefile, base_dir)}",
-                f"- `.iqtree` 文件: {display_project_path(iqtree.iqtree_file, base_dir)}",
-                f"- `.log` 文件: {display_project_path(iqtree.log_file, base_dir)}",
+                translate("- Preset: {}").format(iqtree.preset_name),
+                translate("- Model: {}").format(iqtree.model),
+                translate("- Bootstrap type: {}").format(iqtree.bootstrap_type),
+                translate("- Bootstrap replicates: {}").format(iqtree.bootstrap_count),
+                translate("- Used -bnni: {}").format(iqtree.use_bnni),
+                translate("- Threads: {}").format(iqtree.threads),
+                translate("- Tree file: {}").format(display_project_path(iqtree.treefile, base_dir)),
+                translate("- `.iqtree` file: {}").format(display_project_path(iqtree.iqtree_file, base_dir)),
+                translate("- `.log` file: {}").format(display_project_path(iqtree.log_file, base_dir)),
             ]
         )
     else:
-        lines.append("- 未找到 IQ-TREE 记录")
-    lines.extend(["", "## MrBayes 贝叶斯分析"])
+        lines.append(translate("- No IQ-TREE record found"))
+    lines.extend(["", translate("## MrBayes Bayesian analysis")])
     for key in ["ngen", "samplefreq", "nchains", "nruns", "burnin", "outgroup", "partition_models", "ASDSF", "average_PSRF", "maximum_PSRF", "minimum_ESS", "average_ESS"]:
         lines.append(f"- {key}: {mrbayes.get(key, 'not found')}")
     lines.extend(
         [
-            "- 输出文件: 请保留 `.p`、`.t`、`.mcmc`、`.con.tre`、`BI log.txt`/`BI_log.txt`、checked NEXUS 和 taxon mapping。",
+            translate("- Retain .p, .t, .mcmc, .con.tre, BI log.txt/BI_log.txt, checked NEXUS and taxon mapping files."),
             "",
-            "## 需要用户手动完成或解释",
+            translate("## Manual review and interpretation"),
         ]
     )
     manual_items = record["manual_items"] if isinstance(record.get("manual_items"), list) else []
     lines.extend(f"- {item}" for item in manual_items)
-    lines.extend(["", "## 默认保留的关键过程文件"])
+    lines.extend(["", translate("## Key files retained by default")])
     retained_files = record["retained_files"] if isinstance(record.get("retained_files"), list) else []
-    lines.extend(f"- `{path}`" for path in retained_files) if retained_files else lines.append("- 未找到")
+    lines.extend(f"- `{path}`" for path in retained_files) if retained_files else lines.append(translate("- Not found"))
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -8411,9 +8422,9 @@ def collect_mrbayes_settings(
             checkpoint=True,
             checkfreq=int(settings.get("checkfreq", settings.get("diagnfreq", 10000))),
         )
-    print("\nMrBayes 参数设置")
+    print(translate("\nMrBayes parameters"))
     if outgroup_override is None:
-        print("外群需要你自己根据生物学依据决定；脚本不会自动替你选择。")
+        print(translate("Choose the outgroup based on biological evidence. ARKHE will not select it automatically."))
         outgroup_text = input("Outgroup taxon name, optional: ").strip()
         outgroup = (outgroup_text,) if outgroup_text else ()
     else:
@@ -8437,17 +8448,17 @@ def collect_mrbayes_settings(
             "partition models cannot be configured."
         )
     partition_models: list[str] = []
-    print("每个分区都必须显式提供 MrBayes lset 模型参数；不会静默使用默认模型。")
+    print(translate("Explicitly supply MrBayes lset parameters for each partition. No model is assumed."))
     for index, partition in enumerate(partitions, start=1):
         while True:
-            value = input(f"分区 {index} ({partition.gene_name}, {partition.start}-{partition.end}) lset 参数: ").strip()
+            value = input(translate("Partition {} ({}, {}-{}) lset parameters: ").format(index, partition.gene_name, partition.start, partition.end)).strip()
             if value:
                 partition_models.append(value)
                 break
-            print("该分区模型不能为空。示例：nst=6 rates=invgamma")
-    prset = input("prset 参数 [statefreqpr=dirichlet(1,1,1,1)]: ").strip()
+            print(translate("A partition model is required. Example: nst=6 rates=invgamma"))
+    prset = input(translate("prset parameters [statefreqpr=dirichlet(1,1,1,1)]: ")).strip()
     prset = prset or "statefreqpr=dirichlet(1,1,1,1)"
-    unlink_text = input("unlink 参数 [statefreq revmat shape pinvar]: ").strip()
+    unlink_text = input(translate("unlink parameters [statefreq revmat shape pinvar]: ")).strip()
     unlink = tuple(unlink_text.split()) if unlink_text else ("statefreq", "revmat", "shape", "pinvar")
     ratepr = input("ratepr [variable]: ").strip() or "variable"
 
@@ -8716,45 +8727,45 @@ def describe_iqtree_model_settings(partition_path: Path | None, model_args: list
     if model_args:
         return " ".join(model_args)
     if partition_path is not None:
-        return f"沿用已有模型/分区文件: {partition_path}"
-    return "未设置模型参数"
+        return translate("Reuse model/partition file: {}").format(partition_path)
+    return translate("No model parameters set")
 
 
 def ask_iqtree_model_settings(base_dir: Path | None = None) -> tuple[Path | None, list[str]]:
     """Ask for IQ-TREE model and partition settings."""
     base_dir = active_base_dir(base_dir)
-    print("\nIQ-TREE 模型/分区设置")
-    print("A. 多基因常用：使用分区文件并运行 -m MFP+MERGE")
-    print("B. 单基因/不分区：-m MFP")
-    print("C. 沿用已有模型或分区模型文件")
-    print("D. 手动输入 -m 后面的模型")
+    print(translate("\nIQ-TREE model and partition settings"))
+    print(translate("A. Multigene analysis with a partition file and -m MFP+MERGE"))
+    print(translate("B. Single gene or unpartitioned analysis with -m MFP"))
+    print(translate("C. Reuse a model or partition model file"))
+    print(translate("D. Enter the model after -m manually"))
     while True:
-        answer = input("请选择模型设置 (A/B/C/D): ").strip().lower()
+        answer = input(translate("Choose model settings (A/B/C/D): ")).strip().lower()
         if answer in {"", "a", "mfp", "mfp+merge"}:
             return ask_iqtree_partition_path(base_dir), ["-m", "MFP+MERGE"]
         if answer in {"b", "single", "single gene", "mfp-only", "mfp only"}:
             return None, ["-m", "MFP"]
         if answer in {"c", "existing", "partition", "model partition"}:
             return prompt_existing_path(
-                "已有模型/分区文件路径",
+                translate("Existing model or partition file path"),
                 expected_suffix=(".txt", ".nex"),
                 base_dir=base_dir,
                 search_dirs=[Path(base_dir) / "06_concat", IQTREE_DIR, IQTREE_KEEP_DIR],
             ), []
         if answer in {"d", "custom", "manual"}:
-            model = ask_nonempty("手动模型值（只输入 -m 后面的内容，例如 GTR+F+I+G4 或 MFP）: ")
+            model = ask_nonempty(translate("Model after -m (e.g. GTR+F+I+G4 or MFP): "))
             default_partition = Path(base_dir) / "06_concat" / CONCAT_PARTITIONS_TXT_FILE.name
             partition_path = default_partition if default_partition.is_file() else None
-            if partition_path is None and ask_yes_no("是否使用分区文件?", default=True):
+            if partition_path is None and ask_yes_no(translate("Use a partition file?"), default=True):
                 partition_path = prompt_existing_path(
-                    "IQ-TREE 分区文件路径",
+                    translate("IQ-TREE partition file path"),
                     default_path=default_partition,
                     expected_suffix=(".txt", ".nex"),
                     base_dir=base_dir,
                     search_dirs=[Path(base_dir) / "06_concat", IQTREE_DIR, IQTREE_KEEP_DIR],
                 )
             return partition_path, ["-m", model]
-        print("请输入 A、B、C 或 D。")
+        print(translate("Enter A, B, C or D."))
 
 
 def ask_iqtree_bootstrap_args() -> list[str]:
@@ -8800,57 +8811,57 @@ def ask_iqtree_custom_bootstrap_settings(
     default_bnni: bool = False,
 ) -> tuple[list[str], str, str, bool]:
     """Ask for bootstrap type, replicate count, and -bnni."""
-    print("\nIQ-TREE bootstrap 设置")
+    print(translate("\nIQ-TREE bootstrap settings"))
     print("A. ultrafast bootstrap: -B")
     print("B. standard bootstrap: -b")
-    print("C. 不运行 bootstrap")
+    print(translate("C. No bootstrap"))
     while True:
-        answer_raw = input("请选择 bootstrap 类型 (A/B/C): ").strip()
+        answer_raw = input(translate("Select bootstrap type (A/B/C): ")).strip()
         answer = answer_raw.lower()
         if answer in {"", "a", "ufboot", "ultrafast"} or answer_raw == "-B":
             flag = "-B"
-            count = ask_positive_int_with_default("ultrafast bootstrap 次数", default_count if default_flag == "-B" else 1000)
+            count = ask_positive_int_with_default(translate("Ultrafast bootstrap replicates"), default_count if default_flag == "-B" else 1000)
             bootstrap_args = [flag, str(count)]
             break
         if answer in {"b", "standard", "standard bootstrap", "-b"}:
             flag = "-b"
-            count = ask_positive_int_with_default("standard bootstrap 次数", default_count if default_flag == "-b" else 1000)
+            count = ask_positive_int_with_default(translate("Standard bootstrap replicates"), default_count if default_flag == "-b" else 1000)
             bootstrap_args = [flag, str(count)]
             break
         if answer in {"c", "none", "no"}:
             bootstrap_args = []
             break
-        print("请输入 A、B 或 C。")
+        print(translate("Enter A, B or C."))
     bootstrap_type, bootstrap_count = parse_iqtree_bootstrap_metadata(bootstrap_args)
-    use_bnni = ask_yes_no("是否添加 -bnni?（UFBoot 正式分析常用，可减少过高支持率风险）", default=default_bnni)
+    use_bnni = ask_yes_no(translate("Add -bnni to reduce the risk of inflated ultrafast bootstrap support?"), default=default_bnni)
     return bootstrap_args, bootstrap_type, bootstrap_count, use_bnni
 
 
 def ask_iqtree_preset_settings() -> tuple[str, list[str], str, str, bool]:
     """Ask for one of four IQ-TREE presets or custom bootstrap settings."""
     presets = {
-        "1": ("快速测试档", "-B", 1000, False, "用于检查流程能不能跑通"),
-        "2": ("草稿分析档", "-B", 1000, False, "用于初步查看拓扑"),
-        "3": ("正式常用档", "-B", 1000, True, "论文前常规正式分析"),
-        "4": ("高强度正式档", "-B", 5000, True, "更严谨或数据集较复杂时使用，可改 10000"),
+        "1": (translate("Quick test"), "-B", 1000, False, translate("Check workflow execution")),
+        "2": (translate("Draft analysis"), "-B", 1000, False, translate("Preview the topology")),
+        "3": (translate("Standard analysis"), "-B", 1000, True, translate("Routine pre-publication analysis")),
+        "4": (translate("Intensive analysis"), "-B", 5000, True, translate("For complex data or additional replicates, optionally 10000")),
     }
-    print("\nIQ-TREE 运行档位")
-    print("1. 快速测试档：默认 -B 1000（IQ-TREE 合法最小值），不默认 -bnni")
-    print("2. 草稿分析档：默认 -B 1000，不默认 -bnni")
-    print("3. 正式常用档：默认 -B 1000 -bnni")
-    print("4. 高强度正式档：默认 -B 5000 -bnni，可改 10000")
-    print("5. 自定义模式：自己选择 -B/-b、次数、-bnni 等")
+    print(translate("\nIQ-TREE presets"))
+    print(translate("1. Quick test, -B 1000 (IQ-TREE minimum), no -bnni by default"))
+    print(translate("2. Draft analysis, -B 1000, no -bnni by default"))
+    print(translate("3. Standard analysis, -B 1000 -bnni"))
+    print(translate("4. Intensive analysis, -B 5000 -bnni, optionally 10000"))
+    print(translate("5. Custom bootstrap type (-B/-b), count and -bnni"))
     while True:
-        answer = input("请选择 IQ-TREE 档位 (1/2/3/4/5): ").strip().lower()
+        answer = input(translate("Select IQ-TREE preset (1/2/3/4/5): ")).strip().lower()
         if answer in presets:
             preset_name, flag, default_count, default_bnni, note = presets[answer]
-            print(f"\n已选择：{preset_name}。{note}")
+            print(translate("\nSelected: {}. {}").format(preset_name, note))
             count = default_count
             if answer == "4":
-                count = ask_positive_int_with_default("bootstrap 次数（可输入 10000）", 5000)
+                count = ask_positive_int_with_default(translate("Bootstrap replicates (10000 allowed)"), 5000)
             bootstrap_args = [flag, str(count)]
             use_bnni = default_bnni
-            if ask_yes_no("是否微调该档位的 bootstrap 类型/次数/-bnni?", default=False):
+            if ask_yes_no(translate("Adjust bootstrap type, replicates or -bnni for this preset?"), default=False):
                 bootstrap_args, bootstrap_type, bootstrap_count, use_bnni = ask_iqtree_custom_bootstrap_settings(
                     flag,
                     count,
@@ -8861,13 +8872,13 @@ def ask_iqtree_preset_settings() -> tuple[str, list[str], str, str, bool]:
             return preset_name, bootstrap_args, bootstrap_type, bootstrap_count, use_bnni
         if answer in {"5", "custom", "自定义"}:
             bootstrap_args, bootstrap_type, bootstrap_count, use_bnni = ask_iqtree_custom_bootstrap_settings()
-            return "自定义模式", bootstrap_args, bootstrap_type, bootstrap_count, use_bnni
-        print("请输入 1、2、3、4 或 5。")
+            return translate("Custom mode"), bootstrap_args, bootstrap_type, bootstrap_count, use_bnni
+        print(translate("Enter 1, 2, 3, 4 or 5."))
 
 
 def ask_iqtree_extra_args() -> list[str]:
     """Ask for optional IQ-TREE arguments appended to the command."""
-    raw_args = input("额外 IQ-TREE 参数（可留空；不要重复输入 -s/-p/-m/-B/-b/-T/--prefix）: ").strip()
+    raw_args = input(translate("Extra IQ-TREE arguments (optional, omit -s/-p/-m/-B/-b/-T/--prefix): ")).strip()
     return split_custom_args(raw_args) if raw_args else []
 
 
@@ -10671,20 +10682,20 @@ def run_mrbayes() -> None:
     try:
         checked_result = prepare_mrbayes_checked_nexus(input_nexus)
     except (OSError, ValueError) as error:
-        print("\nMrBayes NEXUS 安全检查未通过，已停止运行。")
+        print(translate("\nMrBayes NEXUS safety check failed. Execution stopped."))
         print(str(error))
-        print("\n常见原因提示：")
-        print("- taxon 名含空格、中文、括号、逗号、冒号、分号或连字符")
-        print("- NEXUS data/matrix、CHARSET 或 MrBayes block 不完整")
-        print("- CHARSET 超过 nchar、分区重叠，或 mcmcp/mcmc/sump/sumt 顺序不正确")
-        print("- burnin 没有按 ngen/samplefreq 的样本数合理设置")
+        print(translate("\nCommon causes:"))
+        print(translate("- Taxon names with spaces, Chinese characters, parentheses, commas, colons, semicolons or hyphens"))
+        print(translate("- Incomplete NEXUS data/matrix, CHARSET or MrBayes block"))
+        print(translate("- CHARSET beyond nchar, overlapping partitions or incorrect mcmcp/mcmc/sump/sumt order"))
+        print(translate("- Invalid burnin relative to ngen/samplefreq"))
         update_last_action(
             "Run MrBayes",
             "failed",
             "Stopped before running MrBayes because NEXUS safety checks failed.",
             input_files=[input_nexus],
             notes=str(error),
-            next_suggestion="检查 taxon 名、NEXUS block、charset、burnin、mcmcp/mcmc 顺序后重新运行。",
+            next_suggestion=translate("Check taxon names, NEXUS blocks, charset, burnin and mcmcp/mcmc order before retrying."),
         )
         return
 
@@ -10839,11 +10850,11 @@ def run_mrbayes() -> None:
     if not assessment.success:
         for message in assessment.messages:
             print(f"- {message}")
-        print("\n可能出错位置与检查建议：")
-        print(f"- 出错文件: {checked_nexus}")
-        print("- 检查 taxon 名映射表、NEXUS data/matrix、CHARSET 范围与重叠")
-        print("- 检查 begin mrbayes; block 是否包含 mcmcp、mcmc、sump、sumt")
-        print("- 检查 burnin 是否按 samples = ngen / samplefreq 的 25% 设置")
+        print(translate("\nTroubleshooting:"))
+        print(translate("- Affected file: {}").format(checked_nexus))
+        print(translate("- Check taxon mapping, NEXUS data/matrix, CHARSET ranges and overlap"))
+        print(translate("- Check for mcmcp, mcmc, sump and sumt in the MrBayes block"))
+        print(translate("- Check that burnin corresponds to 25% of samples (ngen / samplefreq)"))
     if archived_paths:
         print("Archived files:")
         for path in archived_paths:
@@ -11657,22 +11668,22 @@ def initialize_active_run_session() -> dict[str, str]:
 
 
 PROJECT_STEP_MENU_ENTRIES = (
-    launcher_cli.MenuEntry("1", "初始化 run 输出文件夹"),
-    launcher_cli.MenuEntry("2", "FASTA QC 与 header 清理"),
-    launcher_cli.MenuEntry("3", "Taxon overlap 检查"),
-    launcher_cli.MenuEntry("4", "MAFFT 多序列比对"),
-    launcher_cli.MenuEntry("5", "ClipKIT 修剪"),
-    launcher_cli.MenuEntry("8", "拼接四基因矩阵"),
-    launcher_cli.MenuEntry("9", "生成 MrBayes NEXUS 文件"),
-    launcher_cli.MenuEntry("10", "运行 IQ-TREE"),
-    launcher_cli.MenuEntry("11", "运行 MrBayes"),
-    launcher_cli.MenuEntry("12", "整理 ML/BI 支持率"),
-    launcher_cli.MenuEntry("13", "生成方法总结与归档"),
+    launcher_cli.MenuEntry("1", "Initialize run output directory"),
+    launcher_cli.MenuEntry("2", "Check FASTA and clean headers"),
+    launcher_cli.MenuEntry("3", "Check taxon overlap"),
+    launcher_cli.MenuEntry("4", "Align sequences with MAFFT"),
+    launcher_cli.MenuEntry("5", "Trim with ClipKIT"),
+    launcher_cli.MenuEntry("8", "Concatenate the four-gene matrix"),
+    launcher_cli.MenuEntry("9", "Create a MrBayes NEXUS file"),
+    launcher_cli.MenuEntry("10", "Run IQ-TREE"),
+    launcher_cli.MenuEntry("11", "Run MrBayes"),
+    launcher_cli.MenuEntry("12", "Summarize ML/BI support"),
+    launcher_cli.MenuEntry("13", "Generate methods summary and archive"),
 )
 
 OPTIONAL_ANALYSIS_MENU_ENTRIES = (
-    launcher_cli.MenuEntry("6", "记录 DAMBE 饱和度检验结果"),
-    launcher_cli.MenuEntry("7", "生成 COI123 / COI12 / COI3 文件"),
+    launcher_cli.MenuEntry("6", "Record DAMBE saturation results"),
+    launcher_cli.MenuEntry("7", "Generate COI123 / COI12 / COI3 files"),
 )
 
 
@@ -11784,7 +11795,7 @@ def open_launcher_project(
             raise
         project = store.adopt_legacy()
         if adapter is not None:
-            adapter.write("已识别并登记旧格式项目；原有 runs 和结果未改写。")
+            adapter.write(adapter.text("Registered a legacy project. Existing runs and results are unchanged."))
     registry = project_storage.ProjectRegistry()
     conflict_path: Path | None = None
     for recent in registry.recent_projects():
@@ -11811,7 +11822,7 @@ def open_launcher_project(
                 expected_original_project_id=project.project_id,
                 source_path=conflict_path,
             )
-            adapter.write(f"此副本已登记为独立项目: {new_id}")
+            adapter.write(adapter.text("Registered this copy as a separate project: {}").format(new_id))
         else:
             registry.replace_moved_path(conflict_path, store.project_root)
     remember_project_safely(store.project_root)
@@ -11865,19 +11876,19 @@ def run_project_settings_menu(
             return changed
         if choice == "1":
             value = adapter.prompt(
-                f"项目名称 [{project.project_name}]（回车保留，0 取消）: "
+                adapter.text("Project name [{}] (Enter to keep, 0 to cancel): ").format(project.project_name)
             )
             if value == "0":
                 continue
             if value and value != project.project_name:
                 store.update(project_name=value)
-                adapter.write("项目名称已更新。历史 run_config.json 未修改。")
+                adapter.write(adapter.text("Project name updated. Previous run_config.json files are unchanged."))
                 changed = True
             continue
         if choice == "2":
             current_dir = project_default_input_dir(project, store.project_root)
             value = adapter.prompt(
-                f"序列输入文件夹 [{current_dir}]（回车保留，0 取消）: "
+                adapter.text("Sequence directory [{}] (Enter to keep, 0 to cancel): ").format(current_dir)
             )
             if not value or value == "0":
                 continue
@@ -11886,7 +11897,7 @@ def run_project_settings_menu(
                 store.project_root,
             )
             if not candidate.is_dir():
-                adapter.write(f"文件夹不存在，未修改: {candidate}")
+                adapter.write(adapter.text("Directory missing, no changes made: {}").format(candidate))
                 continue
             genes = tuple(
                 replace(
@@ -11899,7 +11910,7 @@ def run_project_settings_menu(
                 for gene in project.genes
             )
             store.update(genes=genes)
-            adapter.write("四基因输入路径已更新。历史 run_config.json 未修改。")
+            adapter.write(adapter.text("Four-gene paths updated. Previous run_config.json files are unchanged."))
             changed = True
             continue
         if choice == "3":
@@ -11911,26 +11922,26 @@ def run_project_settings_menu(
             )
             current = ", ".join(project.rooting_reference_taxa) or "none"
             value = adapter.prompt(
-                f"rooting_reference [{current}]（逗号分隔；none 清空；0 取消）: "
+                adapter.text("rooting_reference [{}] (comma-separated, none to clear, 0 to cancel): ").format(current)
             )
             if not value or value == "0":
                 continue
             if value.lower() in {"none", "null", "clear"}:
                 store.update(rooting_reference=None)
-                adapter.write("rooting_reference 已清空。")
+                adapter.write(adapter.text("Cleared rooting_reference."))
                 changed = True
                 continue
             taxon_ids = parse_taxon_list(value)
             if not taxon_ids:
-                adapter.write("未识别到 taxon_id，rooting_reference 未修改。")
+                adapter.write(adapter.text("No taxon_id recognized. No change to rooting_reference."))
                 continue
             if len(taxon_ids) != len(set(taxon_ids)):
-                adapter.write("rooting_reference 含重复 taxon_id，未修改。")
+                adapter.write(adapter.text("Duplicate taxon_id in rooting_reference. No changes made."))
                 continue
             unavailable = [taxon_id for taxon_id in taxon_ids if taxon_id not in outgroups]
             if unavailable:
                 adapter.write(
-                    "以下 taxon 不是 taxa.tsv 中的 biological outgroup，未修改: "
+                    adapter.text("Not biological outgroups in taxa.tsv. No changes made: ")
                     + ", ".join(unavailable)
                 )
                 continue
@@ -11939,15 +11950,15 @@ def run_project_settings_menu(
             )
             store.update(rooting_reference=rooting_reference)
             adapter.write(
-                "rooting_reference 已更新；partition model 与历史 run 均未修改。"
+                adapter.text("Updated rooting_reference. Partition models and previous runs are unchanged.")
             )
             changed = True
             continue
         if choice == "4":
-            adapter.write("\n当前项目分析默认参数（只读）")
+            adapter.write(adapter.text("\nProject analysis defaults (read only)"))
             adapter.write(
                 json.dumps(
-                    project.analysis_defaults,
+                    display_settings(project.analysis_defaults, adapter.language),
                     indent=2,
                     ensure_ascii=False,
                     sort_keys=True,
@@ -11988,19 +11999,19 @@ def show_project_status_and_results(
     adapter: launcher_cli.ConsoleAdapter,
 ) -> None:
     """Show dashboard and stable project/run result locations."""
-    summary = launcher_cli.build_project_menu_summary(store, current_run_id)
+    summary = launcher_cli.build_project_menu_summary(store, current_run_id, language=adapter.language)
     adapter.show_project_summary(summary)
-    adapter.write("\n文件位置:")
-    adapter.write(f"项目文件夹: {store.project_root}")
-    adapter.write(f"项目报告: {store.project_root / 'reports'}")
+    adapter.write(adapter.text("\nFile locations:"))
+    adapter.write(adapter.text("Project directory: {}").format(store.project_root))
+    adapter.write(adapter.text("Project report: {}").format(store.project_root / 'reports'))
     if summary.current_run_dir is None:
-        adapter.write("分析结果: 尚未开始")
+        adapter.write(adapter.text("Analysis has not started"))
     else:
-        adapter.write(f"分析文件夹: {summary.current_run_dir}")
-        adapter.write(f"状态摘要: {summary.current_run_dir / 'status_report.txt'}")
-        adapter.write(f"可复现记录: {summary.current_run_dir / 'manifest.json'}")
-        adapter.write(f"任务计划: {summary.current_run_dir / 'workflow_plan.json'}")
-        adapter.write(f"结果索引: {summary.current_run_dir / 'artifact_index.md'}")
+        adapter.write(adapter.text("Analysis directory: {}").format(summary.current_run_dir))
+        adapter.write(adapter.text("Status summary: {}").format(summary.current_run_dir / 'status_report.txt'))
+        adapter.write(adapter.text("Reproducibility record: {}").format(summary.current_run_dir / 'manifest.json'))
+        adapter.write(adapter.text("Workflow plan: {}").format(summary.current_run_dir / 'workflow_plan.json'))
+        adapter.write(adapter.text("Results index: {}").format(summary.current_run_dir / 'artifact_index.md'))
 
 
 def _workflow_tool_versions(run_dir: Path) -> dict[str, str]:
@@ -12202,22 +12213,21 @@ def execute_recommended_workflow_step(
     global ACTIVE_WORKFLOW_DEFAULTS, ACTIVE_WORKFLOW_ARTIFACT_PATHS
     step_id = plan.recommended_next_step
     if step_id is None:
-        adapter.write("当前没有可执行的推荐步骤。")
+        adapter.write(adapter.text("No recommended step is ready to run."))
         return
     if step_id == workflow_core.INPUT_VALIDATION:
         reasons = [reason for reason in plan.blocking_reasons if reason.step_id == step_id]
         if reasons:
-            adapter.write("输入验证需要先修复以下项目：")
+            adapter.write(adapter.text("Resolve these input validation issues first:"))
             for reason in reasons:
                 adapter.write(f"- {reason.reason} {reason.resolution}")
         else:
-            adapter.write("输入文件已登记；重新生成计划后将继续 FASTA QC。")
+            adapter.write(adapter.text("Input files registered. Rebuild the plan to continue with FASTA QC."))
         return
     actions = WORKFLOW_ACTIONS.get(step_id)
     if not actions:
         adapter.write(
-            f"{workflow_core.STEP_LABELS[step_id]} 当前保留为结构化计划步骤；"
-            "请从单步菜单运行现有兼容处理器。"
+            adapter.text("{} is a planning step. Use the guided step menu to run its legacy handler.").format(workflow_core.STEP_LABELS[step_id])
         )
         return
     project = store.load()
@@ -12323,9 +12333,7 @@ def execute_confirmed_workflow_plan(
         if workflow_core.attempted_step_requires_stop(updated, step_id):
             current = updated
             adapter.write(
-                f"流程在 {workflow_core.STEP_LABELS.get(step_id, step_id)} 返回 "
-                f"{updated.state_of(step_id).value}，已停止自动继续；"
-                "不会自动重试或覆盖旧结果。"
+                adapter.text("Workflow stopped at {} with status {}. No automatic retry or overwrite.").format(workflow_core.STEP_LABELS.get(step_id, step_id), updated.state_of(step_id).value)
             )
             break
         if updated.recommended_next_step is None:
@@ -12340,8 +12348,7 @@ def execute_confirmed_workflow_plan(
         current = updated
         if after == before:
             adapter.write(
-                f"流程在 {workflow_core.STEP_LABELS.get(after_step, after_step)} 未产生新的有效 artifact，"
-                "已停止自动继续；请查看该步骤状态和日志。"
+                adapter.text("No new valid artifact from {}. Workflow stopped. Check the step status and logs.").format(workflow_core.STEP_LABELS.get(after_step, after_step))
             )
             break
     return current
@@ -12476,7 +12483,7 @@ def prepare_accession_candidates(
                 suggested_id,
             )
             if decision is None:
-                adapter.write("已取消本次 accession 导入；未生成正式 FASTA。")
+                adapter.write(adapter.text("Accession import cancelled. No formal FASTA created."))
                 return None
             if decision:
                 candidates = tuple(
@@ -12489,7 +12496,7 @@ def prepare_accession_candidates(
                 )
     elif mismatched_keys:
         adapter.write(
-            "同一物种的不同基因使用不同 taxon_id；如需拼接，请在表格中提供共同 taxon_id: "
+            adapter.text("Genes for the same species have different taxon_id values. Supply a shared taxon_id to concatenate them: ")
             + ", ".join(organism_labels[key] for key in mismatched_keys)
         )
     return tuple(candidates)
@@ -12504,15 +12511,15 @@ def confirm_accession_import_review(
     """Require at least one confirmed candidate and explicit import approval."""
     adapter.show_accession_candidates(candidates)
     if not any(candidate.status.value == "CONFIRMED" for candidate in candidates):
-        suffix = "；审核文件已保留。" if audit_retained else "。"
-        adapter.write("没有可确认的目标片段；未生成正式 FASTA" + suffix)
+        suffix = adapter.text(". Review files retained.") if audit_retained else adapter.local(".", "。")
+        adapter.write(adapter.text("No confirmed target features. No formal FASTA created") + suffix)
         return False
     if not adapter.yes_no(
-        "将状态为 CONFIRMED 的候选写入正式输入？",
+        adapter.text("Write CONFIRMED candidates to the project inputs?"),
         default=True,
     ):
-        suffix = "；审核文件已保留。" if audit_retained else "。"
-        adapter.write("未生成正式 FASTA" + suffix)
+        suffix = adapter.text(". Review files retained.") if audit_retained else adapter.local(".", "。")
+        adapter.write(adapter.text("No formal FASTA created") + suffix)
         return False
     return True
 
@@ -12533,12 +12540,12 @@ def import_optional_local_focal_sequences(
         try:
             outputs = add_local_focal_sequences(store, focal_values)
         except InputStandardizationError as error:
-            adapter.write(f"本地目标序列未导入: {error}")
-            adapter.write("已下载的 accession 和当前项目仍保留，不会返回启动第一步。")
-            if adapter.yes_no("重新选择本地目标序列？", default=True):
+            adapter.write(adapter.text("Local focal sequence import failed: {}").format(error))
+            adapter.write(adapter.text("Downloaded accessions and the current project are preserved. Staying in this project."))
+            if adapter.yes_no(adapter.text("Select local focal sequences again?"), default=True):
                 continue
             return {}
-        adapter.write("本地目标序列已加入:")
+        adapter.write(adapter.text("Added local focal sequences:"))
         for gene, path in outputs.items():
             adapter.write(f"- {gene}: {path}")
         return outputs
@@ -12562,7 +12569,7 @@ def run_project_input_flow(
     if selected_source not in {"accession", "local_fasta", "local_focal"}:
         source_choice = adapter.input_source_menu(include_local_focal=True)
         if source_choice == "0":
-            adapter.write("已取消数据导入；项目内容未改变。")
+            adapter.write(adapter.text("Import cancelled. Project unchanged."))
             return False
         selected_source = (
             "local_focal"
@@ -12579,7 +12586,7 @@ def run_project_input_flow(
             ask_confirmation=False,
         )
         if not outputs:
-            adapter.write("未添加本地目标物种序列；当前项目内容保持不变。")
+            adapter.write(adapter.text("No local focal sequences added. Project unchanged."))
             return False
         if os.environ.get("ARKHE_LEGACY_UI", "").strip() != "1":
             run_taxa_role_wizard(store, adapter)
@@ -12588,21 +12595,21 @@ def run_project_input_flow(
     if selected_source == "local_fasta":
         mapping = dict(local_mapping) if local_mapping is not None else adapter.local_fasta_mapping()
         if mapping is None:
-            adapter.write("已取消本地 FASTA 输入。")
+            adapter.write(adapter.text("Local FASTA input cancelled."))
             return False
         resolved_mapping = {
             gene: resolve_launcher_project_path(path) for gene, path in mapping.items()
         }
         result = standardize_local_fastas(store, resolved_mapping)
-        adapter.write("\n本地 FASTA 已复制并标准化；原文件未移动或修改。")
+        adapter.write(adapter.text("\nLocal FASTA files copied and standardized. Originals unchanged."))
         for gene in result.genes:
             adapter.write(
                 f"- {gene.gene}: {gene.raw_fasta} | SHA-256 {gene.source_sha256}"
             )
         if result.missing_genes:
-            adapter.write("缺失基因: " + ", ".join(result.missing_genes))
+            adapter.write(adapter.text("Missing genes: ") + ", ".join(result.missing_genes))
         for warning in result.cross_gene_warnings:
-            adapter.write(f"跨基因提示: {warning}")
+            adapter.write(adapter.text("Cross-gene warning: {}").format(warning))
         if os.environ.get("ARKHE_LEGACY_UI", "").strip() != "1":
             run_taxa_role_wizard(store, adapter)
         show_project_taxa_table(store, adapter)
@@ -12610,7 +12617,7 @@ def run_project_input_flow(
             record.role == "unassigned"
             for record in taxa_metadata.read_taxa_tsv(store.taxon_metadata_path()).records
         ):
-            adapter.write("下一步: 请在“修改项目设置”中完成样本角色设置。")
+            adapter.write(adapter.text("Next: assign sample roles in project settings."))
         return True
 
     if accession_payload is None:
@@ -12730,25 +12737,25 @@ def resolve_ncbi_contact_email(
         or os.environ.get("NCBI_EMAIL", "").strip()
     )
     if environment_email and not user_configuration.valid_email(environment_email):
-        adapter.write("环境变量中的 NCBI 邮箱格式无效，将重新询问。")
+        adapter.write(adapter.text("Invalid NCBI email in the environment. Enter it again."))
         environment_email = ""
     try:
         saved_email = user_configuration.configured_ncbi_email()
     except user_configuration.ConfigurationError as error:
         raise project_storage.ProjectError(
-            f"ARKHE 用户配置无法读取: {error}"
+            adapter.text("Could not read ARKHE user configuration: {}").format(error)
         ) from error
     email = environment_email or saved_email
     if not email:
         while True:
-            email = adapter.prompt("NCBI Entrez 联系邮箱（首次填写后会保存；0 返回）: ")
+            email = adapter.prompt(adapter.text("NCBI Entrez contact email (saved for future use, 0 to return): "))
             if email == "0":
                 return None
             if user_configuration.valid_email(email):
                 user_configuration.save_ncbi_email(email)
-                adapter.write("联系邮箱已保存到 ARKHE 用户配置。")
+                adapter.write(adapter.text("Contact email saved in ARKHE user configuration."))
                 break
-            adapter.write("邮箱格式无效，请重新输入。")
+            adapter.write(adapter.text("Invalid email. Try again."))
     return email
 
 
@@ -12765,11 +12772,11 @@ def collect_accession_payload(
             return None
         return original_text, parse_accession_text(original_text)
     label = (
-        "Excel/CSV 表格路径"
+        adapter.text("Excel/CSV path")
         if method == "3"
-        else "accession 文件路径（txt/tsv/csv/xlsx）"
+        else adapter.text("Accession file path (txt/tsv/csv/xlsx)")
     )
-    value = adapter.prompt(f"{label}（0 取消）: ")
+    value = adapter.prompt(adapter.text("{} (0 to cancel): ").format(label))
     if not value or value == "0":
         return None
     path = resolve_launcher_project_path(value)
@@ -14521,7 +14528,7 @@ def run_project_menu(
         if session_started:
             return True
         if selected_run is None:
-            adapter.write("这个项目还没有可运行的 run，请先选择“新建一个 run”。")
+            adapter.write(adapter.text("Create a run first. No run is available in this project."))
             return False
         project = store.load()
         candidate_lock = ProjectWorkflowLock(
@@ -14532,7 +14539,7 @@ def run_project_menu(
         try:
             candidate_lock.acquire()
         except ProjectLockError as error:
-            adapter.write(f"项目运行锁阻止了新任务: {error}")
+            adapter.write(adapter.text("Project lock prevented a new task: {}").format(error))
             return False
         context = (
             context_from_created_run(project, selected_run)
@@ -14584,12 +14591,12 @@ def run_project_menu(
                 )
                 selected_is_new = True
                 selected_resolved_workflow = None
-                adapter.write(f"已新建 run: {selected_run.run_id}")
+                adapter.write(adapter.text("Created run: {}").format(selected_run.run_id))
             if not start_session():
                 return
             for action_key in action_map[step]:
                 if not execute_pipeline_menu_action(action_key):
-                    adapter.write(f"步骤处理器不可用: {action_key}")
+                    adapter.write(adapter.text("Step handler unavailable: {}").format(action_key))
                     break
 
     def run_full_auto_task() -> None:
@@ -14599,7 +14606,7 @@ def run_project_menu(
             try:
                 selected_resolved_workflow = load_run_workflow(selected_run.run_dir)
             except (OSError, WorkflowSchemaError) as error:
-                adapter.write(f"这个 run 不是可继续的阶段 5 全自动任务: {error}")
+                adapter.write(adapter.text("This run is not a resumable phase 5 automatic task: {}").format(error))
                 return
         if not start_session() or selected_run is None or selected_resolved_workflow is None:
             return
@@ -14706,15 +14713,15 @@ def run_project_menu(
                     )
                 except MpiToolError as error:
                     if selected_result_label == "TEST":
-                        adapter.write(f"MrBayes 资源检查失败: {error}")
-                        adapter.write("请先运行 'arkhe tools status'；未创建 run。")
+                        adapter.write(adapter.text("MrBayes resource check failed: {}").format(error))
+                        adapter.write(adapter.text("Run 'arkhe tools status' first. No run created."))
                         return
                     decision = adapter.mrbayes_serial_fallback()
                     if decision == "repair":
-                        adapter.write("请先运行 'arkhe tools status' 或 'arkhe tools configure-mrbayes'；未创建 run。")
+                        adapter.write(adapter.text("Run 'arkhe tools status' or 'arkhe tools configure-mrbayes' first. No run created."))
                         return
                     if decision == "cancel":
-                        adapter.write("已取消；未创建 run。")
+                        adapter.write(adapter.text("Cancelled. No run created."))
                         return
                     try:
                         custom_parameters["mrbayes_resource"] = resolve_mrbayes_execution(
@@ -14725,7 +14732,7 @@ def run_project_menu(
                             allow_serial=True,
                         )
                     except MpiToolError as serial_error:
-                        adapter.write(f"串行 MrBayes 也不可用: {serial_error}；未创建 run。")
+                        adapter.write(adapter.text("Serial MrBayes is also unavailable: {}. No run created.").format(serial_error))
                         return
             rooting_reference = ",".join(project.rooting_reference_taxa)
             source = WorkflowSource.create(
@@ -14777,8 +14784,8 @@ def run_project_menu(
                 detect_project_capabilities(store),
             )
             adapter.show_resolved_workflow(resolved)
-            if not adapter.yes_no("确认创建并执行这一份完整任务单？"):
-                adapter.write("已取消；没有创建 run。")
+            if not adapter.yes_no(adapter.text("Create and execute this complete workflow?")):
+                adapter.write(adapter.text("Cancelled. No run was created."))
                 return
             selected_run = store.create_run(
                 run_id=proposed_run_id,
@@ -14798,7 +14805,7 @@ def run_project_menu(
             )
             selected_resolved_workflow = resolved
             selected_is_new = True
-            adapter.write(f"已新建 run: {selected_run.run_id}")
+            adapter.write(adapter.text("Created run: {}").format(selected_run.run_id))
             run_selected_mode()
             return
         selected_run = store.create_run(
@@ -14807,7 +14814,7 @@ def run_project_menu(
         )
         selected_is_new = True
         selected_resolved_workflow = None
-        adapter.write(f"已新建 run: {selected_run.run_id}")
+        adapter.write(adapter.text("Created run: {}").format(selected_run.run_id))
         run_selected_mode()
 
     try:
@@ -14815,7 +14822,7 @@ def run_project_menu(
             run_selected_mode()
         while True:
             current_run_id = selected_run.run_id if selected_run is not None else None
-            summary = launcher_cli.build_project_menu_summary(store, current_run_id)
+            summary = launcher_cli.build_project_menu_summary(store, current_run_id, language=adapter.language)
             choice = adapter.project_menu(summary)
             if choice == "0":
                 return
@@ -14823,7 +14830,7 @@ def run_project_menu(
                 if selected_run is None or selected_run.run_id not in summary.unfinished_run_ids:
                     unfinished = summary.unfinished_run_ids
                     if not unfinished:
-                        adapter.write("当前没有可继续的未完成任务。")
+                        adapter.write(adapter.text("No unfinished task to resume."))
                         continue
                     selected_run = store.open_run(unfinished[0])
                     selected_is_new = False
@@ -14835,7 +14842,7 @@ def run_project_menu(
                 try:
                     create_task(task_source="guided")
                 except launcher_cli.WorkflowSetupCancelled:
-                    adapter.write("已取消任务设置；没有创建 run。")
+                    adapter.write(adapter.text("Setup cancelled. No run created."))
                 finally:
                     run_mode = previous_mode
                 continue
@@ -14844,7 +14851,7 @@ def run_project_menu(
                     try:
                         create_task(task_source="new_analysis")
                     except launcher_cli.WorkflowSetupCancelled:
-                        adapter.write("已取消任务设置；没有创建 run。")
+                        adapter.write(adapter.text("Setup cancelled. No run created."))
                     continue
                 finish_session()
                 selected_run = None
@@ -14878,14 +14885,14 @@ def run_project_menu(
             if choice == "9":
                 continue_ids = summary.mrbayes_continue_run_ids
                 if not continue_ids:
-                    adapter.write("当前没有通过 hash、模型和 checkpoint 验证的 MrBayes 任务。")
+                    adapter.write(adapter.text("No MrBayes task passed the hash, model and checkpoint checks."))
                     continue
                 finish_session()
                 selected_run = store.open_run(continue_ids[0])
                 selected_is_new = False
                 candidate = discover_continue_candidate(selected_run.run_dir)
                 if candidate is None:
-                    adapter.write("继续条件已变化；任务不再可继续。")
+                    adapter.write(adapter.text("Prerequisites changed. This task can no longer resume."))
                     continue
                 adapter.show_mrbayes_continue_candidate(candidate)
                 additional = adapter.mrbayes_additional_generations()
@@ -14900,7 +14907,7 @@ def run_project_menu(
                         expected_model_fingerprint=candidate.model_fingerprint,
                     )
                 except MrBayesContinueError as error:
-                    adapter.write(f"MrBayes 继续被拒绝: {error}")
+                    adapter.write(adapter.text("MrBayes resume rejected: {}").format(error))
                     continue
                 if not start_session():
                     continue
@@ -14908,7 +14915,7 @@ def run_project_menu(
                 resource_path = str(resource.get("mrbayes_path") or "") if isinstance(resource, dict) else ""
                 executable = resource_path if resource_path and Path(resource_path).is_file() else find_mrbayes_executable()
                 if executable is None:
-                    adapter.write("MrBayes executable 不可用；未修改用户环境。")
+                    adapter.write(adapter.text("MrBayes executable unavailable. User environment unchanged."))
                     continue
                 command = [*phase5_mrbayes_command_prefix(executable), continue_nexus.name]
                 started_at = datetime.now().astimezone().isoformat(timespec="milliseconds")
@@ -14937,9 +14944,9 @@ def run_project_menu(
                     returncode,
                 )
                 adapter.write(
-                    "MrBayes 追加运行完成。"
+                    adapter.text("Additional MrBayes run completed.")
                     if assessment.success
-                    else "MrBayes 追加运行未通过完整成功检查，请查看独立日志。"
+                    else adapter.text("Additional MrBayes run failed validation. Check its separate log.")
                 )
                 finish_session()
                 continue
@@ -14970,16 +14977,15 @@ def run_project_menu_resilient(
             raise
         except Exception as error:
             adapter.write(
-                f"当前操作失败: {type(error).__name__}: {error}"
+                adapter.text("Operation failed: {}: {}").format(type(error).__name__, error)
             )
             adapter.write(
-                "已保留当前项目和 run 状态；返回当前项目主页，"
-                "不返回启动第一步。"
+                adapter.text("Project and run state preserved. Returning to the current project home.")
             )
             try:
                 selected_run = latest_project_run_or_none(store)
             except (OSError, project_storage.ProjectError, ValueError) as reload_error:
-                adapter.write(f"当前项目无法重新加载: {reload_error}")
+                adapter.write(adapter.text("Cannot reload the project: {}").format(reload_error))
                 return
             resume_immediately = False
 
@@ -14991,12 +14997,12 @@ def run_launcher_advanced_tools(adapter: launcher_cli.ConsoleAdapter) -> None:
         if choice == "0":
             return
         if choice == "1":
-            store = choose_launcher_project(adapter, "选择要审计的项目")
+            store = choose_launcher_project(adapter, adapter.text("Choose a project to audit"))
             if store is not None:
                 show_launcher_taxa_audit(store, adapter)
             continue
         if choice == "2":
-            store = choose_launcher_project(adapter, "选择要查看的项目")
+            store = choose_launcher_project(adapter, adapter.text("Choose a project to inspect"))
             if store is not None:
                 print_project_information(store)
                 print()
@@ -15059,7 +15065,7 @@ def run_project_launcher(
                 if choice == "3":
                     summary = launcher_cli.build_project_menu_summary(store)
                     if not summary.unfinished_run_ids:
-                        console.write("当前项目还没有可继续的分析。")
+                        console.write(console.text("No analysis to resume in this project."))
                         continue
                     latest = store.open_run(summary.unfinished_run_ids[0])
                     saved_mode = (
@@ -15075,7 +15081,7 @@ def run_project_launcher(
                     )
                     continue
                 if choice == "5":
-                    other = choose_launcher_project(console, "打开其他 ARKHE 项目（兼容旧格式）")
+                    other = choose_launcher_project(console, console.text("Open another ARKHE project (including legacy formats)"))
                     if other is not None:
                         run_project_menu_resilient(
                             other,
@@ -15093,7 +15099,7 @@ def run_project_launcher(
                 project_storage.validate_project_write_access(root)
                 input_source = console.input_source_menu()
                 if input_source == "0":
-                    console.write("已取消创建项目；没有写入任何项目文件。")
+                    console.write(console.text("Project creation cancelled. No project files written."))
                     continue
                 pending_local_mapping = None
                 pending_accession_payload = None
@@ -15103,7 +15109,7 @@ def run_project_launcher(
                 if input_source == "4":
                     pending_local_mapping = console.local_fasta_mapping()
                     if pending_local_mapping is None:
-                        console.write("已取消创建项目；没有写入任何项目文件。")
+                        console.write(console.text("Project creation cancelled. No project files written."))
                         continue
                     # Read and validate every selected FASTA before project
                     # creation so malformed input cannot leave an empty shell.
@@ -15117,11 +15123,11 @@ def run_project_launcher(
                         input_source,
                     )
                     if pending_accession_payload is None:
-                        console.write("已取消创建项目；没有写入任何项目文件。")
+                        console.write(console.text("Project creation cancelled. No project files written."))
                         continue
                     pending_ncbi_email = resolve_ncbi_contact_email(console)
                     if pending_ncbi_email is None:
-                        console.write("已取消创建项目；没有写入任何项目文件。")
+                        console.write(console.text("Project creation cancelled. No project files written."))
                         continue
                     pending_fetched_records = fetch_genbank_records(
                         (
@@ -15134,9 +15140,9 @@ def run_project_launcher(
                         details = "; ".join(
                             f"{accession}: {message}"
                             for accession, message in pending_fetched_records.failures.items()
-                        ) or "NCBI 未返回任何记录"
+                        ) or console.text("NCBI returned no records")
                         raise AccessionInputError(
-                            "NCBI 下载失败，项目尚未创建: " + details
+                            console.text("NCBI download failed. Project not created: ") + details
                         )
                     pending_candidates = prepare_accession_candidates(
                         console,
@@ -15144,17 +15150,17 @@ def run_project_launcher(
                         pending_fetched_records,
                     )
                     if pending_candidates is None:
-                        console.write("已取消创建项目；没有写入任何项目文件。")
+                        console.write(console.text("Project creation cancelled. No project files written."))
                         continue
                     if not confirm_accession_import_review(
                         console,
                         pending_candidates,
                     ):
-                        console.write("项目尚未创建；没有写入任何项目文件。")
+                        console.write(console.text("Project not created. No project files written."))
                         continue
                 project = store.create(request.project_name)
                 remember_project_safely(root)
-                console.write(f"项目已创建: {root}")
+                console.write(console.text("Project created: {}").format(root))
                 source_kind = "local_fasta" if input_source == "4" else "accession"
                 run_project_input_flow(
                     store,
@@ -15174,7 +15180,7 @@ def run_project_launcher(
                 if (current / project_storage.PROJECT_FILE_NAME).is_file():
                     store = open_launcher_project(current, console)
                 else:
-                    store = choose_launcher_project(console, "打开已有 ARKHE 项目（兼容旧格式）")
+                    store = choose_launcher_project(console, console.text("Open an existing ARKHE project (including legacy formats)"))
                 if store is not None:
                     run_project_menu_resilient(
                         store,
@@ -15193,7 +15199,7 @@ def run_project_launcher(
                 store = open_launcher_project(selected, console)
                 summary = launcher_cli.build_project_menu_summary(store)
                 if not summary.unfinished_run_ids:
-                    console.write("这个项目没有未完成的分析。")
+                    console.write(console.text("This project has no unfinished analyses."))
                     continue
                 selected_run = store.open_run(summary.unfinished_run_ids[0])
                 run_project_menu_resilient(
@@ -15213,7 +15219,7 @@ def run_project_launcher(
             OSError,
             ValueError,
         ) as error:
-            console.write(f"ARKHE 项目错误: {error}")
+            console.write(console.text("ARKHE project error: {}").format(error))
 
 
 def _run_legacy_project_launcher(console: launcher_cli.ConsoleAdapter) -> None:
@@ -15238,7 +15244,7 @@ def _run_legacy_project_launcher(console: launcher_cli.ConsoleAdapter) -> None:
                     root = resolve_launcher_project_path(request.project_root)
                     input_source = console.input_source_menu()
                     if input_source == "0":
-                        console.write("已取消创建项目；没有写入任何项目文件。")
+                        console.write(console.text("Project creation cancelled. No project files written."))
                         continue
                     pending_local_mapping = None
                     pending_accession_payload = None
@@ -15246,7 +15252,7 @@ def _run_legacy_project_launcher(console: launcher_cli.ConsoleAdapter) -> None:
                     if input_source in {"2", "4"}:
                         pending_local_mapping = console.local_fasta_mapping()
                         if pending_local_mapping is None:
-                            console.write("已取消创建项目；没有写入任何项目文件。")
+                            console.write(console.text("Project creation cancelled. No project files written."))
                             continue
                     else:
                         pending_accession_payload = collect_accession_payload(
@@ -15254,17 +15260,17 @@ def _run_legacy_project_launcher(console: launcher_cli.ConsoleAdapter) -> None:
                             input_source,
                         )
                         if pending_accession_payload is None:
-                            console.write("已取消创建项目；没有写入任何项目文件。")
+                            console.write(console.text("Project creation cancelled. No project files written."))
                             continue
                         pending_ncbi_email = resolve_ncbi_contact_email(console)
                         if pending_ncbi_email is None:
-                            console.write("已取消创建项目；没有写入任何项目文件。")
+                            console.write(console.text("Project creation cancelled. No project files written."))
                             continue
                     store = project_storage.ProjectStore(root)
                     project = store.create(request.project_name)
                     source_kind = "local_fasta" if input_source in {"2", "4"} else "accession"
                     remember_project_safely(root)
-                    console.write(f"项目已创建: {root}")
+                    console.write(console.text("Project created: {}").format(root))
                     console.write(f"Project ID: {project.project_id}")
                     run_project_input_flow(
                         store,
@@ -15276,7 +15282,7 @@ def _run_legacy_project_launcher(console: launcher_cli.ConsoleAdapter) -> None:
                     )
                     run_project_menu_resilient(store, console, run_mode=run_mode)
                 elif choice == "2":
-                    store = choose_launcher_project(console, "打开已有 ARKHE 项目（兼容旧格式）")
+                    store = choose_launcher_project(console, console.text("Open an existing ARKHE project (including legacy formats)"))
                     if store is not None:
                         run_project_menu_resilient(
                             store,
@@ -15307,7 +15313,7 @@ def _run_legacy_project_launcher(console: launcher_cli.ConsoleAdapter) -> None:
                 OSError,
                 ValueError,
             ) as error:
-                console.write(f"ARKHE 项目错误: {error}")
+                console.write(console.text("ARKHE project error: {}").format(error))
 
 
 def _require_writable_directory(path: Path) -> None:
@@ -15338,7 +15344,7 @@ def run_init_command(arguments: list[str] | None = None) -> project_storage.Proj
     _require_writable_directory(root)
     console = launcher_cli.ConsoleAdapter(language=current_language())
     if project_name is None:
-        project_name = console.prompt("请输入项目名称（0 取消）: ")
+        project_name = console.prompt(console.text("Enter project name (0 to cancel): "))
     if project_name == "0":
         raise launcher_cli.ApplicationExitRequested("0")
     if not project_name:
@@ -15346,7 +15352,7 @@ def run_init_command(arguments: list[str] | None = None) -> project_storage.Proj
     store = project_storage.ProjectStore(root)
     project = store.create(project_name)
     remember_project_safely(root)
-    console.write(f"ARKHE 项目已创建: {root}")
+    console.write(console.text("ARKHE project created: {}").format(root))
     return store
 
 
@@ -15817,7 +15823,7 @@ def run_status_command(arguments: list[str] | None = None) -> None:
     store = project_storage.ProjectStore(root)
     store.load()
     console = launcher_cli.ConsoleAdapter(language=current_language())
-    console.show_project_summary(launcher_cli.build_project_menu_summary(store))
+    console.show_project_summary(launcher_cli.build_project_menu_summary(store, language=console.language))
 
 
 def arguments_use_project_launcher(arguments: argparse.Namespace) -> bool:

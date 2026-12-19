@@ -202,7 +202,7 @@ class CliUx055Tests(unittest.TestCase):
             PUBLIC_MAIN,
             "_application_main",
             side_effect=KeyboardInterrupt,
-        ), patch("sys.stdout", output):
+        ), patch("sys.stdout", output), patch.dict(os.environ, ARKHE_LANGUAGE="zh-CN"):
             PUBLIC_MAIN.main(["--project-root", "/unused/project"])
 
         rendered = output.getvalue()
@@ -380,7 +380,7 @@ class CliUx055Tests(unittest.TestCase):
             root.mkdir()
             answers = iter(("p", "Offline Project", "1", "TEST0001.2", "", "5"))
             output: list[str] = []
-            adapter = ConsoleAdapter(lambda _prompt: next(answers), output.append)
+            adapter = ConsoleAdapter(lambda _prompt: next(answers), output.append, language="zh-CN")
             previous_cwd = Path.cwd()
             try:
                 os.chdir(root)
@@ -413,7 +413,7 @@ class CliUx055Tests(unittest.TestCase):
             root.mkdir()
             answers = iter(("p", "Review Only", "1", "TEST0003.1", "", "5"))
             output: list[str] = []
-            adapter = ConsoleAdapter(lambda _prompt: next(answers), output.append)
+            adapter = ConsoleAdapter(lambda _prompt: next(answers), output.append, language="zh-CN")
             previous_cwd = Path.cwd()
             try:
                 os.chdir(root)
@@ -445,7 +445,7 @@ class CliUx055Tests(unittest.TestCase):
             root.mkdir()
             answers = iter(("p", "Declined", "1", "TEST0001.2", "", "n", "5"))
             output: list[str] = []
-            adapter = ConsoleAdapter(lambda _prompt: next(answers), output.append)
+            adapter = ConsoleAdapter(lambda _prompt: next(answers), output.append, language="zh-CN")
             previous_cwd = Path.cwd()
             try:
                 os.chdir(root)

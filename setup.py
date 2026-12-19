@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 
 setup(
     name="arkhe-phylo",
-    version="0.7.0.dev1",
+    version="0.7.0",
     description=(
         "Project-oriented reproducible integrative taxonomy analysis framework"
     ),

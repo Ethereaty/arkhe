@@ -319,7 +319,7 @@ def _dispatch(argv: list[str] | None = None) -> None:
         try:
             _application_main([command, *arguments])
         except KeyboardInterrupt:
-            print("\n已中断，已退出 ARKHE。")
+            print(translate("\nInterrupted. Exited ARKHE."))
         return
     print(f"{APPLICATION_NAME}: unknown command {command!r}", file=sys.stderr)
     print("Run 'arkhe --help' to see available commands.", file=sys.stderr)

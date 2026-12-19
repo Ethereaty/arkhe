@@ -5,7 +5,8 @@ type: software
 authors:
   - family-names: "Zhong"
     given-names: "Qi"
-version: "0.7.0.dev1"
+version: "0.7.0"
+date-released: 2026-12-19
 license: MIT
 abstract: "A project-oriented, reproducible terminal workflow for multi-gene phylogenetic inference."
 keywords:

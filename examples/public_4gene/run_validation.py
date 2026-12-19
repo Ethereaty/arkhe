@@ -284,8 +284,7 @@ def main():
         create = [sys.executable, "-m", "arkhe", "analysis", "new", "--type", "multilocus",
                   "--goal", "maximum_likelihood", "--project-root", str(project), "--bootstrap-repository",
                   "--analysis-id", analysis_id,
-                  "--parameters", str(parameter_path), "--genetic-code", "9", "--resource-preset", "CUSTOM_1",
-                  "--no-execute"]
+                  "--parameters", str(parameter_path), "--genetic-code", "9", "--resource-preset", "CUSTOM_1"]
         execute("analysis-create", create, attempt)
         snapshot = json.loads((run_dir / "dataset_snapshot.json").read_text(encoding="utf-8"))
         summary["dataset_snapshot"] = {

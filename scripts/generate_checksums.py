@@ -15,6 +15,10 @@ EXCLUDED_SOURCE_DIRECTORIES = {
     ".pytest_cache",
     ".ruff_cache",
     ".venv",
+    "venv",
+    "env",
+    "pipcache",
+    ".pip-cache",
     "__pycache__",
     "build",
     "dist",
@@ -36,7 +40,7 @@ def source_files(root: Path) -> tuple[Path, ...]:
     for path in root.rglob("*"):
         if not path.is_file() or path.is_symlink():
             continue
-        if path.name in EXCLUDED_SOURCE_FILES:
+        if path.name in EXCLUDED_SOURCE_FILES or path.name == ".env" or path.name.startswith(".env."):
             continue
         relative = path.relative_to(root)
         if relative.as_posix() == "SHA256SUMS":

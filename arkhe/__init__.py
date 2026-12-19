@@ -101,11 +101,14 @@ def application_main(arguments: Sequence[str] | None = None) -> None:
 
     main(list(arguments or ()))
 
+__version__ = ARKHE_VERSION
+
 __all__ = [
     "APPLICATION_NAME",
     "APPLICATION_NAME_ZH",
     "APPLICATION_TAGLINE",
     "ARKHE_VERSION",
+    "__version__",
     "PROJECT_FORMAT_VERSION",
     "application_main",
     "version_text",

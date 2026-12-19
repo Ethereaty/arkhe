@@ -2,7 +2,18 @@
 
 All notable changes to ARKHE are documented here.
 
-## Unreleased
+## 0.7.0 (2026-12-19)
+
+Changes since the first public development build (0.7.0.dev1)
+
+- Added two offline, single-marker examples from the European Nucleotide Archive. Five fruit fly records use invertebrate mitochondrial translation table 5 and five primate records use vertebrate mitochondrial table 2. Both workflows select the table from the annotations and run through tree inference. A mixed set requires an explicit choice. The primate run produced model-boundary warnings. These checks cover workflow execution, not the biological accuracy of the trees.
+- Fixed cytochrome c oxidase subunit I (COI) recognition in mitochondrial records. Product names ending in subunit I or 1 now match without selecting subunits II or III.
+- Fixed codon back-translation when MAFFT omits a terminal stop symbol. ARKHE now records and removes the terminal stop and its codon before protein alignment, preserving the original input and checks for internal stops.
+- Removed the obsolete `--no-execute` option from the four-gene example so it can create an analysis again.
+- Custom runs no longer receive an automatic recommendation for use as formal results, including when the metadata audit fails.
+- Updated legacy prompts, error messages, summaries and saved resource labels to follow the selected interface language. The MrBayes preset menu now describes the preset sources without assuming a taxonomic group.
+
+## Earlier development history
 
 ### Pre-publication usability review (2026-12-10)
 

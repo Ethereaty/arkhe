@@ -1,8 +1,15 @@
-# Validation scope: 0.7.0.dev1
+# Validation scope: 0.7.0
 
 ARKHE is a research workflow and provenance layer, not a new alignment,
 phylogenetic-inference, or species-delimitation algorithm. MAFFT, ClipKIT,
 IQ-TREE and MrBayes remain the scientific engines and must be credited.
+
+The 0.7.0 examples exercise automatic mitochondrial code selection in
+[fruit flies](../examples/arthropoda/README.md) (table 5) and
+[primates](../examples/vertebrata/README.md) (table 2). Both use COI alone.
+The primate run produced model-boundary warnings in IQ-TREE.
+The [four-gene case study](public_case_study.md) and its frozen reference
+outputs document the original development build.
 
 ## What the integrity fixes enforce
 
@@ -77,7 +84,7 @@ count guarantees convergence.
   matching a small test case is not a general guarantee across platforms or
   numerical environments.
 - Public GitHub availability, a formal release, a DOI and external adoption are
-  separate events. This development checkout does not imply any has occurred.
+  separate events. Check the release and archive records separately.
 
 Before publicly promoting a stable release, run the documented example from a
 clean checkout on each supported platform, retain the logs and failures, review

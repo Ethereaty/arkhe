@@ -91,10 +91,12 @@ settings with `--parameters`.
 example does not depend on downloads. See its
 [README](examples/public_4gene/README.md) for the commands.
 
-## What to keep in mind
+The [fruit fly](examples/arthropoda/README.md) and
+[primate](examples/vertebrata/README.md) examples use COI alone. They check
+automatic selection of mitochondrial translation tables 5 and 2, respectively,
+and show how ARKHE handles conflicting annotations.
 
-ARKHE is a young tool written by one person, and version **0.7.0.dev1** is a
-development release.
+## What to keep in mind for ARKHE 0.7.0
 
 - The multigene workflow is the main, tested path. ASAP and bPTP integration
   is still experimental.

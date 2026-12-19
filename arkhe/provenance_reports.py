@@ -449,7 +449,7 @@ def _result_status(workflow: ResolvedWorkflow, actual: Mapping[str, Any], overal
         return "FORMAL_COMPLETE", True
     if label == "FORMAL_CANDIDATE" and has_mrbayes and not converged:
         return "FORMAL_EXECUTION_COMPLETED_BUT_MCMC_NOT_CONVERGED", False
-    return label, label not in {"TEST", "EXPLORATORY"}
+    return label, label not in {"TEST", "EXPLORATORY", "CUSTOM"}
 
 
 def _technical_execution_state(

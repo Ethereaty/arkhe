@@ -10,7 +10,7 @@ APPLICATION_TAGLINE = (
     "Project-oriented reproducible integrative taxonomy analysis."
 )
 APPLICATION_NAME_ZH = "ARKHE 整合分类学分析框架"
-ARKHE_VERSION = "0.7.0.dev1"
+ARKHE_VERSION = "0.7.0"
 PROJECT_FORMAT_VERSION = 2
 LEGACY_PROJECT_FORMAT_VERSION = 1
 

@@ -32,7 +32,7 @@ from .saturation import (
 from .mrbayes_continue import ContinueCandidate, discover_continue_candidate
 from .brand import APPLICATION_NAME, APPLICATION_NAME_ZH, APPLICATION_TAGLINE
 from .resource_settings import RESOURCE_LABELS, make_iqtree_resource_setting
-from .i18n import ENGLISH, SIMPLIFIED_CHINESE, normalize_language, translate
+from .i18n import ENGLISH, SIMPLIFIED_CHINESE, display_settings, normalize_language, translate
 
 
 WorkflowDisplayState = Literal["complete", "active", "attention", "pending"]
@@ -237,6 +237,7 @@ def _current_run_summary(
 def build_project_menu_summary(
     store: project_storage.ProjectStore,
     current_run_id: str | None = None,
+    *, language: str | None = None,
 ) -> ProjectMenuSummary:
     """Build a read-only dashboard from already-persisted planner/run records."""
     project = store.load()
@@ -251,7 +252,7 @@ def build_project_menu_summary(
     try:
         metadata = taxa_metadata.read_taxa_tsv(store.taxon_metadata_path(project))
     except taxa_metadata.TaxaError as error:
-        metadata_notice = f"taxa.tsv 无法读取: {error}"
+        metadata_notice = translate("Cannot read taxa.tsv: {}", language).format(error)
     else:
         taxa_count = len(metadata.records)
         ingroup_count = len(metadata.taxa_for_role("ingroup"))
@@ -259,8 +260,7 @@ def build_project_menu_summary(
         focal_count = len(metadata.focal_taxa)
         if metadata.definition_issues:
             metadata_notice = (
-                f"taxa.tsv 有 {len(metadata.definition_issues)} 个重复或冲突问题，"
-                "请运行 metadata 审计。"
+                translate("taxa.tsv has {} duplicate or conflicting definitions. Run the metadata audit.", language).format(len(metadata.definition_issues))
             )
 
     configured_gene_names = {gene.gene_name for gene in project.genes}
@@ -439,7 +439,7 @@ def build_project_menu_summary(
         recommendation=(
             STEP_LABELS.get(str(recommended_step), str(recommended_step))
             if recommended_step
-            else "选择“新建自动执行任务”，或先添加序列数据。"
+            else translate("Create a guided workflow or add sequences first.", language)
         ),
         metadata_notice=metadata_notice,
         warning_count=len(warnings) if isinstance(warnings, list) else 0,
@@ -596,18 +596,18 @@ class ConsoleAdapter:
         known_path: Path,
         current_path: Path,
     ) -> Literal["moved", "clone", "cancel"]:
-        self.write("\n检测到同一 project_id 出现在不同路径:")
+        self.write(self.text("\nThe same project_id was found at different paths:"))
         self.write(f"- project_id: {project_id}")
-        self.write(f"- 已登记路径: {known_path}")
-        self.write(f"- 当前路径: {current_path}")
-        self.write("1. 这是原项目移动后的新路径")
-        self.write("2. 将此副本登记为独立新项目")
-        self.write("0. 取消")
+        self.write(self.text("- Registered path: {}").format(known_path))
+        self.write(self.text("- Current path: {}").format(current_path))
+        self.write(self.text("1. Use this as the original project's new location"))
+        self.write(self.text("2. Register this copy as a separate project"))
+        self.write(self.text("0. Cancel"))
         return {
             "1": "moved",
             "2": "clone",
             "0": "cancel",
-        }[self._choice("请选择: ", {"0", "1", "2"})]
+        }[self._choice(self.text("Select: "), {"0", "1", "2"})]
 
     def new_project_request(
         self,
@@ -990,16 +990,16 @@ class ConsoleAdapter:
     ) -> str | None:
         if matches:
             self.write(
-                f"文件名同时像多个基因（{', '.join(matches)}）: {path.name}"
+                self.text("Filename matches multiple genes ({}): {}").format(', '.join(matches), path.name)
             )
         else:
-            self.write(f"无法从文件名识别基因: {path.name}")
-        self.write("请指定这个文件属于哪个基因：")
+            self.write(self.text("Cannot identify the gene from the filename: {}").format(path.name))
+        self.write(self.text("Select the gene for this file:"))
         for index, gene in enumerate(project_storage.DEFAULT_GENE_NAMES, start=1):
             self.write(f"{index}. {gene}")
-        self.write("0. 跳过这个文件")
+        self.write(self.text("0. Skip this file"))
         selected = self._choice(
-            "请选择: ",
+            self.text("Select: "),
             {"0"}
             | {
                 str(index)
@@ -1007,7 +1007,7 @@ class ConsoleAdapter:
             },
         )
         if selected == "0":
-            self.write(f"已跳过: {path}")
+            self.write(self.text("Skipped: {}").format(path))
             return None
         return project_storage.DEFAULT_GENE_NAMES[int(selected) - 1]
 
@@ -1023,7 +1023,7 @@ class ConsoleAdapter:
         try:
             parts = shlex.split(value)
         except ValueError as error:
-            self.write(f"无法读取路径：{error}。请重新粘贴。")
+            self.write(self.text("Cannot read path {}. Paste it again.").format(error))
             return None
         if not parts:
             return ()
@@ -1036,7 +1036,7 @@ class ConsoleAdapter:
         try:
             children = tuple(sorted(directory.iterdir()))
         except OSError as error:
-            self.write(f"无法读取文件夹 {directory}: {error}")
+            self.write(self.text("Cannot read directory {}: {}").format(directory, error))
             return None
         for child in children:
             try:
@@ -1051,34 +1051,33 @@ class ConsoleAdapter:
                     if nested.is_file() and nested.suffix.casefold() in suffixes
                 )
             except OSError as error:
-                self.write(f"已跳过无法读取的路径 {child}: {error}")
+                self.write(self.text("Skipping unreadable path {}: {}").format(child, error))
         if not candidates:
             self.write(
-                "这个文件夹中没有找到 FASTA"
-                f"（已检查当前层和下一层）: {directory}"
+                self.text("No FASTA files in this directory or its immediate subdirectories: {}").format(directory)
             )
         return tuple(candidates)
 
     def _local_focal_files_input(self) -> dict[str, str] | None:
         """Collect and merge local focal FASTA files without leaving this screen."""
-        self.write("\n添加本地目标物种 FASTA")
-        self.write("可粘贴一个文件夹，或一个/多个 FASTA 文件路径。")
-        self.write("文件夹会检查当前层和下一层；可以连续添加多次。")
-        self.write("文件名中的 COI/CO1/COX1、16S、18S、28S 会自动识别。")
-        self.write("添加完成后按空回车；输入 0 取消。")
+        self.write(self.text("\nAdd local focal FASTA files"))
+        self.write(self.text("Paste a directory or one or more FASTA file paths."))
+        self.write(self.text("Each search includes immediate subdirectories. You can add more paths."))
+        self.write(self.text("Filenames containing COI/CO1/COX1, 16S, 18S or 28S are recognized automatically."))
+        self.write(self.text("Press Enter when done or type 0 to cancel."))
         grouped: dict[str, list[tuple[Path, str]]] = {
             gene: [] for gene in project_storage.DEFAULT_GENE_NAMES
         }
         seen: set[Path] = set()
         suffixes = {".fa", ".fas", ".fasta", ".fna"}
         while True:
-            raw_value = self.prompt("FASTA 文件或文件夹路径: ")
+            raw_value = self.prompt(self.text("FASTA file or directory: "))
             if raw_value == "0":
                 return None
             if not raw_value:
                 if any(grouped.values()):
                     break
-                self.write("尚未添加 FASTA；请粘贴路径，或输入 0 取消。")
+                self.write(self.text("No FASTA added. Paste a path or enter 0 to cancel."))
                 continue
             submitted = self._paths_from_focal_entry(raw_value)
             if submitted is None:
@@ -1088,10 +1087,10 @@ class ConsoleAdapter:
                 try:
                     exists = path.exists()
                 except (OSError, ValueError) as error:
-                    self.write(f"无法检查路径 {path}: {error}")
+                    self.write(self.text("Cannot inspect path {}: {}").format(path, error))
                     continue
                 if not exists:
-                    self.write(f"路径不存在，请重新粘贴: {path}")
+                    self.write(self.text("Path does not exist. Paste it again: {}").format(path))
                     continue
                 if path.is_dir():
                     discovered = self._fasta_files_from_directory(path)
@@ -1099,10 +1098,10 @@ class ConsoleAdapter:
                         candidates.extend(discovered)
                     continue
                 if not path.is_file():
-                    self.write(f"不是可读取的文件或文件夹: {path}")
+                    self.write(self.text("Not a readable file or directory: {}").format(path))
                     continue
                 if path.suffix.casefold() not in suffixes:
-                    self.write(f"不是支持的 FASTA 文件，已跳过: {path}")
+                    self.write(self.text("Skipping unsupported FASTA file: {}").format(path))
                     continue
                 candidates.append(path)
             for path in candidates:
@@ -1111,15 +1110,15 @@ class ConsoleAdapter:
                 except OSError:
                     identity = path.absolute()
                 if identity in seen:
-                    self.write(f"已添加过，已跳过重复文件: {path}")
+                    self.write(self.text("Skipping duplicate file: {}").format(path))
                     continue
                 try:
                     text = path.read_text(encoding="utf-8-sig")
                 except (OSError, UnicodeError) as error:
-                    self.write(f"无法读取 FASTA {path}: {error}")
+                    self.write(self.text("Cannot read FASTA {}: {}").format(path, error))
                     continue
                 if not text.strip():
-                    self.write(f"FASTA 文件为空，已跳过: {path}")
+                    self.write(self.text("Skipping empty FASTA file: {}").format(path))
                     continue
                 matches = self._local_focal_gene_matches(path)
                 gene = matches[0] if len(matches) == 1 else self._local_focal_gene_choice(
@@ -1130,15 +1129,15 @@ class ConsoleAdapter:
                     continue
                 grouped[gene].append((path, text))
                 seen.add(identity)
-                self.write(f"已添加 {gene}: {path}")
+                self.write(self.text("Added {}: {}").format(gene, path))
 
-        self.write("\n本地目标物种 FASTA 摘要")
+        self.write(self.text("\nLocal focal FASTA summary"))
         values: dict[str, str] = {}
         for gene in project_storage.DEFAULT_GENE_NAMES:
             entries = grouped[gene]
             if not entries:
                 continue
-            self.write(f"- {gene}: {len(entries)} 个文件")
+            self.write(self.text("- {}: {} file(s)").format(gene, len(entries)))
             for path, _text in entries:
                 self.write(f"  - {path}")
             values[gene] = "\n".join(
@@ -1151,15 +1150,15 @@ class ConsoleAdapter:
         choices: Iterable[ProjectChoice],
     ) -> Path | None:
         available = tuple(choices)
-        self.write("\n最近使用的项目")
+        self.write(self.text("\nRecent projects"))
         if not available:
-            self.write("没有可用的最近项目。")
+            self.write(self.text("No recent projects available."))
             return None
         for index, choice in enumerate(available, start=1):
             self.write(f"{index}. {choice.project_name} | {choice.path}")
-        self.write("0. 返回")
+        self.write(self.text("0. Back"))
         selected = self._choice(
-            "请选择: ",
+            self.text("Select: "),
             {str(index) for index in range(1, len(available) + 1)} | {"0"},
         )
         if selected == "0":
@@ -1175,24 +1174,24 @@ class ConsoleAdapter:
         self.write(f"\n{title}")
         if available:
             for index, choice in enumerate(available, start=1):
-                run_text = choice.last_run_id or "无 run"
+                run_text = choice.last_run_id or self.text("no run")
                 self.write(
-                    f"{index}. {choice.project_name} | {choice.path} | 最近: {run_text}"
+                    self.text("{}. {} @ {} - Latest: {}").format(index, choice.project_name, choice.path, run_text)
                 )
-            self.write("P. 输入其他项目路径")
-            self.write("0. 返回")
+            self.write(self.text("P. Enter another project path"))
+            self.write(self.text("0. Back"))
             allowed = {str(index) for index in range(1, len(available) + 1)} | {
                 "p",
                 "0",
             }
-            selected = self._choice("请选择: ", allowed)
+            selected = self._choice(self.text("Select: "), allowed)
             if selected == "0":
                 return None
             if selected != "p":
                 return available[int(selected) - 1].path
         else:
-            self.write("没有可用的最近项目。")
-        raw_path = self.prompt("项目文件夹路径（0 返回）: ")
+            self.write(self.text("No recent projects available."))
+        raw_path = self.prompt(self.text("Project directory (0 to return): "))
         if raw_path == "0":
             return None
         cleaned_path = self._clean_path(raw_path)
@@ -1297,10 +1296,7 @@ class ConsoleAdapter:
         for row in summary.workflow:
             self.write(f"{symbols[row.state]} {workflow_labels.get(row.label, row.label)}")
         self.write("")
-        recommendation = summary.recommendation
-        if self.language == ENGLISH and any("\u4e00" <= char <= "\u9fff" for char in recommendation):
-            recommendation = "Create a guided workflow, or add sequence data first."
-        self.write(self.local("Recommended next step: ", "建议下一步: ") + recommendation)
+        self.write(self.local("Recommended next step: ", "建议下一步: ") + summary.recommendation)
         if summary.warning_count or summary.blocked_count:
             self.write(
                 self.local(
@@ -1333,12 +1329,12 @@ class ConsoleAdapter:
                 self.write(f"- {reason}")
 
     def show_workflow_plan(self, plan: WorkflowPlan) -> None:
-        self.write("\n本次计划：")
+        self.write(self.text("\nWorkflow plan:"))
         for step_id in plan.reusable_steps:
-            self.write(f"✓ 已完成并复用：{STEP_LABELS[step_id]}")
+            self.write(self.text("✓ Completed and reused: {}").format(STEP_LABELS[step_id]))
         for step_id in plan.planned_steps:
-            self.write(f"→ 将运行：{STEP_LABELS[step_id]}")
-        self.write("\n自动选用的输入：")
+            self.write(self.text("→ Will run: {}").format(STEP_LABELS[step_id]))
+        self.write(self.text("\nAutomatically selected inputs:"))
         if plan.recommended_next_step:
             artifact_ids = plan.selected_artifacts.get(plan.recommended_next_step, ())
             if artifact_ids:
@@ -1348,7 +1344,7 @@ class ConsoleAdapter:
                     path = detail.get("path") or artifact_id
                     self.write(f"- {gene}: {path}")
             else:
-                self.write("- 当前步骤没有可自动选择的有效 artifact")
+                self.write(self.text("- No valid artifact available for this step"))
         self.write(f"\nWarnings: {len(plan.warnings)}")
         for warning in plan.warnings:
             self.write(f"- {warning}")
@@ -1356,30 +1352,30 @@ class ConsoleAdapter:
         for reason in plan.blocking_reasons:
             self.write(f"- {STEP_LABELS.get(reason.step_id, reason.step_id)}: {reason.reason}")
             if reason.resolution:
-                self.write(f"  解决：{reason.resolution}")
-        self.write(f"输出目录：{plan.output_dir}")
+                self.write(self.text("  Resolution: {}").format(reason.resolution))
+        self.write(self.text("Output directory: {}").format(plan.output_dir))
 
     def confirm_workflow_plan(self, plan: WorkflowPlan) -> WorkflowPlanChoice:
         """Show the overall plan and collect exactly one plan-level decision."""
         self.show_workflow_plan(plan)
-        self.write("\n1. 开始执行")
-        self.write("2. 修改本次计划")
-        self.write("3. 查看文件来源")
-        self.write("0. 取消")
-        selected = self._choice("请选择: ", {"0", "1", "2", "3", "4"})
+        self.write(self.text("\n1. Start execution"))
+        self.write(self.text("2. Edit this plan"))
+        self.write(self.text("3. View file sources"))
+        self.write(self.text("0. Cancel"))
+        selected = self._choice(self.text("Select: "), {"0", "1", "2", "3", "4"})
         return WorkflowPlanChoice(
             {"0": "cancel", "1": "start", "2": "modify", "3": "sources", "4": "cancel"}[selected]
         )
 
     def show_artifact_sources(self, plan: WorkflowPlan) -> None:
-        self.write("\nArtifact 来源链：")
+        self.write(self.text("\nArtifact lineage:"))
         selected_ids = {
             artifact_id
             for values in plan.selected_artifacts.values()
             for artifact_id in values
         }
         if not selected_ids:
-            self.write("当前计划尚未选中 artifact。")
+            self.write(self.text("No artifact selected in this plan."))
             return
         for artifact_id in sorted(selected_ids):
             lineage = plan.artifact_lineage.get(artifact_id, ())
@@ -1394,19 +1390,19 @@ class ConsoleAdapter:
             return ArtifactCandidateChoice(
                 "recommended", selection.recommended.artifact_id
             )
-        self.write("\n找到多个候选 artifact：")
+        self.write(self.text("\nMultiple candidate artifacts found:"))
         for index, artifact in enumerate(selection.candidates, start=1):
             marker = " [recommended]" if artifact == selection.recommended else ""
             self.write(
                 f"{index}. {artifact.gene or '-'} | {artifact.artifact_type} | "
                 f"{artifact.path} | run={artifact.run_id}{marker}"
             )
-        self.write("\n1. 使用推荐的最新有效文件")
-        self.write("2. 从已有 artifact 中选择")
-        self.write("3. 导入外部文件")
-        self.write("4. 查看各候选来源")
-        self.write("0. 取消")
-        action = self._choice("请选择: ", {"0", "1", "2", "3", "4", "5"})
+        self.write(self.text("\n1. Use the recommended latest valid file"))
+        self.write(self.text("2. Choose an existing artifact"))
+        self.write(self.text("3. Import an external file"))
+        self.write(self.text("4. View candidate sources"))
+        self.write(self.text("0. Cancel"))
+        action = self._choice(self.text("Select: "), {"0", "1", "2", "3", "4", "5"})
         if action == "1":
             return ArtifactCandidateChoice(
                 "recommended",
@@ -1417,13 +1413,13 @@ class ConsoleAdapter:
                 "0",
                 *(str(index) for index in range(1, len(selection.candidates) + 1)),
             }
-            selected = self._choice("候选编号（0 取消）: ", allowed)
+            selected = self._choice(self.text("Candidate number (0 to cancel): "), allowed)
             if selected == "0":
                 return ArtifactCandidateChoice("cancel")
             artifact = selection.candidates[int(selected) - 1]
             return ArtifactCandidateChoice("existing", artifact.artifact_id)
         if action == "3":
-            value = self._clean_path(self.prompt("外部文件路径: "))
+            value = self._clean_path(self.prompt(self.text("External file path: ")))
             return ArtifactCandidateChoice(
                 "import",
                 external_path=Path(value).expanduser() if value else None,
@@ -1476,32 +1472,32 @@ class ConsoleAdapter:
         return "0" if selected == "0" else entries[int(selected) - 1][0]
 
     def show_mrbayes_continue_candidate(self, candidate: ContinueCandidate) -> None:
-        self.write("\n发现可继续任务:")
+        self.write(self.text("\nResumable task found:"))
         self.write(f"- run_id: {candidate.run_id}")
-        self.write(f"- 当前已运行代数: {candidate.current_generation}")
-        self.write(f"- 最后保存代数: {candidate.last_saved_generation}")
+        self.write(self.text("- Generations run: {}").format(candidate.current_generation))
+        self.write(self.text("- Last saved generation: {}").format(candidate.last_saved_generation))
         self.write(f"- ASDSF: {candidate.asdsf}")
         self.write(f"- average PSRF: {candidate.average_psrf}")
         self.write(f"- minimum ESS: {candidate.minimum_ess}")
-        self.write("- 输入、partition、模型、nruns、nchains 与 checkpoint: 已验证")
+        self.write(self.text("- Inputs, partitions, model, nruns, nchains and checkpoint verified"))
 
     def mrbayes_additional_generations(self) -> int | None:
-        self.write("\n明确选择追加代数:")
-        self.write("1. 追加 1,000,000 代")
-        self.write("2. 追加 5,000,000 代")
-        self.write("3. 追加 10,000,000 代")
-        self.write("4. 自定义追加代数")
-        self.write("0. 取消")
-        selected = self._choice("请选择: ", {"0", "1", "2", "3", "4"})
+        self.write(self.text("\nSelect additional generations:"))
+        self.write(self.text("1. Add 1,000,000 generations"))
+        self.write(self.text("2. Add 5,000,000 generations"))
+        self.write(self.text("3. Add 10,000,000 generations"))
+        self.write(self.text("4. Custom generation count"))
+        self.write(self.text("0. Cancel"))
+        selected = self._choice(self.text("Select: "), {"0", "1", "2", "3", "4"})
         if selected == "0":
             return None
         if selected in {"1", "2", "3"}:
             return {"1": 1_000_000, "2": 5_000_000, "3": 10_000_000}[selected]
-        raw = self.prompt("自定义追加代数: ")
+        raw = self.prompt(self.text("Additional generations: "))
         try:
             value = int(raw)
         except ValueError:
-            self.write("追加代数必须为正整数。")
+            self.write(self.text("Enter a positive integer."))
             return None
         return value if value > 0 else None
 
@@ -1680,16 +1676,16 @@ class ConsoleAdapter:
         return "CUSTOM" if int(selected) == len(values) + 1 else values[int(selected) - 1].preset_id
 
     def iqtree_custom_parameters(self) -> dict[str, object]:
-        model = self.prompt("模型方案 [MFP+MERGE]: ") or "MFP+MERGE"
+        model = self.prompt(self.text("Model scheme [MFP+MERGE]: ")) or "MFP+MERGE"
         if model == "0":
             raise WorkflowSetupCancelled()
-        sh_text = self.prompt("SH-aLRT 次数 [不计算]: ")
+        sh_text = self.prompt(self.text("SH-aLRT replicates [disabled]: "))
         if sh_text == "0":
             raise WorkflowSetupCancelled()
-        ufboot_text = self.prompt("UFBoot 次数 [1000]: ") or "1000"
+        ufboot_text = self.prompt(self.text("UFBoot replicates [1000]: ")) or "1000"
         if ufboot_text == "0":
             raise WorkflowSetupCancelled()
-        bnni = self.yes_no("启用 BNNI？", default=False)
+        bnni = self.yes_no(self.text("Enable BNNI?"), default=False)
         try:
             return {
                 "model": model,
@@ -1698,7 +1694,7 @@ class ConsoleAdapter:
                 "bnni": bnni,
             }
         except ValueError as error:
-            raise ValueError("IQ-TREE 自定义次数必须是整数") from error
+            raise ValueError(self.text("IQ-TREE replicate counts must be integers")) from error
 
     def mrbayes_preset(self) -> str:
         self.write(self.local("\nMrBayes preset", "\nMrBayes 运行档位"))
@@ -1714,7 +1710,7 @@ class ConsoleAdapter:
                     "see documentation for convergence checks | source: ",
                     f"{self.text(preset.publication_use)} | 运行后: {self.text(preset.still_check)} | 来源: ",
                 )
-                + "MrBayes official + Polycladida papers + ARKHE policy"
+                + self.local("MrBayes documentation and ARKHE presets", "MrBayes 文档与 ARKHE 预设")
             )
         self.write(f"{len(values) + 1}. " + self.local("Advanced custom", "高级自定义"))
         self.write(self.local("0. Cancel", "0. 取消"))
@@ -1743,23 +1739,23 @@ class ConsoleAdapter:
                     raise WorkflowSetupCancelled()
                 values[name] = float(raw) if name == "burninfrac" else int(raw)
         except ValueError as error:
-            raise ValueError("MrBayes 自定义参数格式无效") from error
+            raise ValueError(self.text("Invalid custom MrBayes parameters")) from error
         return values
 
     def resource_preset(self) -> str:
-        self.write("\n请选择 IQ-TREE 资源设置（不会改变科学模型）:")
+        self.write(self.text("\nSelect IQ-TREE resources (model unchanged):"))
         ordered = ("AUTO", "MAX_8", "MAX_12", "MAX_16")
         descriptions = {
-            "AUTO": "由 IQ-TREE 自行测试，不设 ARKHE 人为上限",
-            "MAX_8": "自动测试，但最多 8 核",
-            "MAX_12": "自动测试，但最多 12 核（推荐）",
-            "MAX_16": "自动测试，但最多 16 核",
+            "AUTO": self.text("Let IQ-TREE test thread counts without an ARKHE cap"),
+            "MAX_8": self.text("Automatic, up to 8 cores"),
+            "MAX_12": self.text("Automatic, up to 12 cores (recommended)"),
+            "MAX_16": self.text("Automatic, up to 16 cores"),
         }
         for index, preset_id in enumerate(ordered, start=1):
-            self.write(f"{index}. {self.text(RESOURCE_LABELS[preset_id][0])}：{descriptions[preset_id]}")
-        self.write("5. 自定义正整数上限")
-        self.write("0. 取消")
-        selected = self._choice("请选择 [3]: ", {"", "0", "1", "2", "3", "4", "5"})
+            self.write(f"{index}. {self.text(RESOURCE_LABELS[preset_id][0])}: {descriptions[preset_id]}")
+        self.write(self.text("5. Custom positive integer limit"))
+        self.write(self.text("0. Cancel"))
+        selected = self._choice(self.text("Select [3]: "), {"", "0", "1", "2", "3", "4", "5"})
         if selected == "0":
             raise WorkflowSetupCancelled()
         if not selected:
@@ -1767,7 +1763,7 @@ class ConsoleAdapter:
         if selected != "5":
             return ordered[int(selected) - 1]
         while True:
-            raw = self.prompt("IQ-TREE 最大线程数: ")
+            raw = self.prompt(self.text("Maximum IQ-TREE threads: "))
             if raw == "0":
                 raise WorkflowSetupCancelled()
             try:
@@ -1777,36 +1773,36 @@ class ConsoleAdapter:
                 self.write(str(error))
                 continue
             if setting.warning:
-                self.write("警告: " + setting.warning)
+                self.write(self.text("Warning: ") + setting.warning)
             return setting.preset_id
 
     def mrbayes_serial_fallback(self) -> str:
-        self.write("\nMPI MrBayes 未通过验证。串行版本通常会明显更慢。")
-        self.write("1. 修复或安装 MPI 版本（停止创建任务并查看 arkhe tools）")
-        self.write("2. 明确使用串行版本继续")
-        self.write("0. 取消")
+        self.write(self.text("\nMPI MrBayes failed validation. Serial execution is usually much slower."))
+        self.write(self.text("1. Repair or install MPI support (stop setup and see arkhe tools)"))
+        self.write(self.text("2. Continue with serial execution"))
+        self.write(self.text("0. Cancel"))
         return {"0": "cancel", "1": "repair", "2": "serial", "3": "cancel"}[
-            self._choice("请选择: ", {"0", "1", "2", "3"})
+            self._choice(self.text("Select: "), {"0", "1", "2", "3"})
         ]
 
     def show_resolved_workflow(self, workflow: ResolvedWorkflow) -> None:
-        self.write("\n完整任务单")
-        self.write(f"分析目标: {workflow.source.analysis_target.value}")
+        self.write(self.text("\nComplete workflow"))
+        self.write(self.text("Analysis goal: {}").format(workflow.source.analysis_target.value))
         for index, step in enumerate(workflow.steps, start=1):
-            marker = " [自动补充前置]" if step in workflow.auto_added_steps else ""
+            marker = self.text(" [automatic prerequisite]") if step in workflow.auto_added_steps else ""
             self.write(f"{index}. {step}{marker}")
         if workflow.reusable_artifact_ids:
-            self.write("复用已验证 artifact: " + ", ".join(workflow.reusable_artifact_ids))
+            self.write(self.text("Reuse validated artifacts: ") + ", ".join(workflow.reusable_artifact_ids))
         iqtree_resource = workflow.resolved_parameters.get("resource")
         if isinstance(iqtree_resource, dict) and "iqtree" in workflow.steps:
             self.write(
-                "IQ-TREE 资源: " + str(iqtree_resource.get("label"))
-                + "；实际线程由 IQ-TREE 自动选择"
+                self.text("IQ-TREE resources: ") + str(display_settings(iqtree_resource, self.language).get("label"))
+                + self.text(". IQ-TREE selects the actual thread count automatically")
             )
         mrbayes_resource = workflow.resolved_parameters.get("mrbayes_resource")
         if isinstance(mrbayes_resource, dict) and "mrbayes" in workflow.steps:
             self.write(
-                "MrBayes 资源: build=" + str(mrbayes_resource.get("build"))
+                self.text("MrBayes resources: build=") + str(mrbayes_resource.get("build"))
                 + ", nruns=" + str(mrbayes_resource.get("nruns"))
                 + ", nchains=" + str(mrbayes_resource.get("nchains"))
                 + ", total_chains=" + str(mrbayes_resource.get("total_chains"))
@@ -1815,34 +1811,34 @@ class ConsoleAdapter:
             maximum = iqtree_resource.get("max_threads") if isinstance(iqtree_resource, dict) else None
             processes = int(mrbayes_resource.get("effective_processes", 1))
             if maximum is not None and "iqtree" in workflow.steps:
-                self.write(f"两项同时最高可能使用: {int(maximum) + processes} 个 CPU 执行单元")
-        self.write("完整机器可读参数将保存到 run 的 resolved_workflow.json。")
+                self.write(self.text("Maximum concurrent CPU units: {}").format(int(maximum) + processes))
+        self.write(self.text("Full machine-readable parameters will be saved in the run's resolved_workflow.json."))
         for warning in workflow.warnings:
-            self.write(f"警告: {warning}")
+            self.write(self.text("Warning: {}").format(warning))
 
     def select_pause_points(self, options: tuple[str, ...]) -> tuple[str, ...]:
         """Choose zero or more pauses from the options valid for this task."""
         if not options:
             return ()
         labels = {
-            "before_iqtree": "IQ-TREE 开始前",
-            "after_iqtree": "IQ-TREE 完成后显示结果并结束",
-            "before_mrbayes": "MrBayes 开始前",
-            "after_mrbayes": "MrBayes 完成后显示收敛摘要并结束",
-            "before_ml_bi": "ML/BI 同时启动前",
-            "after_ml_bi": "ML/BI 两者都结束后",
-            "before_first_analysis": "第一个分析前",
-            "between_analyses": "两个分析之间",
-            "after_second_analysis": "第二个分析完成后",
-            "before_tree_processing": "最终定根和比较前",
+            "before_iqtree": self.text("Before IQ-TREE"),
+            "after_iqtree": self.text("Show results and stop after IQ-TREE"),
+            "before_mrbayes": self.text("Before MrBayes"),
+            "after_mrbayes": self.text("Show convergence summary and stop after MrBayes"),
+            "before_ml_bi": self.text("Before starting ML/BI in parallel"),
+            "after_ml_bi": self.text("After both ML/BI analyses"),
+            "before_first_analysis": self.text("Before the first analysis"),
+            "between_analyses": self.text("Between analyses"),
+            "after_second_analysis": self.text("After the second analysis"),
+            "before_tree_processing": self.text("Before final rooting and comparison"),
         }
-        self.write("\n可选主动暂停点（COI 饱和度人工步骤不在此重复显示）:")
-        self.write("直接回车：不设置主动暂停")
-        self.write("0. 取消整个任务设置")
+        self.write(self.text("\nOptional pauses (the manual COI saturation step is separate):"))
+        self.write(self.text("Press Enter for no optional pauses"))
+        self.write(self.text("0. Cancel all setup"))
         for index, pause_id in enumerate(options, start=1):
             self.write(f"{index}. {labels.get(pause_id, pause_id)}")
         while True:
-            raw = self.prompt("输入编号，可用逗号多选（回车跳过，0 取消）: ")
+            raw = self.prompt(self.text("Enter comma-separated numbers (Enter to skip, 0 to cancel): "))
             if not raw:
                 return ()
             if raw == "0":
@@ -1853,11 +1849,11 @@ class ConsoleAdapter:
                 indexes = ()
             if indexes and all(1 <= index <= len(options) for index in indexes):
                 return tuple(options[index - 1] for index in indexes)
-            self.write("暂停点编号无效，请重新选择。")
+            self.write(self.text("Invalid pause number. Try again."))
 
     def collect_saturation_record(self) -> SaturationRecord | None:
         """Collect the three Xia result rows and an explicit researcher decision."""
-        self.write("\n录入 DAMBE / Xia 检验结果（输入 0 可暂不继续）")
+        self.write(self.text("\nEnter DAMBE / Xia test results (0 to stay paused)"))
         measurements: list[SaturationMeasurement] = []
         for dataset in ("COI123", "COI12", "COI3"):
             self.write(f"\n{dataset}")
@@ -1877,25 +1873,25 @@ class ConsoleAdapter:
                     )
                 )
             except ValueError as error:
-                self.write(f"数值无效，保持暂停: {error}")
+                self.write(self.text("Invalid value. Still paused: {}").format(error))
                 return None
         provisional = make_saturation_record(tuple(measurements), DatasetDecision.STOP)
-        self.write("\nARKHE 建议: " + provisional.interpretation.recommendation.value)
+        self.write(self.text("\nARKHE recommendation: ") + provisional.interpretation.recommendation.value)
         for reason in provisional.interpretation.reasons:
             self.write(f"- {reason}")
-        self.write("1. 保留第三位点，使用 COI123")
-        self.write("2. 去除第三位点，使用 COI12")
-        self.write("3. 同时生成两套独立后续数据")
-        self.write("0. 保持暂停")
+        self.write(self.text("1. Retain third positions and use COI123"))
+        self.write(self.text("2. Drop third positions and use COI12"))
+        self.write(self.text("3. Generate both datasets separately"))
+        self.write(self.text("0. Stay paused"))
         decision = {
             "0": DatasetDecision.STOP,
             "1": DatasetDecision.COI123,
             "2": DatasetDecision.COI12,
             "3": DatasetDecision.BOTH,
             "4": DatasetDecision.STOP,
-        }[self._choice("请选择: ", {"0", "1", "2", "3", "4"})]
-        dambe_version = self.prompt("DAMBE 版本（可留空）: ")
-        source_report = self._clean_path(self.prompt("DAMBE 原始报告路径（可留空）: "))
+        }[self._choice(self.text("Select: "), {"0", "1", "2", "3", "4"})]
+        dambe_version = self.prompt(self.text("DAMBE version (optional): "))
+        source_report = self._clean_path(self.prompt(self.text("Original DAMBE report path (optional): ")))
         return make_saturation_record(
             tuple(measurements),
             decision,
@@ -1907,59 +1903,59 @@ class ConsoleAdapter:
         available = tuple(entries)
         self.write(f"\n{title}")
         for index, entry in enumerate(available, start=1):
-            self.write(f"{index}. {entry.label}")
-        self.write("0. 返回")
+            self.write(f"{index}. {self.text(entry.label)}")
+        self.write(self.text("0. Back"))
         allowed = {str(index) for index in range(1, len(available) + 1)} | {"0"}
-        selected = self._choice("请选择: ", allowed)
+        selected = self._choice(self.text("Select: "), allowed)
         if selected == "0":
             return None
         return available[int(selected) - 1].key
 
     def project_management_menu(self) -> str:
-        self.write("\n项目管理")
-        self.write("1. 查看项目详情")
-        self.write("2. 查看历史分析")
-        self.write("3. 修改项目设置")
-        self.write("4. 审计 taxa.tsv")
-        self.write("0. 返回")
-        return self._choice("请选择: ", set("01234"))
+        self.write(self.text("\nProject management"))
+        self.write(self.text("1. View project details"))
+        self.write(self.text("2. Analysis history"))
+        self.write(self.text("3. Edit project settings"))
+        self.write(self.text("4. Audit taxa.tsv"))
+        self.write(self.text("0. Back"))
+        return self._choice(self.text("Select: "), set("01234"))
 
     def project_settings_menu(self) -> str:
-        self.write("\n修改项目设置")
-        self.write("1. 修改项目名称")
-        self.write("2. 修改序列输入文件位置（高级）")
-        self.write("3. 修改 rooting_reference")
-        self.write("4. 查看分析默认参数")
-        self.write("5. 查看 taxa.tsv 位置")
-        self.write("6. 交互设置 ingroup / outgroup / focal")
-        self.write("0. 返回")
-        return self._choice("请选择: ", set("0123456"))
+        self.write(self.text("\nEdit project settings"))
+        self.write(self.text("1. Edit project name"))
+        self.write(self.text("2. Change sequence input location (advanced)"))
+        self.write(self.text("3. Edit rooting_reference"))
+        self.write(self.text("4. View analysis defaults"))
+        self.write(self.text("5. Show taxa.tsv location"))
+        self.write(self.text("6. Assign ingroup, outgroup and focal roles"))
+        self.write(self.text("0. Back"))
+        return self._choice(self.text("Select: "), set("0123456"))
 
     def advanced_tools_menu(self) -> str:
-        self.write("\n高级工具")
-        self.write("1. 审计项目 taxa.tsv")
-        self.write("2. 查看项目与 run 配置")
-        self.write("3. 修改外部软件路径或命令")
-        self.write("0. 返回")
-        return self._choice("请选择: ", set("0123"))
+        self.write(self.text("\nAdvanced tools"))
+        self.write(self.text("1. Audit project taxa.tsv"))
+        self.write(self.text("2. View project and run settings"))
+        self.write(self.text("3. Edit external tool paths or commands"))
+        self.write(self.text("0. Back"))
+        return self._choice(self.text("Select: "), set("0123"))
 
     def choose_run(
         self,
         summaries: Iterable[project_storage.RunSummary],
     ) -> str | None:
         available = tuple(summaries)
-        self.write("\n历史分析")
+        self.write(self.text("\nAnalysis history"))
         if not available:
-            self.write("这个项目还没有分析记录。")
+            self.write(self.text("This project has no analysis history."))
             return None
         for index, summary in enumerate(available, start=1):
             self.write(
                 f"{index}. {summary.run_id} | {summary.execution_state} | "
                 f"{summary.updated_at}"
             )
-        self.write("0. 返回")
+        self.write(self.text("0. Back"))
         allowed = {str(index) for index in range(1, len(available) + 1)} | {"0"}
-        selected = self._choice("请选择要查看的分析: ", allowed)
+        selected = self._choice(self.text("Select an analysis: "), allowed)
         if selected == "0":
             return None
         return available[int(selected) - 1].run_id

@@ -14,6 +14,10 @@ htmlcov/
 .venv/
 venv/
 env/
+pipcache/
+.pip-cache/
+.env
+.env.*
 
 build/
 dist/

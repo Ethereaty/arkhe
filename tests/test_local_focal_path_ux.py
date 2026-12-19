@@ -13,7 +13,7 @@ class LocalFocalPathUxTests(unittest.TestCase):
     def make_adapter(*answers: str) -> tuple[ConsoleAdapter, list[str]]:
         pending = iter(answers)
         messages: list[str] = []
-        return ConsoleAdapter(lambda _prompt: next(pending), messages.append), messages
+        return ConsoleAdapter(lambda _prompt: next(pending), messages.append, language="zh-CN"), messages
 
     @staticmethod
     def write_fasta(path: Path, header: str, sequence: str = "ACGT") -> None:

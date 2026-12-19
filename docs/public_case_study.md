@@ -1,6 +1,8 @@
 # Public-data reproducibility case: five taxa, four markers
 
-**Outcome.** ARKHE 0.7.0.dev1 completed the same public multilocus analysis in
+**Historical reference for 0.7.0.** The original run used the development build
+identified in [verification.json](../examples/public_4gene/reference_outputs/verification.json).
+ARKHE completed the same public multilocus analysis in
 two independently created projects with identical materialized FASTA files,
 concatenated matrices, partition files and ML tree files. Within each project,
 direct IQ-TREE execution reproduced the workflow tree and likelihood exactly.

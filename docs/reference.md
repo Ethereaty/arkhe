@@ -49,7 +49,7 @@ Missing external tools do not prevent project creation or data import. Use
 analysis. Selected optional COI providers are also checked by their own DAG
 nodes and become `BLOCKED_TOOL_MISSING` without blocking sibling results.
 
-ARKHE 0.7 development builds support macOS and Linux. WSL2 is expected to work
+ARKHE 0.7.0 supports macOS and Linux. WSL2 is expected to work
 when ARKHE and every external tool are installed inside WSL, but WSL2 has not
 yet passed the formal release-validation matrix. Native Windows is not
 currently supported.

@@ -1,0 +1,33 @@
+name: Publish ARKHE 0.7.0
+"on":
+  push:
+    tags: ['v0.7.0']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'Ethereaty/arkhe' && github.ref == 'refs/tags/v0.7.0' && github.event.created
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish the tagged changelog entry
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
+        with:
+          script: |
+            const repo = context.repo
+            const tag = 'v0.7.0'
+            const {data: file} = await github.rest.repos.getContent({
+              ...repo, path: 'CHANGELOG.md', ref: context.sha
+            })
+            const changelog = Buffer.from(file.content, 'base64').toString('utf8')
+            const body = changelog.split(/^## Earlier development history$/m)[0]
+              .split('\n').slice(4).join('\n').trim()
+            if (!body.startsWith('## 0.7.0 (2026-12-19)') || !body.includes('MAFFT')) {
+              throw new Error('Missing ARKHE 0.7.0 changelog entry')
+            }
+            const {data: release} = await github.rest.repos.createRelease({
+              ...repo, tag_name: tag, name: 'ARKHE 0.7.0', body,
+              draft: false, prerelease: false
+            })
+            core.info(release.html_url)

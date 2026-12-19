@@ -54,8 +54,7 @@ def identify_feature_gene(record: NcbiRecord, feature: NcbiFeature) -> GeneName 
     )
     if feature_type in {"cds", "gene"} and (
         re.search(r"\b(?:cox\s*1|coi|co1)\b", text)
-        or "cytochrome c oxidase subunit i" in text
-        or "cytochrome oxidase subunit 1" in text
+        or re.search(r"\bcytochrome (?:c )?oxidase subunit (?:i|1)\b", text)
     ):
         return "COI"
     if feature_type in {"rrna", "gene", "misc_rna"}:

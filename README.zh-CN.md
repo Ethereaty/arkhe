@@ -33,7 +33,7 @@ arkhe --version
 arkhe analysis new
 ```
 
-ARKHE 0.7 开发版支持 macOS 和 Linux。WSL2 在所有依赖都安装于 WSL 内部时预计可以运行，但尚未列入正式宿主机验证矩阵；暂不支持原生 Windows。旧 0.6 Project 和 schema-1 run 保持兼容，不会在打开时被隐式改写。
+ARKHE 0.7.0 支持 macOS 和 Linux。WSL2 在所有依赖都安装于 WSL 内部时预计可以运行，但尚未列入正式宿主机验证矩阵；暂不支持原生 Windows。旧 0.6 Project 和 schema-1 run 保持兼容，不会在打开时被隐式改写。
 
 Linux 服务器、批处理和 WSL2 的边界及注意事项见 [Linux、服务器与 WSL2 说明](docs/linux_wsl.md)。
 

@@ -1,0 +1,19 @@
+{
+  "title": "ARKHE",
+  "creators": [
+    {
+      "name": "Zhong, Qi"
+    }
+  ],
+  "license": "MIT",
+  "upload_type": "software",
+  "keywords": [
+    "phylogenetics",
+    "bioinformatics",
+    "reproducibility",
+    "DNA barcoding",
+    "COI",
+    "ribosomal DNA"
+  ],
+  "description": "ARKHE is a command-line workflow for multilocus phylogenetic inference and COI barcode analysis. It records sequence selection, analysis parameters, input checksums and tool outputs for each analysis. Public examples cover four markers in polyclad flatworms and mitochondrial COI in fruit flies and primates."
+}

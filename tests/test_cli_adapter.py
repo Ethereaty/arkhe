@@ -118,7 +118,7 @@ class ConsoleAdapterTests(unittest.TestCase):
                 encoding="utf-8",
             )
 
-            summary = build_project_menu_summary(store, "run-a")
+            summary = build_project_menu_summary(store, "run-a", language=SIMPLIFIED_CHINESE)
 
         self.assertEqual(4, summary.taxa_count)
         self.assertEqual(2, summary.ingroup_count)

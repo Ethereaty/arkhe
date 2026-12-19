@@ -53,7 +53,7 @@ taxonomic conclusions. Bayesian convergence, broader sampling, alignment
 review, sensitivity analyses and biological interpretation remain necessary
 where the scientific question calls for them.
 
-Version 0.7.0.dev1 is a development build. Optional delimitation providers,
+In version 0.7.0, optional delimitation providers,
 concurrent repository writes and clean-machine reproduction by an external
 user remain explicit follow-up work; see [validation scope](validation_scope.md).
 The immediate aim is a small, inspectable research workflow with defensible

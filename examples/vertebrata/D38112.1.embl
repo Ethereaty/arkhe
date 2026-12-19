@@ -1,0 +1,649 @@
+ID   D38112; SV 1; circular; genomic DNA; STD; HUM; 16559 BP.
+XX
+AC   D38112;
+XX
+DT   14-FEB-1995 (Rel. 42, Created)
+DT   12-OCT-2008 (Rel. 97, Last updated, Version 10)
+XX
+DE   Homo sapiens mitochondrial DNA, complete genome.
+XX
+KW   .
+XX
+OS   Homo sapiens (human)
+OC   Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi; Mammalia;
+OC   Eutheria; Euarchontoglires; Primates; Haplorrhini; Catarrhini; Hominidae;
+OC   Homo.
+OG   Mitochondrion
+XX
+RN   [1]
+RP   1-16559
+RA   Hayasaka K.;
+RT   ;
+RL   Submitted (02-SEP-1994) to the INSDC. Contact details omitted.
+XX
+RN   [2]
+RX   DOI; 10.1073/pnas.92.2.532.
+RX   PUBMED; 7530363.
+RA   Horai S., Hayasaka K., Kondo R., Tsugane K., Takahata N.;
+RT   "Recent African origin of modern humans revealed by complete sequences of
+RT   hominoid mitochondrial DNAs";
+RL   Proc. Natl. Acad. Sci. U.S.A. 92(2):532-536(1995).
+XX
+DR   MD5; bfdc5ca65554148d14ac63d765fbbdc1.
+DR   Ensembl-Gn; ENSG00000198695; homo_sapiens.
+DR   Ensembl-Gn; ENSG00000198712; homo_sapiens.
+DR   Ensembl-Gn; ENSG00000198727; homo_sapiens.
+DR   Ensembl-Gn; ENSG00000198763; homo_sapiens.
+DR   Ensembl-Gn; ENSG00000198786; homo_sapiens.
+DR   Ensembl-Gn; ENSG00000198804; homo_sapiens.
+DR   Ensembl-Gn; ENSG00000198888; homo_sapiens.
+DR   Ensembl-Gn; ENSG00000198899; homo_sapiens.
+DR   Ensembl-Gn; ENSG00000198938; homo_sapiens.
+DR   Ensembl-Gn; ENSG00000212907; homo_sapiens.
+DR   Ensembl-Gn; ENSG00000228253; homo_sapiens.
+DR   Ensembl-Tr; ENST00000361335; homo_sapiens.
+DR   Ensembl-Tr; ENST00000361390; homo_sapiens.
+DR   Ensembl-Tr; ENST00000361453; homo_sapiens.
+DR   Ensembl-Tr; ENST00000361567; homo_sapiens.
+DR   Ensembl-Tr; ENST00000361624; homo_sapiens.
+DR   Ensembl-Tr; ENST00000361681; homo_sapiens.
+DR   Ensembl-Tr; ENST00000361739; homo_sapiens.
+DR   Ensembl-Tr; ENST00000361789; homo_sapiens.
+DR   Ensembl-Tr; ENST00000361851; homo_sapiens.
+DR   Ensembl-Tr; ENST00000361899; homo_sapiens.
+DR   Ensembl-Tr; ENST00000362079; homo_sapiens.
+DR   EuropePMC; PMC1276916; 15969653.
+DR   EuropePMC; PMC140917; 12509511.
+DR   EuropePMC; PMC24355; 9826682.
+DR   EuropePMC; PMC2519014; 18501533.
+DR   EuropePMC; PMC34677; 11390961.
+DR   EuropePMC; PMC3480593; 22871951.
+DR   EuropePMC; PMC55343; 11553319.
+DR   RFAM; RF00005; tRNA.
+DR   RFAM; RF01853; mtDNA_ssA.
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..16559
+FT                   /organism="Homo sapiens"
+FT                   /organelle="mitochondrion"
+FT                   /isolate="SB17"
+FT                   /mol_type="genomic DNA"
+FT                   /tissue_type="placenta"
+FT                   /note="African"
+FT                   /db_xref="taxon:9606"
+FT   tRNA            1..71
+FT                   /product="tRNA-Phe"
+FT   rRNA            72..1025
+FT                   /product="12S rRNA"
+FT   tRNA            1026..1094
+FT                   /product="tRNA-Val"
+FT   rRNA            1095..2652
+FT                   /product="16S rRNA"
+FT   tRNA            2653..2727
+FT                   /product="tRNA-Leu(UUR)"
+FT   CDS             2730..3686
+FT                   /codon_start=1
+FT                   /transl_table=2
+FT                   /product="NADH dehydrogenase subunit 1"
+FT                   /db_xref="GOA:P03886"
+FT                   /db_xref="HGNC:HGNC:7455"
+FT                   /db_xref="InterPro:IPR001694"
+FT                   /db_xref="InterPro:IPR018086"
+FT                   /db_xref="PDB:5XTC"
+FT                   /db_xref="PDB:5XTD"
+FT                   /db_xref="UniProtKB/Swiss-Prot:P03886"
+FT                   /protein_id="BAA07290.1"
+FT                   /translation="MPMANLLLLIVPILIAMAFLMLTERKILGYMQLRKGPNVVGPYGL
+FT                   LQPFADAMKLFTKEPLKPATSTITLYITAPTLALTIALLLWAPLPMPNPLVNLNLGLLF
+FT                   ILATSSLAVYSILWSGWASNSNYALIGALRAVAQTISYEVTLAIILLSTLLMSGSFNLS
+FT                   TLITAQEHLWLLLPSWPLAMMWFISTLAETNRTPFDLAEGESELVSGFNIEYAAGPFAL
+FT                   FFMAEYTNIIMMNTLTTTIFLGTTYDALSPELYTTYFVTKTLLLTSLFLWIRTAYPRFR
+FT                   YDQLMHLLWKNFLPLTLALLMWYVSMPITISSIPPQT"
+FT   tRNA            3686..3754
+FT                   /product="tRNA-Ile"
+FT   tRNA            complement(3752..3823)
+FT                   /product="tRNA-Gln"
+FT   tRNA            3825..3892
+FT                   /product="tRNA-Met"
+FT   CDS             3893..4936
+FT                   /codon_start=1
+FT                   /transl_table=2
+FT                   /product="NADH dehydrogenase subunit 2"
+FT                   /db_xref="GOA:P03891"
+FT                   /db_xref="HGNC:HGNC:7456"
+FT                   /db_xref="InterPro:IPR001750"
+FT                   /db_xref="InterPro:IPR003917"
+FT                   /db_xref="InterPro:IPR010933"
+FT                   /db_xref="PDB:5XTC"
+FT                   /db_xref="PDB:5XTD"
+FT                   /db_xref="UniProtKB/Swiss-Prot:P03891"
+FT                   /protein_id="BAA07291.1"
+FT                   /translation="MNPLAQPVIYSTIFAGTLITALSSHWFFTWVGLEMNMLAFIPILT
+FT                   KKMNPRSTEAAIKYFLTQATASMILLMAILFNNMLSGQWTMTNTTNQYSSLMIMMAMAM
+FT                   KLGMAPFHFWVPEVTQGTPLTSGLLLLTWQKLAPISIMYQISPSLNVSLLLTLSILSIM
+FT                   AGSWGGLNQTQLRKILAYSSITHMGWMMAVLPYNPNMTILNLTIYIILTTTAFLLLNLN
+FT                   SSTTTLLLSRTWNKLTWLTPLIPSTLLSLGGLPPLTGFLPKWAIIEEFTKNNSLIIPTI
+FT                   MATITLLNLYFYLRLIYSTSITLLPMSNNVKMKWQFEHTKPTPLLPTLITLTTLLLPIS
+FT                   PFMLMIL"
+FT   tRNA            4935..5002
+FT                   /product="tRNA-Trp"
+FT   tRNA            complement(5010..5078)
+FT                   /product="tRNA-Ala"
+FT   tRNA            complement(5080..5152)
+FT                   /product="tRNA-Asn"
+FT   tRNA            complement(5184..5249)
+FT                   /product="tRNA-Cys"
+FT   tRNA            complement(5249..5314)
+FT                   /product="tRNA-Tyr"
+FT   CDS             5327..6868
+FT                   /codon_start=1
+FT                   /transl_table=2
+FT                   /product="cytochrome c oxidase subunit 1"
+FT                   /db_xref="GOA:P00395"
+FT                   /db_xref="HGNC:HGNC:7419"
+FT                   /db_xref="InterPro:IPR000883"
+FT                   /db_xref="InterPro:IPR023615"
+FT                   /db_xref="InterPro:IPR023616"
+FT                   /db_xref="InterPro:IPR033944"
+FT                   /db_xref="InterPro:IPR036927"
+FT                   /db_xref="PDB:5Z62"
+FT                   /db_xref="UniProtKB/Swiss-Prot:P00395"
+FT                   /protein_id="BAA07292.1"
+FT                   /translation="MFADRWLFSTNHKDIGTLYLLFGAWAGVLGTALSLLIRAELGQPG
+FT                   NLLGNDHIYNVIVTAHAFVMIFFMVMPIMIGGFGNWLVPLMIGAPDMAFPRMNNMSFWL
+FT                   LPPSLLLLLASAMVEAGAGTGWTVYPPLAGNYSHPGASVDLTIFSLHLAGVSSILGAIN
+FT                   FITTIINMKPPAMTQYQTPLFVWSVLITAVLLLLSLPVLAAGITMLLTDRNLNTTFFDP
+FT                   AGGGDPILYQHLSWFFGHPEVYILILPGFGMISHIVTYYSGKKEPFGYMGMVWAMMSIG
+FT                   FLGFIVWAHHMFTVGMDVDTRAYFTSATMIIAIPTGVKVFSWLATLHGSNMKWSAAVLW
+FT                   ALGFIFLFTVGGLTGIVLANSSLDIVLHDTYYVVAHFHYVLSMGAVFAIMGGFIHWFPL
+FT                   FSGYTLDQTYAKIHFAIMFIGVNLTFFPQHFLGLSGMPRRYSDYPDAYTTWNILSSVGS
+FT                   FISLTAVMLMIFMIWEAFASKRKVLMVEEPSMNLEWLYGCPPPYHTFEEPVYMKS"
+FT   tRNA            complement(6868..6939)
+FT                   /product="tRNA-Ser(UCN)"
+FT   tRNA            6941..7008
+FT                   /product="tRNA-Asp"
+FT   CDS             7009..7692
+FT                   /codon_start=1
+FT                   /transl_table=2
+FT                   /product="cytochrome c oxidase subunit 2"
+FT                   /db_xref="GOA:P00403"
+FT                   /db_xref="HGNC:HGNC:7421"
+FT                   /db_xref="InterPro:IPR001505"
+FT                   /db_xref="InterPro:IPR002429"
+FT                   /db_xref="InterPro:IPR008972"
+FT                   /db_xref="InterPro:IPR011759"
+FT                   /db_xref="InterPro:IPR014222"
+FT                   /db_xref="InterPro:IPR034210"
+FT                   /db_xref="InterPro:IPR036257"
+FT                   /db_xref="PDB:3VRJ"
+FT                   /db_xref="PDB:5Z62"
+FT                   /db_xref="UniProtKB/Swiss-Prot:P00403"
+FT                   /protein_id="BAA07293.1"
+FT                   /translation="MAHAAQVGLQDATSPIMEELITFHDHALMIIFLICFLVLYALFLT
+FT                   LTTKLTNTNISDAQEMETVWTILPAIILVLIALPSLRILYMTDEVNDPSLTIKSIGHQW
+FT                   YWTYEYTDYGGLIFNSYMLPPLFLEPGDLRLLDVDNRVVLPIEAPIRMMITSQDVLHSW
+FT                   AVPTLGLKTDAIPGRLNQTTFTATRPGVYYGQCSEICGANHSFMPIVLELIPLKIFEMG
+FT                   PVFTL"
+FT   tRNA            7709..7778
+FT                   /product="tRNA-Lys"
+FT   CDS             7780..7986
+FT                   /codon_start=1
+FT                   /transl_table=2
+FT                   /product="ATPase subunit 8"
+FT                   /db_xref="GOA:P03928"
+FT                   /db_xref="HGNC:HGNC:7415"
+FT                   /db_xref="InterPro:IPR001421"
+FT                   /db_xref="InterPro:IPR039017"
+FT                   /db_xref="UniProtKB/Swiss-Prot:P03928"
+FT                   /protein_id="BAA07294.1"
+FT                   /translation="MPQLNTTVWPTMITPMLLTLFLITQLKMLNTSYHLPPSPKPMKMK
+FT                   NYNKPWEPKWTKICSLHSLPPQS"
+FT   CDS             7941..8621
+FT                   /codon_start=1
+FT                   /transl_table=2
+FT                   /product="ATPase subunit 6"
+FT                   /db_xref="GOA:P00846"
+FT                   /db_xref="HGNC:HGNC:7414"
+FT                   /db_xref="InterPro:IPR000568"
+FT                   /db_xref="InterPro:IPR023011"
+FT                   /db_xref="InterPro:IPR035908"
+FT                   /db_xref="UniProtKB/Swiss-Prot:P00846"
+FT                   /protein_id="BAA07295.1"
+FT                   /translation="MNENLFASFIAPTVLGLPAAVLIILFPPLLIPTSKYLINNRLITT
+FT                   QQWLIKLTSKQMMAMHNTKGRTWSLMLVSLIIFIATTNLLGLLPHSFTPTTQLSMNLAM
+FT                   AIPLWAGAVIMGFRSKIKNALAHFLPQGTPTPLIPMLVIIETISLLIQPMALAVRLTAN
+FT                   ITAGHLLMHLIGSATLAMSTINLPSTLIIFTILILLTILEIAVALIQAYVFTLLVSLYL
+FT                   HDNT"
+FT   CDS             8621..9404
+FT                   /codon_start=1
+FT                   /transl_table=2
+FT                   /transl_except=(pos:9404,aa:TERM)
+FT                   /product="cytochrome c oxidase subunit 3"
+FT                   /note="TAA stop codon is completed by the addition of 3' A
+FT                   residues to the mRNA"
+FT                   /note="another possible location 8621..>9407"
+FT                   /db_xref="GOA:Q7GIM7"
+FT                   /db_xref="InterPro:IPR000298"
+FT                   /db_xref="InterPro:IPR013833"
+FT                   /db_xref="InterPro:IPR024791"
+FT                   /db_xref="InterPro:IPR033945"
+FT                   /db_xref="InterPro:IPR035973"
+FT                   /db_xref="UniProtKB/TrEMBL:Q7GIM7"
+FT                   /protein_id="BAA77671.1"
+FT                   /translation="MTHQSHAYHMVKPSPWPLTGALSALLMTSGLAMWFHFHSMTLLML
+FT                   GLLTNTLTMYQWWRDVTRESTYQGHHTPPVQKGLRYGMILFITSEVFFFAGFFWAFYHS
+FT                   SLAPTPQLGGHWPPTGITPLNPLEVPLLNTSVLLASGVSITWAHHSLMENNRNQMIQAL
+FT                   LITILLGLYFTLLQASEYFESPFTISDGIYGSTFFVATGFHGLHVIIGSTFLTICFIRQ
+FT                   LMFHFTSKHHFGFEAAAWYWHFVDVVWLFLYVSIYWWGS"
+FT   tRNA            9405..9472
+FT                   /product="tRNA-Gly"
+FT   CDS             9473..9818
+FT                   /codon_start=1
+FT                   /transl_table=2
+FT                   /transl_except=(pos:9818,aa:TERM)
+FT                   /product="NADH dehydrogenase subunit 3"
+FT                   /note="TAA stop codon is completed by the addition of 3' A
+FT                   residues to the mRNA"
+FT                   /protein_id="BAA77672.1"
+FT                   /translation="MNFALILMINTLLALLLMIITFWLPQLNGYMEKSTPYECGFDPMS
+FT                   PARVPFSMKFFLVAITFLLFDLEIALLLPLPWALQTTNLPLMVMSSLLLIIILALSLAY
+FT                   EWLQKGLDWAE"
+FT   tRNA            9819..9883
+FT                   /product="tRNA-Arg"
+FT   CDS             9884..10180
+FT                   /codon_start=1
+FT                   /transl_table=2
+FT                   /product="NADH dehydrogenase subunit 4L"
+FT                   /db_xref="GOA:P03901"
+FT                   /db_xref="HGNC:HGNC:7460"
+FT                   /db_xref="InterPro:IPR001133"
+FT                   /db_xref="InterPro:IPR039428"
+FT                   /db_xref="PDB:5XTC"
+FT                   /db_xref="PDB:5XTD"
+FT                   /db_xref="UniProtKB/Swiss-Prot:P03901"
+FT                   /protein_id="BAA07296.1"
+FT                   /translation="MPLIYMNIMLAFTISLLGMLVYRSHLMSSLLCLEGMMLSLFIMAT
+FT                   LMTLNTHSLLANIVPIAMLVFAACEAAVGLALLVSISNTYGLDYVHNLNLLQC"
+FT   CDS             10174..11551
+FT                   /codon_start=1
+FT                   /transl_table=2
+FT                   /transl_except=(pos:11551,aa:TERM)
+FT                   /product="NADH dehydrogenase subunit 4"
+FT                   /note="TAA stop codon is completed by the addition of 3' A
+FT                   residues to the mRNA"
+FT                   /db_xref="GOA:Q9T9Y1"
+FT                   /db_xref="InterPro:IPR000260"
+FT                   /db_xref="InterPro:IPR001750"
+FT                   /db_xref="InterPro:IPR003918"
+FT                   /db_xref="InterPro:IPR010227"
+FT                   /db_xref="UniProtKB/TrEMBL:Q9T9Y1"
+FT                   /protein_id="BAA77673.1"
+FT                   /translation="MLKLIVPTIMLLPLTWLSKKHMIWINTTTHSLIISIIPLLFFNQI
+FT                   NNNLFSCSPTFSSDPLTTPLLMLTTWLLPLTIMASQRHLSSEPLSRKKLYLSMLISLQI
+FT                   SLIMTFTATELIMFYIFFETTLIPTLAIITRWGSQPERLNAGTYFLFYTLVGSLPLLIA
+FT                   LIYTHNTLGSLNILLLTLTAQELSNSWANNLMWLAYTMAFMVKMPLYGLHLWLPKAHVE
+FT                   APIAGSMVLAAVLLKLGGYGMMRLTLILNPLTKHMAYPFLVLSLWGMIMTSSICLRQTD
+FT                   LKSLIAYSSISHMALVVTAILIQTPWSFTGAVILMIAHGLTSSLLFCLANSNYERTHSR
+FT                   IMILSQGLQTLLPLMAFWWLLASLANLALPPTINLLGELSVLVTTFSWSNITLLLTGLN
+FT                   MLVTALYSLYMFTTTQWGSLTHHINNMKPSFTRENTLMFMHLSPILLLSLNPDIITGFS
+FT                   S"
+FT   tRNA            11552..11620
+FT                   /product="tRNA-His"
+FT   tRNA            11621..11679
+FT                   /product="tRNA-Ser(AGY)"
+FT   tRNA            11680..11750
+FT                   /product="tRNA-Leu(CUN)"
+FT   CDS             11751..13562
+FT                   /codon_start=1
+FT                   /transl_table=2
+FT                   /product="NADH dehydrogenase subunit 5"
+FT                   /db_xref="GOA:P03915"
+FT                   /db_xref="HGNC:HGNC:7461"
+FT                   /db_xref="InterPro:IPR001516"
+FT                   /db_xref="InterPro:IPR001750"
+FT                   /db_xref="InterPro:IPR003945"
+FT                   /db_xref="InterPro:IPR010934"
+FT                   /db_xref="PDB:5XTC"
+FT                   /db_xref="PDB:5XTD"
+FT                   /db_xref="UniProtKB/Swiss-Prot:P03915"
+FT                   /protein_id="BAA07297.1"
+FT                   /translation="MTMHTTMTTLTLTSLIPPILTTLVNPNKKNSYPHYVKSIVASTFI
+FT                   ISLFPTTMFMCLDQEVIISNWHWATTQTTQLSLSFKLDYFSMMFIPVALFVTWSIMEFS
+FT                   LWYMNSDPNINQFFKYLLIFLITMLILVTANNLFQLFIGWEGVGIMSFLLISWWYARAD
+FT                   ANTAAIQAILYNRIGDIGFILALAWFILHSNSWDPQQMALLNANPSLPPLLGLLLAAAG
+FT                   KSAQLGLHPWLPSAMEGPTPVSALLHSSTMVVAGVFLLIRFHPLAENSPLIQTLTLCLG
+FT                   AITTLFAAVCALTQNDIKKIVAFSTSSQLGLMVVTIGINQPHLAFLHICTHAFFKAMLF
+FT                   MCSGSIIHNLNNEQDIRKMGGLLKTMPLTSTSLTIGSLALAGMPFLTGFYSKDHIIETA
+FT                   NMSYTNAWALSITLIATSLTSAYSTRMILLTLTGQPRFPTLTNINENNPTLLNPIKRLA
+FT                   AGSLFAGFLITNNISPASPFQTTIPLYLKLTALAVTFLGLLTALDLNYLTNKLKMKSPL
+FT                   CTFYFSNMLGFYPSITHRTIPYLGLLTSQNLPLLLLDLTWLEKLLPKTISQHQISTSII
+FT                   TSTQKGMIKLYFLSFFFPLILTLLLIT"
+FT   CDS             complement(13563..14087)
+FT                   /codon_start=1
+FT                   /transl_table=2
+FT                   /product="NADH dehydrogenase subunit 6"
+FT                   /db_xref="GOA:P03923"
+FT                   /db_xref="HGNC:HGNC:7462"
+FT                   /db_xref="InterPro:IPR001457"
+FT                   /db_xref="PDB:5XTC"
+FT                   /db_xref="PDB:5XTD"
+FT                   /db_xref="UniProtKB/Swiss-Prot:P03923"
+FT                   /protein_id="BAA07298.1"
+FT                   /translation="MMYALFLLSVGLVMGFVGFSSKPSPIYGGLVLIVSGVVGCVIILN
+FT                   FGGGYMGLMVFLIYLGGMMVVFGYTTAMAIEEYPEAWGSGVEVLVSVLVGLAMEVGLVL
+FT                   WVKEYDGVVVVVNFNSVGSWMIYEGEGSGLIREDPIGAGALYDYGRWLVVVTGWTLFVG
+FT                   VYIVIEIARGN"
+FT   tRNA            complement(14088..14156)
+FT                   /product="tRNA-Glu"
+FT   CDS             14161..15301
+FT                   /codon_start=1
+FT                   /transl_table=2
+FT                   /transl_except=(pos:15301,aa:TERM)
+FT                   /product="cytochrome b"
+FT                   /note="TAA stop codon is completed by the addition of 3' A
+FT                   residues to the mRNA"
+FT                   /db_xref="GOA:P00156"
+FT                   /db_xref="HGNC:HGNC:7427"
+FT                   /db_xref="InterPro:IPR005797"
+FT                   /db_xref="InterPro:IPR005798"
+FT                   /db_xref="InterPro:IPR016174"
+FT                   /db_xref="InterPro:IPR027387"
+FT                   /db_xref="InterPro:IPR030689"
+FT                   /db_xref="InterPro:IPR036150"
+FT                   /db_xref="PDB:5XTE"
+FT                   /db_xref="PDB:5XTH"
+FT                   /db_xref="PDB:5XTI"
+FT                   /db_xref="UniProtKB/Swiss-Prot:P00156"
+FT                   /protein_id="BAA77674.1"
+FT                   /translation="MTPMRKINPLMKLINHSFIDLPTPSNISAWWNFGSLLGACLILQI
+FT                   TTGLFLAMHYSPDASTAFSSIAHITRDVNYGWIIRYLHANGASMFFICLFLHIGRGLYY
+FT                   GSFLYSETWNIGIILLLATMATAFMGYVLPWGQMSFWGATVITNLLSAIPYIGTDLVQW
+FT                   IWGGYSVDSPTLTRFFTFHFILPFIIATLAALHLLFLHETGSNNPLGITSHSDKITFHP
+FT                   YYTIKDTLGLLLFLLSLMTLTLFSPDLLGDPDNYTLANPLNTPPHIKPEWYFLFAYTIL
+FT                   RSVPNKLGGVLALLLSILILAMIPILHMSKQQSMMFRPLSQSLYWLLAADLLILTWIGG
+FT                   QPVSYPFTIIGQVASVLYFTTILILMPTISLIENKMLKWA"
+FT   tRNA            15302..15367
+FT                   /product="tRNA-Thr"
+FT   tRNA            complement(15370..15437)
+FT                   /product="tRNA-Pro"
+FT   D-loop          15438..16559
+XX
+SQ   Sequence 16559 BP; 5117 A; 5169 C; 2177 G; 4096 T; 0 other;
+     gtttatgtag cttacctcct caaagcaata cactgaaaat gtttagacgg gctcacatca        60
+     ccccataaac aaataggttt ggtcctagcc tttctattag ctcttagtaa gattacacat       120
+     gcaagcatcc ccgttccagt gagttcaccc tctaaatcac cacgatcaaa agggacaagc       180
+     atcaagcacg caacaatgca gctcaaaacg cttagcctag ccacaccccc acgggaaaca       240
+     gcagtgataa acctttagca ataaacgaaa gtttaactaa gctatactaa ccccagggtt       300
+     ggtcaatttc gtgccagcca ccgcggtcac acgattaacc caagtcaata gaagccggcg       360
+     taaagagtgt tttagatcac cccctcccca ataaagctaa aactcacctg agttgtaaaa       420
+     aactccagtt gacacaaaat aaactacgaa agtggcttta acatatctga atacacaata       480
+     gctaagaccc aaactgggat tagatacccc actatgctta gccctaaacc tcaacagtta       540
+     aatcaacaaa actgctcgcc agaacactac gagccacagc ttaaaactca aaggacctgg       600
+     cggtgcttca tatccctcta gaggagcctg ttctgtaatc gataaacccc gatcaacctc       660
+     accacctctt gctcagccta tataccgcca tcttcagcaa accctgatga aggctacaaa       720
+     gtaagcgcaa gtacccacgt aaagacgtta ggtcaaggtg tagcccatga ggtggcaaga       780
+     aatgggctac attttctacc ccagaaaact acgatagccc ttatgaaact taagggtcga       840
+     aggtggattt agcagtaaac tgagagtaga gtgcttagtt gaacagggcc ctgaagcgcg       900
+     tacacaccgc ccgtcaccct cctcaagtat acttcaaagg acatttaact aaaaccccta       960
+     cgcatttata tagaggagac aagtcgtaac atggtaagtg tactggaaag tgcacttgga      1020
+     cgaaccagag tgtagcttaa cacaaagcac ccaacttaca cttaggagat ttcaacttaa      1080
+     cttgaccgct ctgagctaaa cctagcccca aacccactcc accttactac cagacaacct      1140
+     tagccaaacc atttacccaa ataaagtata ggcgatagaa attgaaacct ggcgcaatag      1200
+     atatagtacc gcaagggaaa gatgaaaaat tataaccaag cataatatag caaggactaa      1260
+     cccctatacc ttctgcataa tgaattaact agaaataact ttgcaaggag agccaaagct      1320
+     aagacccccg aaaccagacg agctacctaa gaacagctaa aagagcacac ccgtctatgt      1380
+     agcaaaatag tgggaagatt tataggtaga ggcgacaaac ctaccgagcc tggtgatagc      1440
+     tggttgtcca agatagaatc ttagttcaac tttaaatttg cccacagaac cctctaaatc      1500
+     cccttgtaaa tttaactgtt agtccaaaga ggaacagctc tttggacact aggaaaaaac      1560
+     cttgtagaga gagtaaaaaa tttaacaccc atagtaggcc taaaagcagc caccaattaa      1620
+     gaaagcgttc aagctcaaca cccactacct aaaaaatccc aaacatatga ctgaactcct      1680
+     cacacccaat tggaccaatc tatcacccta tagaagaact aatgttagta taagtaacat      1740
+     gaaaacattc tcctccgcat aagcctgcgt cagattaaaa cactgaactg acaattaaca      1800
+     gcccaatatc tacaatcaac caacaagtca ttattaccct cactgtcaac ccaacacagg      1860
+     catgctcata aggaaaggtt aaaaaaagta aaaggaactc ggcaaatctt accccgcctg      1920
+     tttaccaaaa acatcacctc tagcatcacc agtattagag gcaccgcctg cccagtgaca      1980
+     catgtttaac ggccgcggta ccctaaccgt gcaaaggtag cataatcact tgttccttaa      2040
+     atagggacct gtatgaatgg ctccacgagg gttcagctgt ctcttacttt taaccagtga      2100
+     aattgacctg cccgtgaaga ggcgggcatg acacagcaag acgagaagac cctatggagc      2160
+     tttaatttat taatgcaaac aatacctaac aaacccacag gtcctaaact accaaacctg      2220
+     cattaaaaat ttcggttggg gcgacctcgg agcagaaccc aacctccgag cagtacatgc      2280
+     caagacttca ccagtcaaag cgaactacca tactcaattg atccaataac ttgaccaacg      2340
+     gaacaagtta ccctagggat aacagcgcaa tcctattcta gagtccatat caacaatagg      2400
+     gtttacgacc tcgatgttgg atcaggacat cccgatggtg cagccgctat taaaggttcg      2460
+     tttgttcaac gattaaagtc ctacgtgatc tgagttcaga ccggagtaat ccaggtcggt      2520
+     ttctatctac ttcaaattcc tccctgtacg aaaggacaag agaaataagg cctacttcac      2580
+     aaagcgcctt cccccgtaaa tgatatcatc tcaacttagt attataccca cacccaccca      2640
+     agaacagggt ttgttaagat ggcagagccc ggtaatcgca taaaacttaa aactttacag      2700
+     tcagaggttc aattcctctt cttaacaaca tacccatggc caacctccta ctcctcattg      2760
+     tacccattct aatcgcaatg gcattcctaa tgcttaccga acgaaaaatt ctaggctata      2820
+     tacaactacg caaaggcccc aacgttgtag gcccctacgg gctactacaa cccttcgctg      2880
+     acgccataaa actcttcacc aaagagcccc taaaacccgc cacatctacc atcaccctat      2940
+     acatcaccgc cccgacctta gctctcacca tcgctcttct actatgagcc cccctcccca      3000
+     tacccaaccc cctggttaac ctcaacctag gcctcctatt tattctagcc acctctagcc      3060
+     tagccgttta ctcaatcctc tgatcagggt gagcatcaaa ctcaaactac gccctgatcg      3120
+     gcgcactgcg agcagtagcc caaacaatct catatgaagt caccctagcc atcattctac      3180
+     tatcaacatt actaataagt ggctccttta acctctccac ccttatcaca gcacaagaac      3240
+     acctctgatt actcctgcca tcatgaccct tggccataat atgatttatc tccacactag      3300
+     cagagaccaa ccgaaccccc ttcgaccttg ccgaagggga gtccgaacta gtctcaggct      3360
+     tcaacatcga atacgccgca ggccccttcg ccctattctt catagccgaa tacacaaaca      3420
+     ttattataat aaacaccctc accactacaa tcttcctagg aacaacatat gacgcactct      3480
+     cccctgaact ctacacaaca tattttgtca ccaagaccct acttctgacc tccctgttct      3540
+     tatgaattcg aacagcatac ccccgattcc gctacgacca actcatacac ctcctatgaa      3600
+     aaaacttcct accactcacc ctagcattac ttatatgata tgtctccata cccattacaa      3660
+     tctccagcat tccccctcaa acctaagaaa tatgtctgat aaaagagtta ctttgataga      3720
+     gtaaataata ggagtttaaa cccccttatt tctaggacta tgagaatcga acccatccct      3780
+     gagaatccaa aattctccgt gccacctatc acaccccatc ctaaagtaag gtcagctaaa      3840
+     taagctatcg ggcccatacc ccgaaaatgt tggttatacc cttcccgtac taattaatcc      3900
+     cctggcccaa cccgtcatct actctaccat ctttgcaggc acactcatca cagcgctaag      3960
+     ctcgcactga ttttttacct gagtaggcct agaaataaac atgctagcct ttattccaat      4020
+     tctaaccaaa aaaataaacc ctcgttccac agaagctgcc atcaagtatt tcctcacgca      4080
+     agcaaccgca tccataatcc ttctaatagc tatcctcttc aacaatatac tctccggaca      4140
+     atgaaccata accaatacta ccaatcaata ctcatcatta ataatcataa tggctatagc      4200
+     aataaaacta ggaatagccc cctttcactt ctgagtccca gaggttaccc aaggcacccc      4260
+     tctgacatcc ggcctgcttc ttctcacatg acaaaaacta gcccccatct caatcatata      4320
+     ccaaatctct ccctcactaa acgtaagcct tctcctcact ctctcaatct tatccatcat      4380
+     agcaggcagt tgaggtggat taaaccaaac ccagctacgc aaaatcttag catactcctc      4440
+     aattacccac ataggatgaa taatagcagt tctaccgtac aaccctaaca taaccattct      4500
+     taatttaact atttatatta tcctaactac taccgcattc ctactactca acttaaactc      4560
+     cagcaccaca accctactac tatctcgcac ctgaaacaag ctaacatgac taacaccctt      4620
+     aattccatcc accctcctct ccctaggagg cctgcccccg ctaaccggct ttttgcccaa      4680
+     atgggccatt atcgaagaat tcacaaaaaa caatagcctc atcatcccca ccatcatagc      4740
+     caccatcacc ctccttaacc tctacttcta cctacgccta atctactcca cctcaatcac      4800
+     actactcccc atatctaaca acgtaaaaat aaaatgacag tttgaacata caaaacccac      4860
+     cccactcctc cccacactca tcacccttac cacgctactc ctacctatct ccccttttat      4920
+     actaataatc ttatagaaat ttaggttaaa tacagaccaa gagccttcaa agccctcagt      4980
+     aagttgcaat acttaatttc tgtgacagct aaggactgca aaacctcact ctgcatcaac      5040
+     tgaacgcaaa tcagccactt taattaagct aagcccttac tagaccaatg ggacttaaac      5100
+     ccacaaacac ttagttaaca gctaagcacc ctagtcaact ggcttcaatc tacttctccc      5160
+     gccgccggga aaaaaggcgg gagaagcccc ggcaggtttg aagctgcttc ttcgaatttg      5220
+     caattcaata tgaaaatcac ctcggagctg gtaaaaagag gcctaacccc tgtctttaga      5280
+     tttacagtcc aatgcttcac tcagccattt tacctcaccc ccactgatgt tcgccgaccg      5340
+     ttgactattc tctacaaacc acaaagacat tggaacacta tacctattat tcggcgcatg      5400
+     agctggagtc ctaggcacag ctctaagcct ccttattcga gccgagctgg gccagccagg      5460
+     caaccttcta ggtaacgacc acatctacaa cgttatcgtc acagcccatg catttgtaat      5520
+     aatcttcttc atagtaatac ccatcataat cggaggcttt ggcaactgac tagttcccct      5580
+     aataatcggt gcccccgata tggcgttccc ccgcataaac aacataagct tctgactctt      5640
+     acctccctct ctcctactcc tgctcgcatc tgctatagta gaggccggag caggaacagg      5700
+     ttgaacagtc taccctccct tagcagggaa ctactcccac cctggagcct ccgtagacct      5760
+     aaccatcttc tccttacacc tagcaggtgt ctcctctatc ttaggggcca tcaatttcat      5820
+     cacaacaatt atcaatataa aaccccctgc cataacccaa taccaaacgc ccctcttcgt      5880
+     ctgatccgtc ctaatcacag cagtcctact tctcctatct ctcccagtcc tagctgctgg      5940
+     catcactata ctactaacag accgcaacct caacaccacc ttcttcgacc ccgccggagg      6000
+     aggagacccc attctatacc aacacctatc ctgatttttc ggtcaccctg aagtttatat      6060
+     tcttatccta ccaggcttcg gaataatctc ccatattgta acttactact ccggaaaaaa      6120
+     agaaccattt ggatacatag gtatggtctg agctatgata tcaattggct tcctagggtt      6180
+     tatcgtgtga gcacaccata tatttacagt aggaatagac gtagacacac gagcatattt      6240
+     cacctccgct accataatca tcgctatccc caccggcgtc aaagtattta gctgactcgc      6300
+     cacactccac ggaagcaata tgaaatgatc tgctgcagtg ctctgagccc taggattcat      6360
+     ctttcttttc accgtaggtg gcctgactgg cattgtatta gcaaactcat cactagacat      6420
+     cgtactacac gacacgtact acgttgtagc tcacttccac tatgtcctat caataggagc      6480
+     tgtatttgcc atcataggag gcttcattca ctgatttccc ctattctcag gctacaccct      6540
+     agaccaaacc tacgccaaaa tccatttcgc tatcatattc atcggcgtaa atctaacttt      6600
+     cttcccacaa cactttctcg gcctatccgg aatgccccga cgttactcgg actaccccga      6660
+     tgcatacacc acatgaaata tcctatcatc tgtaggctca ttcatttctc taacagcagt      6720
+     aatattaata attttcatga tttgagaagc cttcgcttcg aagcgaaaag tcctaatagt      6780
+     agaagaaccc tccataaacc tggagtgact atatggatgc cccccaccct accacacatt      6840
+     cgaagaaccc gtatacataa aatctagaca aaaaaggaag gaatcgaacc ccccaaagct      6900
+     ggtttcaagc caaccccatg gcctccatga ctttttcaaa aagatattag aaaaaccatt      6960
+     tcataacttt gtcaaagtta aatcataggc taaatcctat atatcttaat ggcacatgca      7020
+     gcgcaagtag gtctacaaga cgctacttcc cctatcatag aagagcttat cacctttcat      7080
+     gatcacgccc tcataatcat tttccttatc tgcttcctag tcctgtatgc ccttttccta      7140
+     acactcacaa caaaactaac taatactaac atctcagacg ctcaggaaat agaaaccgtc      7200
+     tgaactatcc tgcccgccat catcctagtc ctcatcgccc tcccatccct acgcatcctt      7260
+     tacataacag acgaggtcaa cgatccctcc cttaccatca aatcaattgg ccaccaatgg      7320
+     tactgaacct acgagtacac cgactacggc ggactaatct tcaactccta catacttccc      7380
+     ccattattcc tagaaccagg cgacctgcga ctccttgacg ttgacaatcg agtagtactc      7440
+     ccgattgaag cccccattcg tataataatt acatcacaag acgtcttgca ctcatgagct      7500
+     gtccccacat taggcttaaa aacagatgca attcccggac gtctaaacca aaccactttc      7560
+     accgctacac gaccgggggt atactacggt caatgctctg aaatctgtgg agcaaaccac      7620
+     agtttcatgc ccatcgtcct agaattaatt cccctaaaaa tctttgaaat aggacccgta      7680
+     tttaccctat agcaccccct ctagagccca ctgtaaagct aacttagcat taacctttta      7740
+     agttaaagat taagagaacc aacacctctt tacagtgaaa tgccccaact aaatactacc      7800
+     gtatggccca ccataattac ccccatactc cttacactat ttctcatcac ccaactaaaa      7860
+     atattaaaca caagctacca cttacctccc tcaccaaagc ccataaaaat aaaaaattat      7920
+     aacaaaccct gagaaccaaa atgaacgaaa atctgttcgc ttcattcatt gcccccacag      7980
+     tcctaggcct acccgccgca gtactgatca ttctatttcc ccctctattg atccccacct      8040
+     ccaaatatct catcaacaac cgactaatta ccacccaaca atgactaatc aaactaacct      8100
+     caaaacaaat gatagccata cacaacacta aaggacgaac ctgatctctt atactagtat      8160
+     ccttaatcat ttttattgcc acaactaacc tcctcggact cctgcctcac tcatttacac      8220
+     caaccaccca actatctata aacctagcca tggccatccc cttatgagcg ggcgcagtga      8280
+     ttataggctt tcgctctaag attaaaaatg ccctagccca cttcttacca caaggcacac      8340
+     ctacacccct tatccccata ctagttatta tcgaaaccat cagcctactc attcaaccaa      8400
+     tagccctggc cgtacgccta accgctaaca ttactgcagg ccacctactc atgcatctaa      8460
+     ttggaagcgc caccctagca atatcaacca ttaaccttcc ctctacactt atcatcttca      8520
+     caattctaat tctactgact atcctagaaa tcgctgtcgc cttaatccaa gcctacgttt      8580
+     tcacacttct agtaagcctc tacctgcacg acaacacata atgacccacc aatcacatgc      8640
+     ctatcatata gtaaaaccca gcccatgacc cctaacaggg gccctctcag ccctcctaat      8700
+     gacctccggc ctagccatgt gatttcactt ccactccata acgctcctca tactaggcct      8760
+     gctaaccaac acactaacca tataccaatg atggcgcgat gtaacacgag aaagcacata      8820
+     ccaaggccac cacacaccac ctgtccaaaa aggccttcga tacgggataa tcctatttat      8880
+     tacctcagaa gtttttttct tcgcaggatt tttctgagcc ttttaccact ccagcctagc      8940
+     ccctaccccc caactaggag ggcactggcc cccaacaggc atcaccccgc taaatcccct      9000
+     agaagtccca ctcctaaaca catccgtatt actcgcatca ggagtatcaa tcacctgagc      9060
+     tcaccatagt ctaatagaaa acaaccgaaa ccaaataatt caagcactgc ttattacaat      9120
+     tttactgggt ctctatttta ccctcctaca agcctcagag tacttcgaat ctcccttcac      9180
+     catttccgac ggcatctacg gctcaacatt ttttgtagcc acaggcttcc atggacttca      9240
+     cgtcattatt ggctcaactt tcctcactat ctgcttcatc cgccaactaa tatttcactt      9300
+     tacatccaaa catcactttg gcttcgaagc cgccgcctga tactggcatt ttgtagatgt      9360
+     ggtttgacta tttctgtatg tctccatcta ttgatgaggg tcttactctt ttagtataaa      9420
+     tagtaccgtt aacttccaat taactagttt tgacaacatt caaaaaagag taataaactt      9480
+     cgccttaatt ttaataatca acaccctcct agccttacta ctaataatta ttacattttg      9540
+     actaccacaa ctcaacggct acatagaaaa atccacccct tacgagtgcg gcttcgaccc      9600
+     tatatccccc gcccgcgtcc ctttctccat aaaattcttc ttagtagcta ttaccttctt      9660
+     attatttgat ctagaaattg ccctcctttt acccctacca tgagccctac aaacaactaa      9720
+     cctgccacta atagttatgt catccctctt attaatcatc atcctagccc taagtctggc      9780
+     ctatgagtga ctacaaaaag gattagactg agccgaattg gtatatagtt taaacaaaac      9840
+     gaatgatttc gactcattaa attatgataa tcatatttac caaatgcccc tcatttacat      9900
+     aaatattata ctagcattta ccatctcact tctaggaata ctagtatatc gctcacacct      9960
+     catatcctcc ctactatgcc tagaaggaat aatactatcg ctattcatta tagctactct     10020
+     cataaccctc aacacccact ccctcttagc caatattgtg cctattgcca tactagtttt     10080
+     tgccgcctgc gaagcagcgg taggcctagc cctactagtc tcaatctcca acacatatgg     10140
+     cctagactac gtacataacc taaacctact ccaatgctaa aactaatcgt cccaacaatt     10200
+     atattactac cactgacatg actctccaaa aaacacataa tttgaatcaa cacaaccacc     10260
+     cacagcctaa ttattagcat catcccccta ctatttttta accaaatcaa caacaaccta     10320
+     tttagctgct ccccaacctt ttcctccgac cccctaacaa cccccctcct aatactaact     10380
+     acctgactcc tacccctgac aatcatggca agccaacgcc acttatccag tgaaccacta     10440
+     tcacgaaaaa aactctacct ctctatacta atctccctac aaatctcctt aattataaca     10500
+     ttcacagcca cagaactaat catattttat atcttcttcg aaaccacact tatccccacc     10560
+     ttggctatca tcacccgatg aggcagccaa ccagaacgcc tgaacgcagg cacatacttc     10620
+     ctattctaca ccctagtagg ctcccttccc ctactcatcg cactaattta cactcacaac     10680
+     accctaggct cactaaacat tctactactc actctcactg cccaagaact atcaaactcc     10740
+     tgagccaaca acttaatatg actagcttac acaatagctt ttatagtaaa gatacctctt     10800
+     tacggactcc acttatgact ccctaaagcc catgtcgaag cccccatcgc tgggtcaata     10860
+     gtacttgccg cagtactctt aaaactaggc ggctatggta taatacgcct cacactcatt     10920
+     ctcaaccccc tgacaaaaca catagcctac cccttccttg tactatccct atgaggcata     10980
+     attataacaa gctccatctg cctacgacaa acagacctaa aatcgctcat tgcatactct     11040
+     tcaatcagcc acatggccct cgtagtaaca gccattctca tccaaacccc ctgaagcttc     11100
+     accggcgcag tcattctcat aatcgcccac ggacttacat cctcattact attctgccta     11160
+     gcaaactcaa actacgaacg cactcacagt cgcatcataa tcctctctca aggacttcaa     11220
+     actctactcc cactaatagc tttttgatga cttctagcaa gcctcgctaa cctcgcctta     11280
+     ccccccacta ttaacctact gggagaactc tctgtgctag taaccacatt ctcctgatca     11340
+     aatatcactc tcctacttac aggactcaac atactagtca cagccctata ctccctctac     11400
+     atatttacca caacacaatg aggctcactc acccaccaca ttaacaacat aaaaccctca     11460
+     ttcacacgag aaaacaccct catgttcata cacctatccc ccattctcct cctatccctc     11520
+     aaccccgaca tcattaccgg gttttcctct tgtaaatata gtttaaccaa aacatcagat     11580
+     tgtgaatctg acaacagagg cttacgaccc cttatttacc gagaaagctc acaagaactg     11640
+     ctaactcatg cccccatgtc taacaacatg gctttctcaa cttttaaagg ataacagcta     11700
+     tccattggtc ttaggcccca aaaattttgg tgcaactcca aataaaagta ataaccatgc     11760
+     acactactat aaccacccta accctgactt ccctaattcc ccccatcctt accaccctcg     11820
+     ttaaccctaa caaaaaaaac tcataccccc attatgtaaa atccattgtc gcatccacct     11880
+     ttattatcag tctcttcccc acaacaatat tcatgtgcct agaccaagaa gttattatct     11940
+     cgaactgaca ctgagccaca acccaaacaa cccagctctc cctaagcttc aaactagact     12000
+     acttctccat aatattcatc cctgtagcat tgttcgttac atggtccatc atagaattct     12060
+     cactgtgata tataaactca gacccaaaca ttaatcagtt cttcaaatat ctactcattt     12120
+     tcctaattac catgctaatc ttagttaccg ctaacaacct attccaactg ttcatcggct     12180
+     gagagggcgt aggaattata tccttcttgc tcatcagttg atgatacgcc cgagcagatg     12240
+     ccaacacagc agccattcaa gcaatcctat acaaccgtat cggcgatatc ggtttcatcc     12300
+     tcgccttagc atgatttatc ctacactcca actcatgaga cccacaacaa atagcccttc     12360
+     taaacgctaa tccaagcctc cccccactac taggcctcct cctagcagca gcaggcaaat     12420
+     cagcccaatt aggtctccac ccctgactcc cctcagccat agaaggcccc accccagtct     12480
+     cagccctact ccactcaagc actatagttg tagcaggagt cttcttactc atccgcttcc     12540
+     accccctagc agaaaatagc ccactaatcc aaactctaac actatgctta ggcgctatca     12600
+     ccactctgtt cgcagcagtc tgcgccctta cacaaaatga catcaaaaaa atcgtagcct     12660
+     tctccacttc aagtcaacta ggactcatag tagttacaat cggcatcaac caaccacacc     12720
+     tagcattcct gcacatctgt acccacgcct tcttcaaagc catactattt atgtgctccg     12780
+     ggtccatcat ccacaacctt aacaatgaac aagatattcg aaaaatagga ggactactca     12840
+     aaaccatacc tctcacttca acctccctca ccattggcag cctagcatta gcaggaatac     12900
+     ctttcctcac aggtttctat tccaaagacc acatcatcga aaccgcaaac atatcataca     12960
+     caaacgcctg agccctatct attactctca tcgctacctc cctgacaagc gcctatagca     13020
+     ctcgaataat tcttctcacc ctaacaggtc aacctcgctt ccctaccctt actaacatta     13080
+     acgaaaataa ccccacccta ctaaacccca ttaaacgcct ggcagccgga agcctattcg     13140
+     caggatttct cattactaac aacatttccc ccgcatcccc cttccaaaca acaatccccc     13200
+     tctacctaaa actcacagcc ctcgctgtca ctttcctagg acttctaaca gccctagacc     13260
+     tcaactacct aaccaacaaa cttaaaataa aatccccact atgcacattt tatttctcca     13320
+     acatactcgg attctaccct agcatcacac accgcacaat cccctatcta ggccttctta     13380
+     cgagccaaaa cctgccccta ctcctcctag acctaacctg actagaaaag ctattaccta     13440
+     aaacaatttc acagcaccaa atctccacct ccatcatcac ctcaacccaa aaaggcataa     13500
+     ttaaacttta cttcctctct ttcttcttcc cactcatcct aaccctactc ctaatcacat     13560
+     aacctattcc cccgagcaat ctcaattaca atatatacac caacaaacaa tgttcaacca     13620
+     gtaactacta ctaatcaacg cccataatca tacaaagccc ccgcaccaat aggatcctcc     13680
+     cgaatcaacc ctgacccctc tccttcataa attattcagc ttcctacact attaaagttt     13740
+     accacaacca ccaccccatc atactctttc acccacagca ccaatcctac ctccatcgct     13800
+     aaccccacta aaacactcac caagacctca acccctgacc cccatgcctc aggatactcc     13860
+     tcaatagcca tcgctgtagt atatccaaag acaaccatca ttccccctaa ataaattaaa     13920
+     aaaactatta aacccatata acctccccca aaattcagaa taataacaca cccgaccaca     13980
+     ccgctaacaa tcaatactaa acccccataa ataggagaag gcttagaaga aaaccccaca     14040
+     aaccccatta ctaaacccac actcaacaga aacaaagcat acatcattat tctcgcacgg     14100
+     actacaacca cgaccaatga tatgaaaaac catcgttgta tttcaactac aagaacacca     14160
+     atgaccccaa tacgcaaaat taacccccta ataaaattaa ttaaccactc attcatcgac     14220
+     ctccccaccc catccaacat ctccgcatga tgaaacttcg gctcactcct tggcgcctgc     14280
+     ctgatcctcc aaatcaccac aggactattc ctagccatgc actactcacc agacgcctca     14340
+     accgcctttt catcaatcgc ccacatcact cgagacgtaa attatggctg aatcatccgc     14400
+     taccttcacg ccaatggcgc ctcaatattc tttatctgcc tcttcctaca catcgggcga     14460
+     ggcctatatt acggatcatt tctctactca gaaacctgaa acatcggcat tatcctcctg     14520
+     cttgcaacta tagcaacagc cttcataggt tatgtcctcc cgtgaggcca aatatcattc     14580
+     tgaggggcca cagtaattac aaacttacta tccgccatcc catacattgg gacagaccta     14640
+     gttcaatgaa tctgaggagg ctactcagta gacagtccca ccctcacacg attctttacc     14700
+     tttcacttca tcttgccctt cattattgca accctagcag cactccacct cctattcttg     14760
+     cacgaaacgg gatcaaacaa ccccctagga atcacctccc attccgataa aatcaccttc     14820
+     cacccttact acacaatcaa agacaccctc ggcttacttc tcttccttct ctccttaatg     14880
+     acattaacac tattctcacc agacctccta ggcgacccag acaattatac cctagccaac     14940
+     cccttaaaca cccctcccca catcaagccc gaatgatatt tcctattcgc ctacacaatt     15000
+     ctccgatccg tccctaacaa actaggaggc gtccttgccc tattactatc catcctcatc     15060
+     ctagcaataa tccccatcct ccatatatcc aaacaacaaa gcataatatt tcgcccacta     15120
+     agccaatcac tttattgact cctagccgca gacctcctca ttctaacctg aatcggagga     15180
+     caaccagtaa gctacccttt taccatcatt ggacaagtag catccgtact atacttcaca     15240
+     acaatcctaa tcctaatacc aactatctcc ctaattgaaa acaaaatact caaatgggcc     15300
+     tgtccttgta gtataaacta atacaccagt cttgtaaacc ggagatgaaa acctttttcc     15360
+     aaggacaaat cagagaaaaa gtctttaact ccaccattag cacccaaagc taagattcta     15420
+     atttaaacta ttctctgttc tttcatgggg aagcagattt gggtaccacc caagtattga     15480
+     ctcacccatc aacaaccgct atgtatttcg tacattactg ccagccacca tgaatattgt     15540
+     acggtaccat aaatacttga ctacctgtag tacataaaaa cccaacccac atcaaaatcc     15600
+     tacccccatg cttacaagca agtacagcaa tcaaccttca actgtcacac atcaactgca     15660
+     actccaaagc cacccctcac ccactaggat accaacaaac ctacccaccc ttaacagtac     15720
+     atagcacata aagtcattta ccgtacatag cacattacag tcaaatccct tctcgtcccc     15780
+     atggatgacc cccctcagat aggggtccct tgaccaccat cctccgtgaa atcaatatcc     15840
+     cgcacaagag tgctactctc ctcgctccgg gcccataaca cttgggggta gctaaagtga     15900
+     actgtatccg acatctggtt cctacttcag ggccataaag cctaaatagc ccacacgttc     15960
+     cccttaaata agacatcacg atggatcaca ggtctatcac cctattaacc actcacggga     16020
+     gctctccatg catttggtat tttcgtttgg ggggtatgca cgcgatagca tcgcgggccg     16080
+     ctggagccgg agcaccctat gtcgcagtat ctgtctttga ttcctgcctc atcccattat     16140
+     ttatcgcacc tacattcaat attacaggcg agcatactta ctaaagtgtg ttaattaatt     16200
+     aatgcttgta ggacataaca ataacaatta aatgtctgca cagccgcttt ccacacagac     16260
+     atcataacaa aaaatttcca ccaaaccccc cctcccccgc ttctggccac agcacttaaa     16320
+     cacatctctg ccaaacccca aaaacaaaga accctaacac cagcctaacc agatttcaaa     16380
+     ttttatcttt tggcggtatg cacttttaac agtcaccccc caactaacac attattttcc     16440
+     cctcccactc ccatactact aatctcatca atacaacccc cgcccatcct acccagcaca     16500
+     cacacaccgc tgctaacccc ataccccgaa ccaaccaaac cccaaagaca ccccccaca      16559
+//
