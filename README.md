@@ -1,130 +1,82 @@
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/ARKHE-dark.svg"><img src="docs/assets/ARKHE-light.svg" alt="A smiling marine flatworm with a branching stripe" width="116"></picture></p>
+
 # ARKHE
 
-*Multigene trees and COI barcodes for taxonomists, without losing track of what went into them.*
+**Multigene trees and COI barcodes for taxonomists**
 
-[![CI](https://github.com/Ethereaty/arkhe/actions/workflows/ci.yml/badge.svg)](https://github.com/Ethereaty/arkhe/actions/workflows/ci.yml)
-· [Simplified Chinese](README.zh-CN.md) · [Full reference](docs/reference.md)
+Developed by **Qi Zhong** at Shenzhen University.
 
-## Why I built this
+Which four sequences went into the tip labelled *Amemiyaia pacifica*?
 
-I started ARKHE while building phylogenies of polyclad flatworms. The trees
-themselves were not the hard part. The hard part was everything around them:
+I built ARKHE to keep track of the specimens in my marine flatworm trees. This Python tool runs your analysis from the command line and saves the sequences, settings, software versions and warnings that go with each result.
 
-- sequences pulled from GenBank sitting next to our own, with taxon names that
-  did not quite match across genes;
-- a COI tree and a four-gene tree that were supposed to use different sets of
-  specimens, and a few weeks later nobody remembered which ones;
-- rerunning the whole pipeline because one alignment changed, and not being
-  sure which results were now out of date;
-- translating COI with the wrong genetic code and only noticing when the
-  protein alignment looked strange.
+[Run the example](#run-the-example) · [Your data](#work-with-your-own-data) · [Reference](docs/reference.md) · [Chinese guide](README.zh-CN.md) · [Releases](https://github.com/Ethereaty/arkhe/releases)
 
-ARKHE is my attempt to make that bookkeeping automatic. You tell it what
-question you are asking (a multigene phylogeny, or a COI barcode analysis),
-pick the sequences, and it runs the usual tools (MAFFT, ClipKIT, IQ-TREE,
-MrBayes, and optionally ASAP and bPTP) while recording exactly what it did.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/records-en-dark.svg">
+  <img src="docs/assets/records-en-light.svg" width="960" alt="Five polyclad taxa and 15 aligned COI columns. The highlighted Amemiyaia pacifica tip links to four accession versions for isolate YO20170823_01.">
+</picture>
 
-## What it does for you
+*The highlighted tip represents isolate `YO20170823_01`.* All four [source records](docs/readme-example/README.md#trace-the-highlighted-tip) name that isolate. The tree uses all four genes. The letters show 15 columns of the trimmed COI alignment. Both figures show topology and bootstrap support, with branch lengths omitted.
 
-- **Every analysis is frozen.** The sequences you included and excluded (and
-  why), the parameters and the input hashes are saved with each analysis. Six
-  months later you can still say exactly how a tree was made.
-- **Different questions, different datasets.** One project can hold a
-  four-gene tree on 57 taxa and a COI-only barcode analysis on a different set
-  of specimens, without one overwriting the other.
-- **It asks instead of guessing.** COI is translated with the genetic code
-  annotated in the GenBank records, or the one you specify. If neither is
-  available, ARKHE stops and asks. It will not pick an outgroup for you, and
-  it will not quietly merge two records it thinks are the same organism.
-- **Only stale steps are rerun.** If an input changes, the steps that depend
-  on it are marked out of date and rerun. Completed results that are still
-  valid are kept.
-- **Honest reports.** Each run produces Markdown, HTML, JSON and TSV reports
-  with the actual commands and versions. Program success, data QC and MCMC
-  convergence are reported separately, because "it finished" is not the same
-  as "it is right".
-- **Works on a laptop or a server.** You can use the interactive wizard, or run
-  the same analysis non-interactively in a batch job.
+## What changed between two runs?
 
-## Quick start
+We ran the same 20 public records through ARKHE 0.7.1 twice. We changed the ClipKIT version and kept the alignment program, tree search settings and random seed fixed. One column of 28S differed between the resulting matrices.
 
-You need Python 3.9 or newer and Biopython. Install whichever external tools
-your analysis uses (MAFFT, ClipKIT, IQ-TREE and MrBayes for a multigene tree).
-ARKHE does not bundle them.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/contrast-en-dark.svg">
+  <img src="docs/assets/contrast-en-light.svg" width="960" alt="ClipKIT 2.7.0 yielded 3,516 sites and 2.17.0 yielded 3,517. One internal split differed. The ambiguous K at aligned site 306 belongs to Echinoplana celerrima.">
+</picture>
+
+*The middle column shows the five bases before trimming.* K means G or T. ClipKIT 2.7.0 dropped this column and 2.17.0 kept it. The numbers on the branches are ultrafast bootstrap percentages from IQ-TREE.
+
+The orange branches show two weakly supported placements of *Echinoplana*. In each run, calling IQ-TREE directly on that run’s matrix reproduced the same tree and likelihood as the workflow.
+
+[Inspect both trees, the site counts and the exact settings](docs/readme-example/README.md)
+
+## Run the example
+
+ARKHE supports Python 3.9 or newer on macOS and Linux. The example below uses Python 3.12 and pins Biopython 1.85 because the offline check compares the version string in the original manifest. From the root of a fresh [source checkout](https://github.com/Ethereaty/arkhe/releases/tag/v0.7.1), run
 
 ```bash
-git clone https://github.com/Ethereaty/arkhe.git
-cd arkhe
-python3 -m pip install .
-
-arkhe preflight        # check which tools ARKHE can find
-arkhe analysis new     # start the wizard
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install . "biopython==1.85"
+arkhe --version
 ```
 
-The wizard asks what you want to find out, then helps you create a project
-from NCBI accession numbers or your own FASTA files, choose sequences and set
-up the analysis. Nothing runs until you say so:
+**Check the records offline.** This rebuilds the inputs from the bundled ENA records and compares them with the saved files. Choose an output directory that does not yet exist.
 
 ```bash
-arkhe analysis resume ANALYSIS_ID
+python examples/public_4gene/frozen_inputs/verify_offline.py --output ../arkhe-records
 ```
 
-Scripting the same thing:
+**Build the tree.** Install MAFFT, ClipKIT and IQ-TREE separately and put them on your PATH. This example needs no MrBayes installation.
 
 ```bash
-arkhe analysis new --type multilocus_phylogeny --create-project \
-  --project-root my_project \
-  --input COI=COI.fasta --input 16S=16S.fasta \
-  --input 18S=18S.fasta --input 28S=28S.fasta \
-  --genetic-code 9 --outgroup Some_outgroup_taxon
+python examples/public_4gene/run_validation.py --output-root ../arkhe-demo
 ```
 
-The default IQ-TREE and MrBayes settings are **quick test settings**, chosen
-so you can check that the pipeline runs. For results you intend to publish,
-choose a preset (`--iqtree-preset`, `--mrbayes-preset`) or pass your own
-settings with `--parameters`.
+Open `../arkhe-demo/latest_run.json` to find the latest attempt. In that directory, start with `validation_summary.json` and `iqtree_comparison.json`. The [example guide](examples/public_4gene/README.md) explains how to use specific executables.
 
-## Try it on public data
+Both illustrated runs passed the direct comparison and finished with `COMPLETED_WITH_WARNINGS`. The 18S records included length outliers, and two 28S records contained ambiguous bases. Those warnings stay in the report.
 
-`examples/public_4gene/` contains five polyclad taxa with COI, 16S, 18S and
-28S from public GenBank/ENA records, with the original records frozen so the
-example does not depend on downloads. See its
-[README](examples/public_4gene/README.md) for the commands.
+## Work with your own data
 
-The [fruit fly](examples/arthropoda/README.md) and
-[primate](examples/vertebrata/README.md) examples use COI alone. They check
-automatic selection of mitochondrial translation tables 5 and 2, respectively,
-and show how ARKHE handles conflicting annotations.
+Run `arkhe analysis new` for guided setup. Use `arkhe analysis new --help` for batch options. Each analysis gets its own record of which sequences were included or excluded. You can use one set of specimens for a multigene tree and another for a COI analysis in the same project.
 
-## What to keep in mind for ARKHE 0.7.1
+| Question | What to check |
+| --- | --- |
+| Which specimens belong in my tree? | Match stable taxon IDs across markers. Choose the outgroup and check coverage before interpreting the tree. |
+| How did I infer the tree? | Review the MAFFT alignment, ClipKIT trimming and IQ-TREE model. For Bayesian inference, examine the MrBayes traces and convergence diagnostics. |
+| How do my COI sequences differ? | Confirm the genetic code before translation. Inspect p-distances or K2P distances. Treat experimental ASAP and bPTP groupings as hypotheses. |
 
-- The multigene workflow is the main, tested path. ASAP and bPTP integration
-  is still experimental.
-- macOS and Linux are supported. WSL2 should work but has not been formally
-  validated. Native Windows is not supported.
-- The test suite runs on every push, but CI does not install MAFFT, IQ-TREE
-  or the other external programs. Real tool runs are checked separately; see
-  [validation scope](docs/validation_scope.md).
-- ARKHE keeps a careful record. It does not replace your judgement: check
-  reading frames, convergence diagnostics, rooting and taxon coverage
-  yourself.
+The default presets are for testing. After choosing your study settings and creating the analysis, run `arkhe analysis resume ANALYSIS_ID --project-root PROJECT` with the ID and directory from setup. The [fruit fly](examples/arthropoda/README.md) and [primate](examples/vertebrata/README.md) examples illustrate why the COI translation table matters.
 
-## Learn more
+[Tool setup](docs/reference.md) · [Linux and WSL2](docs/linux_wsl.md) · [Validation limits](docs/validation_scope.md) · [CI](https://github.com/Ethereaty/arkhe/actions/workflows/ci.yml)
 
-- [Full reference](docs/reference.md): every command, input format, project
-  layout, configuration, tool discovery and the safety model.
-- [Linux, servers and WSL2](docs/linux_wsl.md)
-- [Validation scope and limitations](docs/validation_scope.md)
+## Cite and contribute
 
-## Feedback, citing and license
+Cite the [ARKHE version](CITATION.cff) you used and each external program that contributed to your analysis. If a result surprises you, [open an issue](https://github.com/Ethereaty/arkhe/issues) with the tool versions and a minimal example you can share publicly.
 
-If you try ARKHE on your own group of organisms, I would love to hear how it
-went, especially when something is confusing or breaks. Please open an
-[issue](https://github.com/Ethereaty/arkhe/issues).
-
-If ARKHE helps your work, please cite the exact version you used (see
-[`CITATION.cff`](CITATION.cff)). Please also cite the underlying programs
-(MAFFT, ClipKIT, IQ-TREE, MrBayes, ASAP, bPTP), since they do the real
-computation.
-
-Released under the [MIT License](LICENSE) by Qi Zhong.
+[Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [MIT license](LICENSE)
