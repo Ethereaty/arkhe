@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 112" width="144" height="112" role="img"><title>ARKHE | A smiling polyclad flatworm with a branching stripe</title><g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-13 72 57)">
+<path d="M9 63 C20 55 26 64 35 52 S49 48 60 41 S74 40 83 32 C88 27 85 15 93 16 Q100 17 103 28 Q111 25 117 28 C119 20 130 14 130 23 Q129 33 134 41 C142 55 126 60 117 63 C107 66 110 77 97 77 C86 77 90 88 75 85 C65 82 60 94 47 86 C36 80 31 87 21 78 Q18 71 9 68 Q5 66 9 63Z" fill="#c4eddf" stroke="#192e36" stroke-width="2.8"/>
+<path d="M14 66 C31 68 40 49 55 52 S77 49 86 40 C99 28 123 28 129 41 Q136 53 113 58 C102 60 101 75 84 71 Q75 79 65 77 C49 86 43 75 34 77 Q24 76 14 66Z" fill="#f6fcf8"/>
+<path d="M25 67Q48 67 66 61 T91 48 M48 65L57 55 M61 62L74 70 M76 57L81 46 M80 55L94 60" stroke="#006553" stroke-width="2.6" fill="none" />
+<circle cx="57" cy="55" r="3.05" fill="#006553"/>
+<circle cx="74" cy="70" r="3.05" fill="#006553"/>
+<circle cx="81" cy="46" r="3.05" fill="#006553"/>
+<circle cx="94" cy="60" r="3.05" fill="#006553"/>
+<circle cx="101" cy="41" r="2.6" fill="#192e36"/>
+<circle cx="120" cy="40" r="2.6" fill="#192e36"/>
+<path d="M106 47Q111 54 116 46" stroke="#192e36" stroke-width="2.2" fill="none" />
+<rect x="94.7" y="45.5" width="6.6" height="3" rx="1.5" fill="#ea956d" />
+<rect x="120.7" y="44.5" width="6.6" height="3" rx="1.5" fill="#ea956d" />
+</g>
+</g></svg>

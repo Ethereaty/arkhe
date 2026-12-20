@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 315" width="960" height="315" role="img"><title>同一批公开记录，两种 ClipKIT 版本</title><g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="960" height="315" rx="0" fill="#0d1117" />
+<text x="154" y="26" font-size="20" font-weight="700" fill="#e4edf5" text-anchor="middle" >ClipKIT 2.7.0</text>
+<text x="154" y="52" font-size="16" font-weight="400" fill="#afbfcc" text-anchor="middle" >3,516 位点</text>
+<circle cx="247" cy="103" r="3" fill="#e4edf5"/>
+<circle cx="247" cy="146" r="3" fill="#e4edf5"/>
+<path d="M176 103V146" stroke="#e4edf5" stroke-width="2.15" fill="none" />
+<path d="M176 103H247" stroke="#e4edf5" stroke-width="3.8" fill="none" />
+<path d="M176 146H247" stroke="#e4edf5" stroke-width="2.1" fill="none" />
+<circle cx="247" cy="232" r="3" fill="#e4edf5"/>
+<circle cx="247" cy="189" r="3" fill="#e4edf5"/>
+<path d="M176 232V189" stroke="#e4edf5" stroke-width="2.15" fill="none" />
+<path d="M176 232H247" stroke="#e4edf5" stroke-width="2.1" fill="none" />
+<path d="M176 189H247" stroke="#e4edf5" stroke-width="2.1" fill="none" />
+<path d="M105 124.5V210.5" stroke="#e4edf5" stroke-width="2.15" fill="none" />
+<path d="M105 124.5H176" stroke="#6ce2c4" stroke-width="2.1" fill="none" />
+<text x="140.5" y="117.5" font-size="16" font-weight="700" fill="#6ce2c4" text-anchor="middle" >76</text>
+<path d="M105 210.5H176" stroke="#ffb578" stroke-width="3.8" fill="none" />
+<text x="140.5" y="203.5" font-size="16" font-weight="700" fill="#ffb578" text-anchor="middle" >54</text>
+<circle cx="105" cy="275" r="3" fill="#e4edf5"/>
+<path d="M34 167.5V275" stroke="#e4edf5" stroke-width="2.15" fill="none" />
+<path d="M34 167.5H105" stroke="#e4edf5" stroke-width="2.1" fill="none" />
+<path d="M34 275H105" stroke="#e4edf5" stroke-width="2.1" fill="none" />
+<text x="806" y="26" font-size="20" font-weight="700" fill="#e4edf5" text-anchor="middle" >ClipKIT 2.17.0</text>
+<text x="806" y="52" font-size="16" font-weight="400" fill="#afbfcc" text-anchor="middle" >3,517 位点</text>
+<circle cx="710" cy="103" r="3" fill="#e4edf5"/>
+<circle cx="710" cy="146" r="3" fill="#e4edf5"/>
+<path d="M764 103V146" stroke="#e4edf5" stroke-width="2.15" fill="none" />
+<path d="M764 103H710" stroke="#e4edf5" stroke-width="3.8" fill="none" />
+<path d="M764 146H710" stroke="#e4edf5" stroke-width="2.1" fill="none" />
+<circle cx="764" cy="189" r="3" fill="#e4edf5"/>
+<path d="M818 124.5V189" stroke="#e4edf5" stroke-width="2.15" fill="none" />
+<path d="M818 124.5H764" stroke="#6ce2c4" stroke-width="2.1" fill="none" />
+<text x="791.0" y="117.5" font-size="16" font-weight="700" fill="#6ce2c4" text-anchor="middle" >77</text>
+<path d="M818 189H764" stroke="#e4edf5" stroke-width="2.1" fill="none" />
+<circle cx="818" cy="232" r="3" fill="#e4edf5"/>
+<path d="M872 156.75V232" stroke="#e4edf5" stroke-width="2.15" fill="none" />
+<path d="M872 156.75H818" stroke="#ffb578" stroke-width="3.8" fill="none" />
+<text x="845.0" y="149.75" font-size="16" font-weight="700" fill="#ffb578" text-anchor="middle" >44</text>
+<path d="M872 232H818" stroke="#e4edf5" stroke-width="2.1" fill="none" />
+<circle cx="872" cy="275" r="3" fill="#e4edf5"/>
+<path d="M926 194.375V275" stroke="#e4edf5" stroke-width="2.15" fill="none" />
+<path d="M926 194.375H872" stroke="#e4edf5" stroke-width="2.1" fill="none" />
+<path d="M926 275H872" stroke="#e4edf5" stroke-width="2.1" fill="none" />
+<text x="480" y="26" font-size="18" font-weight="700" fill="#e4edf5" text-anchor="middle" >28S · 第 306 列</text>
+<text x="480" y="52" font-size="16" font-weight="400" fill="#afbfcc" text-anchor="middle" >修剪前</text>
+<path d="M22 69H938" stroke="#31424a" stroke-width="1.25" fill="none" />
+<path d="M250 103H310" stroke="#afbfcc" stroke-width="1" fill="none" stroke-dasharray="1 4"/>
+<path d="M650 103H704" stroke="#afbfcc" stroke-width="1" fill="none" stroke-dasharray="1 4"/>
+<text x="452" y="109" font-size="18.4" font-weight="400" fill="#e4edf5" text-anchor="middle" ><tspan font-style="italic">Amemiyaia pacifica</tspan></text>
+<rect x="597" y="88" width="31" height="30" rx="6" fill="#12342e" />
+<text x="612.5" y="109" font-size="17" font-weight="700" fill="#6ce2c4" text-anchor="middle" >T</text>
+<path d="M250 146H310" stroke="#afbfcc" stroke-width="1" fill="none" stroke-dasharray="1 4"/>
+<path d="M650 146H704" stroke="#afbfcc" stroke-width="1" fill="none" stroke-dasharray="1 4"/>
+<text x="452" y="152" font-size="18.4" font-weight="400" fill="#e4edf5" text-anchor="middle" ><tspan font-style="italic">Discocelis</tspan> sp. YO-2019</text>
+<rect x="597" y="131" width="31" height="30" rx="6" fill="#12342e" />
+<text x="612.5" y="152" font-size="17" font-weight="700" fill="#6ce2c4" text-anchor="middle" >T</text>
+<path d="M250 189H310" stroke="#afbfcc" stroke-width="1" fill="none" stroke-dasharray="1 4"/>
+<path d="M650 189H758" stroke="#afbfcc" stroke-width="1" fill="none" stroke-dasharray="1 4"/>
+<text x="452" y="195" font-size="18.4" font-weight="400" fill="#e4edf5" text-anchor="middle" ><tspan font-style="italic">Echinoplana celerrima</tspan></text>
+<rect x="597" y="174" width="31" height="30" rx="6" fill="#6a3618" />
+<text x="612.5" y="195" font-size="17" font-weight="700" fill="#ffb578" text-anchor="middle" >K</text>
+<path d="M250 232H310" stroke="#afbfcc" stroke-width="1" fill="none" stroke-dasharray="1 4"/>
+<path d="M650 232H812" stroke="#afbfcc" stroke-width="1" fill="none" stroke-dasharray="1 4"/>
+<text x="452" y="238" font-size="18.4" font-weight="400" fill="#e4edf5" text-anchor="middle" ><tspan font-style="italic">Ceratoplana</tspan> sp. n. JR-2020</text>
+<rect x="597" y="217" width="31" height="30" rx="6" fill="#12342e" />
+<text x="612.5" y="238" font-size="17" font-weight="700" fill="#6ce2c4" text-anchor="middle" >T</text>
+<path d="M111 275H310" stroke="#afbfcc" stroke-width="1" fill="none" stroke-dasharray="1 4"/>
+<path d="M650 275H866" stroke="#afbfcc" stroke-width="1" fill="none" stroke-dasharray="1 4"/>
+<text x="452" y="281" font-size="18.4" font-weight="400" fill="#e4edf5" text-anchor="middle" ><tspan font-style="italic">Cestoplana rubrocincta</tspan></text>
+<rect x="597" y="260" width="31" height="30" rx="6" fill="#12342e" />
+<text x="612.5" y="281" font-size="17" font-weight="700" fill="#6ce2c4" text-anchor="middle" >T</text>
+</g></svg>
