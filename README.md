@@ -8,7 +8,7 @@ Developed by **Qi Zhong** at Shenzhen University.
 
 Which four sequences went into the tip labelled *Amemiyaia pacifica*?
 
-I built ARKHE to keep track of the specimens in my marine flatworm trees. This Python tool runs your analysis from the command line and saves the sequences, settings, software versions and warnings that go with each result.
+I started [TreeWeaver](https://github.com/Ethereaty/arkhe/tree/66b22ffacaec662f47d80502ccd8e7cd106a7db0) in June 2026 to automate multigene tree building for my marine flatworm research. I released its successor, ARKHE, publicly in December 2026. ARKHE records the specimens, sequences, settings, software versions and warnings behind each tree.
 
 [Run the example](#run-the-example) · [Your data](#work-with-your-own-data) · [Reference](docs/reference.md) · [Chinese guide](README.zh-CN.md) · [Releases](https://github.com/Ethereaty/arkhe/releases)
 

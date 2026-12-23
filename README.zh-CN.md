@@ -8,7 +8,7 @@
 
 树上标着 *Amemiyaia pacifica* 的那个末端，究竟用了哪四条序列？
 
-我在做海生扁形动物的系统树时写了 ARKHE，想让每棵树都能追溯到当时选用的样本。这个 Python 命令行工具会执行分析，并把序列、参数、软件版本和警告与每次结果一起保存。
+2026 年 6 月，我在研究海生扁形动物时写了 [TreeWeaver](https://github.com/Ethereaty/arkhe/tree/66b22ffacaec662f47d80502ccd8e7cd106a7db0)，用来自动完成多基因建树的几个步骤。同年 12 月，我公开了它的后续版本 ARKHE。现在，从一棵树就能查回对应的标本、序列、参数、软件版本和分析时的警告。
 
 [运行示例](#运行示例) · [分析自己的数据](#分析自己的数据) · [中文教程](ARKHE_中文使用教程.md) · [English](README.md) · [下载版本](https://github.com/Ethereaty/arkhe/releases)
 
