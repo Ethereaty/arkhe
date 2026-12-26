@@ -359,12 +359,19 @@ class Phase57NamingMigrationTests(unittest.TestCase):
                     default_registry_path(),
                 )
 
-    def test_readme_leads_with_arkhe_without_public_rename_history(self) -> None:
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        first_nonempty = next(line for line in readme.splitlines() if line.strip())
-        self.assertIn("ARKHE", first_nonempty)
-        self.assertNotIn("TreeWeaver", first_nonempty)
-        self.assertNotIn("TreeWeaver", readme)
+    def test_readmes_reserve_legacy_name_for_the_prototype_link(self) -> None:
+        prototype = (
+            "[TreeWeaver](https://github.com/Ethereaty/arkhe/tree/"
+            "66b22ffacaec662f47d80502ccd8e7cd106a7db0)"
+        )
+        for filename in ("README.md", "README.zh-CN.md"):
+            with self.subTest(filename=filename):
+                readme = (ROOT / filename).read_text(encoding="utf-8")
+                self.assertIn("ARKHE", readme.lstrip().splitlines()[0])
+                self.assertEqual(["# ARKHE"], re.findall(r"^# .*", readme, re.MULTILINE))
+                intro = readme.partition("\n# ARKHE\n")[2].partition("\n## ")[0]
+                self.assertIn(prototype, intro)
+                self.assertNotIn("treeweaver", readme.replace(prototype, "", 1).casefold())
 
     def test_tutorial_uses_arkhe_commands_and_marker(self) -> None:
         tutorial = (ROOT / "ARKHE_中文使用教程.txt").read_text(encoding="utf-8")
